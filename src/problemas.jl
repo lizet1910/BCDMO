@@ -272,7 +272,7 @@ end
 
 # ---------------------------------------------------------------------------
 # Família 2: f_i(x) = ⟨a_i, x⟩ + (1/p) Σ_l |x_l|^p,  1 < p ≤ 2
-# Com a = I e p = 2, é o exemplo da Observação 2.5.
+# Com n = 2, a = I e p = 2, é o exemplo da Introdução.
 # ---------------------------------------------------------------------------
 
 struct LinearPotencia <: ProblemaMO

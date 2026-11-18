@@ -11,8 +11,8 @@
 struct SolucaoSub
     s::Vector{Float64}
     γ::Vector{Float64}
-    residuo::Float64   # ‖Σ_i γ_i ∇φ_i(s)‖  (condição (6) da Definição 4.1)
-    φmax::Float64      # max_i φ_i(s)       (condição (5): deve ser ≤ 0)
+    residuo::Float64   # ‖Σ_i γ_i ∇φ_i(s)‖  (condição (7) da Definição 4.1)
+    φmax::Float64      # max_i φ_i(s)       (condição (6): deve ser ≤ 0)
 end
 
 _Bmul(::Nothing, i, s) = zero(s)

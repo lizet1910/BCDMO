@@ -6,7 +6,7 @@
 #   r = 2: busca da razão áurea em t ∈ [0,1] (a função é convexa).
 #   r = 3: busca da razão áurea encaixada no triângulo (a minimização parcial
 #          de uma função convexa é convexa).
-#   r ≥ 4: problema de programação linear (Observação 2.5), resolvido pelo HiGHS.
+#   r ≥ 4: problema de programação linear (Observação 2.6), resolvido pelo HiGHS.
 # ---------------------------------------------------------------------------
 
 function medida_G(V::AbstractMatrix{<:Real})

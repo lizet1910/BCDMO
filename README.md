@@ -2,7 +2,7 @@
 
 Julia code for the paper
 
-> *A block coordinate descent method with a certified joint step for multiobjective optimization under Hölder continuity*
+> *A block coordinate descent method for nonconvex multiobjective optimization under Hölder continuity*
 
 It implements Algorithm 1 of the paper (block coordinate descent with quadratic regularization, a per-block regularization parameter and a joint step in all variables), the methods it is compared with, the test problems, and the scripts that produce every table and figure of the paper and of its supplementary material (Online Resource 1).
 
@@ -33,7 +33,8 @@ Pkg.instantiate()
 | `src/pareto.jl`, `src/metricas.jl` | Multiple starting points, nondominated filter, front metrics, performance profiles, the L/L̄ indicator. |
 | `exemplos/` | Experiment scripts (see below). |
 | `resultados/` | CSV files with the results: medians per instance, and one row per run in the files ending in `_execucoes.csv`. |
-| `figuras/` | Figures of the paper and of the supplementary material. |
+| `figuras/` | Figures of the paper and of the supplementary material (Portuguese labels). |
+| `figuras_en/` | The same figures with English labels, used in the English version. |
 
 ## Main options (`Opcoes`)
 
@@ -58,7 +59,7 @@ All random data and starting points are generated with fixed seeds. The scripts 
 
 | Result | Script | Output in `resultados/` |
 |---|---|---|
-| Example of Remark 2.5 (Section 8.3) | `01_exemplo_observacao.jl` | printed on screen |
+| Example of the Introduction (Section 8.3) | `01_exemplo_observacao.jl` | printed on screen |
 | Table 1 | `07_comparacao_bloco0.jl` (run by `21`, step 8); times: `28_execucoes_e_tempos.jl` | `comparacao_bloco0.csv`, `tabelas_1_2_execucoes.csv` |
 | Family 2 with several values of ω (Section 8.3) | `23_complementos_secao8.jl` | `estresse_bloco0.csv` |
 | Table 2, n = 50 and 1000 | `08_escalas_heterogeneas.jl` (run by `21`, step 8); times for n = 50: `28` | `escalas_heterogeneas.csv`, `tabelas_1_2_execucoes.csv` |
@@ -69,8 +70,9 @@ All random data and starting points are generated with fixed seeds. The scripts 
 | Tables 7 and 8, convex loss | `21_continuar_rodada_final.jl`, step 4 | `construcao_b_reais.csv`, `construcao_b_reais_execucoes.csv` |
 | Tables 7 and 8, Cauchy loss | `19_rodada_final.jl`, step 3 | `nao_convexo_reais.csv`, `nao_convexo_sinteticas.csv` and the `_execucoes` files |
 | Values of F at the final points, Cauchy loss (Section 8.6) | `30_cauchy_valores_F.jl`, parts A and C | `cauchy_valores_F.csv` |
-| Synthetic problem with c = 1 and a 300 s budget (Section 8.6) | `26_nao_convexo_c1_orcamento.jl`, `30_cauchy_valores_F.jl` part B | `nao_convexo_c1_orcamento.csv`, `cauchy_valores_F.csv` |
+| Synthetic problem with c = 1 and a 300 s budget (Section 8.6) | `30_cauchy_valores_F.jl`, part B (`26_nao_convexo_c1_orcamento.jl` is an earlier run, not used in the paper) | `cauchy_valores_F.csv` (`nao_convexo_c1_orcamento.csv` for the earlier run) |
 | Figure 1 | `27_indicador_local.jl` | `figuras/dispersao_indicador_global.pdf` |
+| Figures with English labels | `31_figuras_ingles.jl` (redraws the figures from the CSV files, without running experiments) | `figuras_en/` |
 
 ### Supplementary material (Online Resource 1)
 

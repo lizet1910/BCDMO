@@ -121,7 +121,7 @@ exe5 = conjunto("tabela5_reais", reais(), 20, 1e-3; vars=vars_t5)
 perfis(exe5, [v[1] for v in vars_t5], "perfil_tabela5")
 
 # ---------------- 8. experimentos anteriores com a regra nova ----------------
-for (rot, arq) in (("01: exemplo da Observação 2.5", "01_exemplo_observacao.jl"),
+for (rot, arq) in (("01: exemplo da Introdução", "01_exemplo_observacao.jl"),
                    ("07: Tabela 1", "07_comparacao_bloco0.jl"),
                    ("10: testes de aceitação", "10_testes_aceitacao.jl"),
                    ("04: uso do bloco 0 na Família 2", "04_estresse_bloco0.jl"),

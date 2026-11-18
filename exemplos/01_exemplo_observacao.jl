@@ -1,4 +1,4 @@
-# Exemplo da Observação 2.5: f_i(x) = x_i + ½‖x‖², blocos {x1} e {x2}, x0 = 0.
+# Exemplo da Introdução: f_i(x) = x_i + ½‖x‖², blocos {x1} e {x2}, x0 = 0.
 # Em x = 0, G_1 = G_2 = 0 e G = 1/2: o algoritmo deve recorrer ao bloco 0.
 # Os pontos Pareto-estacionários são x = −γ, γ no simplexo; com x0 = 0, espera-se
 # convergência a (−1/2, −1/2).

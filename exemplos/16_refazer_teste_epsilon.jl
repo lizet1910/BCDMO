@@ -3,7 +3,7 @@
 # com o teste misto para `resultados_misto` e as figuras para `figuras_misto`.
 #
 # Ordem (do mais rápido ao mais lento; tudo é gravado ao fim de cada etapa):
-#   01 exemplo da Observação 2.5; 07 Tabela 1; 04 bloco 0 na Família 2;
+#   01 exemplo da Introdução; 07 Tabela 1; 04 bloco 0 na Família 2;
 #   02, 03 e 11 frentes de Pareto e Figura 1; 05 Tabela 3; 08 e 09 Tabela 2;
 #   12 e 13 Tabela 4; Tabela 5 (ε = 1e-3); variante só bloco 0 com 2ª ordem
 #   (matrizes reais e, por último, as sintéticas, que levam cerca de 3 horas).
@@ -21,7 +21,7 @@ println("Cópia dos resultados anteriores em resultados_misto e figuras_misto.")
 
 etapa(nome) = println("\n", "#"^70, "\n# ", nome, "  (", Libc.strftime("%H:%M", time()), ")\n", "#"^70)
 
-etapa("01: exemplo da Observação 2.5");          include(joinpath(@__DIR__, "01_exemplo_observacao.jl"))
+etapa("01: exemplo da Introdução");          include(joinpath(@__DIR__, "01_exemplo_observacao.jl"))
 etapa("07: Tabela 1");                           include(joinpath(@__DIR__, "07_comparacao_bloco0.jl"))
 etapa("04: uso do bloco 0 na Família 2");        include(joinpath(@__DIR__, "04_estresse_bloco0.jl"))
 etapa("02: frente com r = 2");                   include(joinpath(@__DIR__, "02_frente_r2.jl"))

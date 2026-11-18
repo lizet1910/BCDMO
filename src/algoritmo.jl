@@ -41,7 +41,7 @@ mutable struct Estatisticas
     grad_equiv::Float64  # gradientes completos equivalentes: Σ n_j / n
     σfinal::Float64
     Gfinal::Float64      # último G_0 calculado
-    residuo_max::Float64 # maior resíduo da condição (6) entre os passos aceitos
+    residuo_max::Float64 # maior resíduo da condição (7) entre os passos aceitos
     status::Symbol       # :convergiu, :maxiter, :maxaval ou :tempo
     tempo::Float64       # segundos
     historico::Vector{Vector{Float64}}
