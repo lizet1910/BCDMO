@@ -1,27 +1,33 @@
 """
-BCDMO: descida coordenada por blocos com regularização quadrática para
-otimização multiobjetivo irrestrita (Algoritmo 1 do artigo).
+BCDMO: block coordinate descent with quadratic regularization for
+unconstrained multiobjective optimization (Algorithm 1 of the paper).
 """
 module BCDMO
 
 using LinearAlgebra, SparseArrays, Random, Printf, DelimitedFiles
 using JuMP, HiGHS, Clarabel, MatrixMarket
 
-include("problemas.jl")
-include("medida.jl")
-include("subproblema.jl")
-include("algoritmo.jl")
-include("descida_fs.jl")
+include("problems/interface.jl")
+include("problems/lp_regression.jl")
+include("problems/linear_power.jl")
+include("problems/jos1.jl")
+include("problems/scalarized.jl")
+include("problems/data.jl")
+include("measure.jl")
+include("subproblem.jl")
+include("options.jl")
+include("bcd.jl")
+include("steepest_descent.jl")
 include("pareto.jl")
-include("metricas.jl")
+include("metrics.jl")
 
-export ProblemaMO, RegressaoLp, LinearPotencia, JOS1, Escalarizado,
-       nobj, dim, fvals, fvals_passo, jac_bloco, matrizes_B, cota_B, B_semidefinida,
-       matriz_sintetica, ler_matriz, regressao_mesma_matriz, regressao_linhas,
-       linear_potencia_blocos, blocos_consecutivos, escalar_blocos,
-       medida_G, resolver_subproblema,
-       Opcoes, Estatisticas, bcdmo, descida_fs,
-       nao_dominados, multiplos_inicios, resumo, salvar_estatisticas,
-       hipervolume, espalhamento, metricas_frentes, perfil_desempenho, indicador_blocos
+export AbstractMOProblem, LpRegression, LinearPower, JOS1, Scalarized,
+       nobjectives, nvariables, objectives, objectives_step, block_jacobian, curvature_matrices, curvature_bound, curvature_psd,
+       synthetic_matrix, read_matrix, lp_regression_same_matrix, lp_regression_split_rows,
+       linear_power_blocks, consecutive_blocks, scale_blocks,
+       stationarity_measure, solve_subproblem,
+       BCDOptions, BCDStats, bcdmo, steepest_descent,
+       nondominated, multistart, summarize, save_stats,
+       hypervolume, spread, front_metrics, performance_profile, block_lipschitz_ratio
 
 end # module

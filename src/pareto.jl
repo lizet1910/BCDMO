@@ -1,87 +1,89 @@
 # ---------------------------------------------------------------------------
-# Frente de Pareto: múltiplos pontos iniciais, filtro de não dominados,
-# resumo e gravação das estatísticas
+# Pareto front: multiple starting points, nondominated filter,
+# summary and saving of the statistics
 # ---------------------------------------------------------------------------
 
-_domina(u, v) = all(u .<= v) && any(u .< v)
+_dominates(u, v) = all(u .<= v) && any(u .< v)
 
-"Índices das colunas não dominadas de F (r × N)."
-function nao_dominados(F::AbstractMatrix)
+"Indices of the nondominated columns of F (r × N)."
+function nondominated(F::AbstractMatrix)
     N = size(F, 2)
-    manter = trues(N)
+    keep = trues(N)
     for a in 1:N
         for b in 1:N
-            if b != a && _domina(view(F, :, b), view(F, :, a))
-                manter[a] = false
+            if b != a && _dominates(view(F, :, b), view(F, :, a))
+                keep[a] = false
                 break
             end
         end
     end
-    return findall(manter)
+    return findall(keep)
 end
 
 """
-    multiplos_inicios(P, blocos, N; opc, escala, semente, metodo)
+    multistart(P, blocks, N; opts, scale, seed, show_progress, method, points)
 
-Roda o Algoritmo 1 (metodo = :bcdmo) ou a máxima descida de Fliege e Svaiter
-(metodo = :fs, ou :fsbb com passo de Barzilai–Borwein e busca não monótona;
-ε, maxiter e maxaval vêm de `opc`) a partir de N pontos iniciais
-x0 = escala·randn(n), ou a partir das colunas de `pontos` (n × N), se fornecida;
-os pontos iniciais não dependem do método.
-Devolve (X, F, estatisticas), com X (n × N) e F (r × N).
+Run Algorithm 1 (method = :bcdmo) or the steepest descent of Fliege and Svaiter
+(method = :fs, or :fsbb with the Barzilai–Borwein step and nonmonotone line search;
+ε, maxiter, max_fevals, time_limit and stationarity_norm come from `opts`;
+:fsbb uses memory = 10) from N starting points
+x0 = scale·randn(n), or from the columns of `points` (n × N), if given;
+the starting points do not depend on the method.
+Return (X, F, stats_list), with X (n × N) and F (r × N).
 """
-function multiplos_inicios(P::ProblemaMO, blocos, N::Int;
-                           opc::Opcoes=Opcoes(), escala=1.0, semente::Int=1,
-                           mostrar::Bool=true, metodo::Symbol=:bcdmo,
-                           pontos::Union{Nothing,AbstractMatrix}=nothing)
-    rng = MersenneTwister(semente)
-    n = dim(P); r = nobj(P)
-    pontos === nothing || @assert size(pontos) == (n, N)
+function multistart(P::AbstractMOProblem, blocks, N::Int;
+                           opts::BCDOptions=BCDOptions(), scale=1.0, seed::Int=1,
+                           show_progress::Bool=true, method::Symbol=:bcdmo,
+                           points::Union{Nothing,AbstractMatrix}=nothing)
+    rng = MersenneTwister(seed)
+    n = nvariables(P); r = nobjectives(P)
+    points === nothing || @assert size(points) == (n, N)
     X = zeros(n, N); F = zeros(r, N)
-    ests = Estatisticas[]
+    stats_list = BCDStats[]
     for k in 1:N
-        x0 = pontos === nothing ? escala .* randn(rng, n) : Vector{Float64}(pontos[:, k])
-        if metodo == :fs
-            x, Fx, est = descida_fs(P, x0; ε=opc.ε, maxiter=opc.maxiter, maxaval=opc.maxaval, tempo_max=opc.tempo_max)
-        elseif metodo == :fsbb
-            x, Fx, est = descida_fs(P, x0; ε=opc.ε, maxiter=opc.maxiter, maxaval=opc.maxaval,
-                                    passo_bb=true, memoria=10, tempo_max=opc.tempo_max)
+        x0 = points === nothing ? scale .* randn(rng, n) : Vector{Float64}(points[:, k])
+        if method == :fs
+            x, Fx, stats = steepest_descent(P, x0; ε=opts.ε, maxiter=opts.maxiter, max_fevals=opts.max_fevals, time_limit=opts.time_limit,
+                                    stationarity_norm=opts.stationarity_norm)
+        elseif method == :fsbb
+            x, Fx, stats = steepest_descent(P, x0; ε=opts.ε, maxiter=opts.maxiter, max_fevals=opts.max_fevals,
+                                    bb_step=true, memory=10, time_limit=opts.time_limit, stationarity_norm=opts.stationarity_norm)
         else
-            x, Fx, est = bcdmo(P, x0, blocos; opc=opc)
+            x, Fx, stats = bcdmo(P, x0, blocks; opts=opts)
         end
         X[:, k] = x; F[:, k] = Fx
-        push!(ests, est)
-        mostrar && @printf("execução %4d/%d  %-10s iter = %6d  bloco0 = %5d  tempo = %.2fs\n",
-                           k, N, string(est.status), est.iter, est.passos_bloco0, est.tempo)
+        push!(stats_list, stats)
+        show_progress && @printf("run %4d/%d  %-10s iter = %6d  block0 = %5d  time = %.2fs\n",
+                           k, N, string(stats.status), stats.iter, stats.block0_steps, stats.elapsed)
     end
-    return X, F, ests
+    return X, F, stats_list
 end
 
-_mediana(v) = (s = sort(v); m = length(s); isodd(m) ? s[(m + 1) ÷ 2] : (s[m ÷ 2] + s[m ÷ 2 + 1]) / 2)
+_median(v) = (s = sort(v); m = length(s); isodd(m) ? s[(m + 1) ÷ 2] : (s[m ÷ 2] + s[m ÷ 2 + 1]) / 2)
 
-"Imprime medianas das estatísticas de várias execuções."
-function resumo(ests::Vector{Estatisticas})
-    conv = count(e -> e.status == :convergiu, ests)
-    @printf("convergiram: %d de %d\n", conv, length(ests))
-    for (nome, f) in (("iterações externas", e -> e.iter), ("avaliações de F", e -> e.avalF),
-                      ("cálculos de G_j", e -> e.avalGj), ("cálculos de G_0", e -> e.avalG0), ("gradientes equivalentes", e -> e.grad_equiv),
-                      ("passos no bloco 0", e -> e.passos_bloco0), ("tempo (s)", e -> e.tempo))
-        @printf("  mediana de %-20s %12.4g\n", nome * ":", _mediana(Float64.(map(f, ests))))
+"Print medians of the statistics of several runs."
+function summarize(stats_list::Vector{BCDStats})
+    conv = count(e -> e.status == :converged, stats_list)
+    @printf("converged: %d of %d\n", conv, length(stats_list))
+    for (name, f) in (("outer iterations", e -> e.iter), ("evaluations of F", e -> e.fevals),
+                      ("computations of G_j", e -> e.block_measure_evals), ("computations of G_0", e -> e.full_measure_evals), ("equivalent gradients", e -> e.grad_evals),
+                      ("steps in block 0", e -> e.block0_steps), ("time (s)", e -> e.elapsed))
+        @printf("  median of %-20s %12.4g\n", name * ":", _median(Float64.(map(f, stats_list))))
     end
-    frac = sum(e.passos_bloco0 for e in ests) / max(1, sum(e.iter for e in ests))
-    @printf("  fração de passos no bloco 0: %.4f\n", frac)
+    frac = sum(e.block0_steps for e in stats_list) / max(1, sum(e.iter for e in stats_list))
+    @printf("  fraction of steps in block 0: %.4f\n", frac)
 end
 
-"Grava as estatísticas (uma linha por execução) em CSV."
-function salvar_estatisticas(arquivo::AbstractString, ests::Vector{Estatisticas}, F::AbstractMatrix)
+"Write the statistics (one row per run) to a CSV file."
+function save_stats(file::AbstractString, stats_list::Vector{BCDStats}, F::AbstractMatrix)
     r = size(F, 1)
-    cab = ["execucao" "status" "iter" "avalF" "avalGj" "avalG0" "passos_bloco0" "duplicacoes" "grad_equiv" "sigma_final" "G_final" "residuo_max" "tempo" ["f$i" for i in 1:r]...]
-    linhas = [Any[k, string(e.status), e.iter, e.avalF, e.avalGj, e.avalG0, e.passos_bloco0,
-                  e.duplicacoes, e.grad_equiv, e.σfinal, e.Gfinal, e.residuo_max, e.tempo, F[:, k]...]
-              for (k, e) in enumerate(ests)]
-    open(arquivo, "w") do io
-        writedlm(io, cab, ',')
-        for l in linhas
+    col_names = ["execucao" "status" "iter" "avalF" "avalGj" "avalG0" "passos_bloco0" "duplicacoes" "grad_equiv" "sigma_final" "G_final" "residuo_max" "tempo" ["f$i" for i in 1:r]...]
+    rows = [Any[k, string(e.status), e.iter, e.fevals, e.block_measure_evals, e.full_measure_evals, e.block0_steps,
+                  e.doublings, e.grad_evals, e.σfinal, e.Gfinal, e.max_residual, e.elapsed, F[:, k]...]
+              for (k, e) in enumerate(stats_list)]
+    open(file, "w") do io
+        writedlm(io, col_names, ',')
+        for l in rows
             writedlm(io, permutedims(l), ',')
         end
     end

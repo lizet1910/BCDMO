@@ -1,0 +1,51 @@
+group: runs, equal iterations, equal evaluations of F, equal gradients
+competitors (synthetic)         16  4  4  4
+nonconvex_cauchy (real)         27  11  11  11
+nonconvex_power (real)          36  33  33  33
+real (real)                     106  106  106  106
+real (synthetic)                9  3  3  3
+rules (synthetic)               320  320  320  320
+scales (synthetic)              64  62  60  60
+
+differences:
+competitors | n=1000|c=0.0 | blocos, σ por bloco | 1                   iter     4913 /     4894  fevals     7482 /     7449  grad      432.2 /      427.2
+competitors | n=1000|c=0.0 | Fliege–Svaiter BB | 1                     iter     1038 /     1000  fevals     1256 /     1211  grad     1039.0 /     1001.0
+competitors | n=1000|c=1.0 | Fliege–Svaiter | 1                        iter    10479 /    10607  fevals   139782 /   141919  grad    10480.0 /    10608.0
+real | synthetic|c=0.0 | Fliege–Svaiter BB | 1                         iter     2473 /     2496  fevals     2523 /     2535  grad     2474.0 /     2497.0
+nonconvex_cauchy | ch6-6-b3 | só bloco 0 | 1                           iter     4845 /     4833  fevals     7274 /     7256  grad     4846.0 /     4834.0
+nonconvex_cauchy | mk10-b3 | só bloco 0 | 1                            iter    11670 /    11660  fevals    17510 /    17495  grad    11671.0 /    11661.0
+competitors | n=1000|c=0.0 | blocos, σ por bloco | 2                   iter     4835 /     4844  fevals     7363 /     7372  grad      583.8 /      578.6
+competitors | n=1000|c=0.0 | Fliege–Svaiter BB | 2                     iter     1739 /     1706  fevals     1964 /     1946  grad     1740.0 /     1707.0
+competitors | n=1000|c=1.0 | Fliege–Svaiter | 2                        iter    16150 /    16206  fevals   234728 /   235568  grad    16151.0 /    16207.0
+real | synthetic|c=1.0 | blocos, 1ª ordem | 1                          iter    67804 /    67992  fevals   101899 /   102188  grad    14893.9 /    14986.9
+nonconvex_power | mk10-b3 | blocos, 1ª ordem | 1                       iter     1487 /     1367  fevals     2273 /     2095  grad      190.7 /      175.2
+nonconvex_cauchy | mk10-b3 | Fliege–Svaiter BB | 1                     iter     8577 /     8600  fevals     8578 /     8601  grad     8578.0 /     8601.0
+nonconvex_cauchy | Franz6 | Fliege–Svaiter BB | 1                      iter     3089 /     3187  fevals     3094 /     3192  grad     3090.0 /     3188.0
+nonconvex_cauchy | Franz8 | Fliege–Svaiter BB | 1                      iter    13737 /    13706  fevals    13741 /    13710  grad    13738.0 /    13707.0
+nonconvex_cauchy | Franz10 | Fliege–Svaiter BB | 1                     iter     1160 /     1164  fevals     1209 /     1208  grad     1161.0 /     1165.0
+scales | n = 1000|0.0 | regra (ii) | 1                                 iter     6720 /     6588  fevals    10088 /     9890  grad     1179.8 /     1075.8
+competitors | n=1000|c=1.0 | blocos, σ por bloco | 1                   iter    68241 /    64557  fevals   102556 /    97029  grad    17743.8 /    16681.0
+competitors | n=1000|c=1.0 | Fliege–Svaiter BB | 1                     iter    16979 /    19045  fevals    18311 /    20194  grad    16980.0 /    19046.0
+real | synthetic|c=1.0 | blocos, 2ª ordem | 1                          iter     4282 /     4283  fevals     6534 /     6536  grad      529.9 /      530.8
+nonconvex_power | mk10-b3 | blocos, 2ª ordem | 1                       iter     1541 /     1743  fevals     2291 /     2597  grad      191.2 /      220.1
+nonconvex_cauchy | Franz5 | blocos, 1ª ordem | 1                       iter     9899 /     9931  fevals    14905 /    14951  grad     3043.9 /     3114.1
+nonconvex_cauchy | Franz7 | blocos, 1ª ordem | 1                       iter     2624 /     2617  fevals     3991 /     3982  grad      399.8 /      389.8
+nonconvex_cauchy | Franz9 | blocos, 1ª ordem | 1                       iter     3000 /     2992  fevals     4553 /     4544  grad      395.9 /      393.9
+scales | n = 1000|0.0 | regra (ii) | 2                                 iter     8587 /     8581  fevals    12888 /    12880  grad     1396.3 /     1393.8
+competitors | n=1000|c=1.0 | blocos, σ por bloco | 2                   iter    48550 /    47008  fevals    73015 /    70697  grad    16157.8 /    15111.8
+competitors | n=1000|c=1.0 | Fliege–Svaiter BB | 2                     iter    13500 /    13646  fevals    14589 /    14716  grad    13501.0 /    13647.0
+real | synthetic|c=0.0 | blocos, 2ª ordem | 1                          iter     2856 /     2905  fevals     4274 /     4353  grad      277.6 /      290.5
+real | synthetic|c=1.0 | só bloco 0 | 1                                iter    80538 /    80542  fevals   120822 /   120828  grad    80539.0 /    80543.0
+scales | n = 1000|1.0 | regra (ii) | 1                                 iter   200000 /   200000  fevals   300009 /   300013  grad    32316.1 /    33817.1
+competitors | n=1000|c=1.0 | só bloco 0, ρ = √2 | 1                    iter    37566 /    37571  fevals    56363 /    56371  grad    37567.0 /    37572.0
+real | synthetic|c=1.0 | Fliege–Svaiter BB | 1                         iter    43995 /    73133  fevals    46674 /    79145  grad    43996.0 /    73134.0
+nonconvex_cauchy | Franz5 | Fliege–Svaiter BB | 1                      iter     1368 /     1322  fevals     1409 /     1362  grad     1369.0 /     1323.0
+nonconvex_cauchy | Franz9 | Fliege–Svaiter BB | 1                      iter     1505 /     1511  fevals     1558 /     1566  grad     1506.0 /     1512.0
+scales | n = 1000|1.0 | regra (ii) | 2                                 iter   200000 /   200000  fevals   300012 /   300013  grad    35774.7 /    40597.1
+competitors | n=1000|c=1.0 | só bloco 0, ρ = √2 | 2                    iter    38145 /    38211  fevals    57235 /    57334  grad    38146.0 /    38212.0
+nonconvex_power | ch6-6-b3 | blocos, 1ª ordem | 1                      iter     1259 /     1226  fevals     1936 /     1886  grad      155.8 /      149.0
+nonconvex_cauchy | ch6-6-b3 | blocos, 1ª ordem | 1                     iter     6757 /     6708  fevals    10187 /    10110  grad     1020.2 /     1014.4
+nonconvex_cauchy | mk10-b3 | blocos, 1ª ordem | 1                      iter    25834 /    26040  fevals    38793 /    39105  grad     5147.1 /     5232.1
+nonconvex_cauchy | Franz6 | blocos, 1ª ordem | 1                       iter     5984 /     6022  fevals     9036 /     9092  grad     2534.3 /     2653.3
+nonconvex_cauchy | Franz8 | blocos, 1ª ordem | 1                       iter    22919 /    22396  fevals    34435 /    33652  grad     7798.6 /     7339.6
+nonconvex_cauchy | Franz10 | blocos, 1ª ordem | 1                      iter     4099 /     4092  fevals     6210 /     6197  grad      959.8 /      926.6
