@@ -20,7 +20,8 @@ makedocs(
     # open page is not left without files during the build
     clean = false,
     remotes = nothing,
-    format = Documenter.HTML(prettyurls=false, edit_link=nothing, mathengine=Documenter.KaTeX(), lang="pt-BR"),
+    format = Documenter.HTML(prettyurls=false, edit_link=nothing, mathengine=Documenter.KaTeX(), lang="pt-BR",
+                             repolink="https://github.com/lizet1910/BCDMO"),
     pages = [
         "Início" => "index.md",
         "Instalação" => "installation.md",
