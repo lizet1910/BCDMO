@@ -12,7 +12,7 @@ experiments/run_all.sh 2    # segunda sessão: tarefa timing (repetição das ex
 
 O script roda um processo por núcleo, cada um preso ao seu núcleo com `taskset` (variável `CPUS`; padrão: os oito
 núcleos de desempenho de um i9-12900K), com a álgebra linear em uma thread, e grava os registros em
-`experiments/logs/` (fora do controle de versão). A primeira sessão roda, nesta ordem: `indicator.jl` (que baixa as
+`experiments/logs/` (fora do controle de versão). Cada sessão só começa depois que a carga média da máquina (5 min) fica abaixo de 1 por 10 minutos (`WAIT_IDLE=0` desliga a espera) e, enquanto roda, grava a cada minuto a carga e os processos de outros usuários acima de 20% de CPU em `experiments/results/load/session<1|2>.txt` (resumo em `section5.jl`). A primeira sessão roda, nesta ordem: `indicator.jl` (que baixa as
 matrizes reais na primeira vez); `indicator.jl local`, `time_profile.jl` e `matrices.jl` em paralelo; e as tarefas
 `rules`, `scales`, `competitors`, `real`, `nonconvex`, `columns`, `intro`, `real_eps3`, `sensitivity`,
 `acceptance`, `family2`, `fronts` e `cauchy_budget`, cada uma com todos os processos. Depois, as análises:

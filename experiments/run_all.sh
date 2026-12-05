@@ -6,8 +6,11 @@
 #   experiments/run_all.sh 2    second session: task timing (repetition of the timed runs, Sec. 5.1)
 #
 # Environment: CPUS (cores, one process each; default the eight performance cores of an i9-12900K, "0 2 4 6 8 10 12
-# 14"), JULIA (default julia), BCDMO_PROTOCOL (default current). Logs: experiments/logs/ (not versioned). Run from a
-# git clone, so that every CSV line records the commit (common.jl, provenance).
+# 14"), JULIA (default julia), BCDMO_PROTOCOL (default current), WAIT_IDLE (default 1: start only after the 5-minute
+# load average of the machine stays below 1 for 10 minutes). Logs: experiments/logs/ (not versioned). During the
+# session, the load average and the processes of other users above 20% CPU are recorded every minute in
+# experiments/results/load/session<1|2>.txt (versioned, summarized by analysis/section5.jl). Run from a git clone, so
+# that every CSV line records the commit (common.jl, provenance).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 read -ra C <<< "${CPUS:-0 2 4 6 8 10 12 14}"
@@ -15,7 +18,27 @@ NW=${#C[@]}
 J="${JULIA:-julia} --project=experiments"
 export BCDMO_PROTOCOL=${BCDMO_PROTOCOL:-current}
 LOG=experiments/logs/session$1
-mkdir -p "$LOG"
+mkdir -p "$LOG" experiments/results/load
+
+if [ "${WAIT_IDLE:-1}" = 1 ]; then
+    echo "$(date +%FT%T) waiting for the machine to be idle"
+    calm=0
+    while [ "$calm" -lt 10 ]; do
+        if awk -v l="$(cut -d' ' -f2 /proc/loadavg)" 'BEGIN { exit !(l < 1) }'; then calm=$((calm + 1)); else calm=0; fi
+        sleep 60
+    done
+fi
+
+# load monitor: date, load averages (1, 5, 15 min), processes of other users above 20% CPU (user:command:%CPU)
+(
+    while true; do
+        echo "$(date +%FT%T) $(cut -d' ' -f1-3 /proc/loadavg) $(ps -eo user:32,pcpu,comm --no-headers |
+            awk -v me="$(id -un)" '$1 != me && $2 > 20 { printf "%s:%s:%s ", $1, $3, $2 }')"
+        sleep 60
+    done
+) >> "experiments/results/load/session$1.txt" &
+MONITOR=$!
+trap 'kill $MONITOR 2> /dev/null' EXIT
 
 # run_tasks t1 t2 ...: each task file with NW workers in parallel; stops if a worker fails
 run_tasks() {

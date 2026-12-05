@@ -46,6 +46,22 @@ function report_provenance(tasks)
     end
 end
 
+"Load of the machine during each session (experiments/run_all.sh): largest 1-minute load average and the minutes in
+which processes of other users above 20% CPU were seen."
+function report_load()
+    say("Load of the machine during the sessions (results/load): minutes recorded, largest 1-minute load average, " *
+        "minutes with processes of other users above 20% CPU")
+    for s in (1, 2)
+        file = joinpath(RESULTS, "load", "session$s.txt")
+        isfile(file) || (say("  session $s: no file"); continue)
+        L = [split(l) for l in eachline(file) if !isempty(strip(l))]
+        isempty(L) && (say("  session $s: empty"); continue)
+        foreign = filter(l -> length(l) > 4, L)
+        say("  session $s: $(length(L)) minutes, $(L[1][1]) to $(L[end][1]); largest load $(maximum(parse(Float64, l[2]) for l in L)); " *
+            "with other processes: $(length(foreign))", isempty(foreign) ? "" : " (" * join(unique(join(split(x, ':')[1:2], ':') for l in foreign for x in l[5:end]), " ") * ")")
+    end
+end
+
 "Status of the runs of each task: counts of each status, runs with blocks removed by the safeguards, groups with runs
 that did not converge."
 function report_status(tasks)
@@ -244,6 +260,7 @@ function main()
     all_tasks = (first_session..., "intro", "cauchy_budget", "real_eps3", "sensitivity", "acceptance", "family2", "fronts",
                  "timing")
     report_provenance(all_tasks)
+    report_load()
     report_status(all_tasks)
     report_repetition(S1, S2)
     report_intro()
