@@ -53,11 +53,12 @@ julia --project=experiments experiments/analysis/section5.jl $BCDMO_PROTOCOL
 julia --project=experiments experiments/analysis/supplement.jl $BCDMO_PROTOCOL
 ```
 
-Os arquivos de tarefas são `rules`, `scales`, `competitors`, `real`, `nonconvex`, `columns`, `timing` e `timing2`
-(texto principal; as duas últimas repetem execuções para a comparação de tempos) e
+Os arquivos de tarefas são `rules`, `scales`, `competitors`, `real`, `nonconvex`, `columns`, `intro` e `timing`
+(texto principal; a última repete as execuções cronometradas numa segunda sessão) e
 `real_eps3`, `sensitivity`, `acceptance`, `family2`, `fronts` e `cauchy_budget` (material suplementar), além de
-`experiments/time_profile.jl` e `experiments/indicator.jl local`. A documentação (páginas *Experimentos* e
-*Execução*) dá, para cada tabela e figura, a tarefa, as instâncias, as opções e o custo (cerca de 38 h de CPU no
+`experiments/time_profile.jl`, `experiments/matrices.jl` e `experiments/indicator.jl local`. As duas sessões dos
+resultados do manuscrito foram rodadas por `experiments/run_all.sh 1` e `experiments/run_all.sh 2`. A documentação (páginas *Experimentos* e
+*Execução*) dá, para cada tabela e figura, a tarefa, as instâncias, as opções e o custo (cerca de 50 h de CPU no
 total). Todos os dados e pontos iniciais usam sementes fixas; os tempos, e as contagens de iterações de algumas
 instâncias, dependem da máquina.
 

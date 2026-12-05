@@ -16,6 +16,8 @@
 #   (kind=:real, name, construction)            SuiteSparse matrix (data/), q = 10 blocks, x0 = randn(seed 3).
 #   (kind=:linear_power, ω)                     Family 2: linear_power_blocks(consecutive_blocks(100, 5), 2;
 #       p = 1.5, overlap = ω, seed = 1); x0 = randn(seed 3).
+#   (kind=:intro)                               example of the Introduction: f_i(x) = x_i + ‖x‖²/2, n = 2 (Family 2
+#       with a = I and p = 2), blocks {1} and {2}, x0 = 0.
 #   (kind=:coupling, structure=:uniform|:band, param, equal::Bool)   coupling family of the revision (E6):
 #       n = 1000, m = 2000, 10 blocks of 100, entries N(0,1) scaled by 1/√(rows of the column).
 #       :uniform: sparse with density param (+1 entry per column); param = 1 is dense. :band: block j dense on
@@ -161,6 +163,8 @@ function build(spec)
     elseif kind === :linear_power
         blocks = consecutive_blocks(100, 5)
         return linear_power_blocks(blocks, 2; p=1.5, overlap=spec.ω, seed=1), blocks, 1.0, 3
+    elseif kind === :intro
+        return LinearPower(Matrix(1.0I, 2, 2), 2.0), [[1], [2]], 0.0, 3
     elseif kind === :coupling
         n, m, q = 1000, 2000, 10
         As = [coupling_matrix(spec.structure, spec.param, m, n, q, seed) for seed in (1, 11)]

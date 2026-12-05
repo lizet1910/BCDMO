@@ -2,25 +2,30 @@
 
 ## Ordem
 
+Os resultados do manuscrito foram gerados, num clone git do repositório (para que cada linha de CSV grave o commit),
+por
+
 ```bash
-cd BCDMO
-export BCDMO_PROTOCOL=current        # ou original, para reproduzir o código original
-J="julia --project=experiments"
-$J experiments/indicator.jl          # L/L̄ (results/indicator/indicator.csv)
-$J experiments/indicator.jl local    # indicador local (S2.5), 30 execuções
-for t in rules scales competitors real nonconvex columns real_eps3 sensitivity acceptance family2 fronts cauchy_budget \
-         timing timing2; do
-  for w in $(seq 1 $NW); do $J experiments/runner.jl $t $w $NW & done; wait   # NW processos em paralelo
-done
-$J experiments/time_profile.jl $BCDMO_PROTOCOL
-$J experiments/analysis/tables.jl $BCDMO_PROTOCOL
-$J experiments/analysis/profiles.jl $BCDMO_PROTOCOL
-$J experiments/analysis/section5.jl $BCDMO_PROTOCOL
-$J experiments/analysis/supplement.jl $BCDMO_PROTOCOL
+experiments/run_all.sh 1    # primeira sessão: indicadores, matrices.jl, time_profile.jl e todos os arquivos de tarefas
+experiments/run_all.sh 2    # segunda sessão: tarefa timing (repetição das execuções cronometradas, Seção 5.1)
 ```
 
-As matrizes reais são baixadas na primeira vez (rode `indicator.jl` sozinho antes, para que os processos não
-baixem o mesmo arquivo ao mesmo tempo).
+O script roda um processo por núcleo, cada um preso ao seu núcleo com `taskset` (variável `CPUS`; padrão: os oito
+núcleos de desempenho de um i9-12900K), com a álgebra linear em uma thread, e grava os registros em
+`experiments/logs/` (fora do controle de versão). A primeira sessão roda, nesta ordem: `indicator.jl` (que baixa as
+matrizes reais na primeira vez); `indicator.jl local`, `time_profile.jl` e `matrices.jl` em paralelo; e as tarefas
+`rules`, `scales`, `competitors`, `real`, `nonconvex`, `columns`, `intro`, `real_eps3`, `sensitivity`,
+`acceptance`, `family2`, `fronts` e `cauchy_budget`, cada uma com todos os processos. Depois, as análises:
+
+```bash
+J="julia --project=experiments"
+$J experiments/analysis/tables.jl current
+$J experiments/analysis/profiles.jl current
+$J experiments/analysis/section5.jl current
+$J experiments/analysis/supplement.jl current
+```
+
+Uma tarefa isolada roda com `$J experiments/runner.jl <tarefa> <w> <nw>` (ver [Pipeline](pipeline.md)).
 
 ## Custo
 
@@ -38,11 +43,12 @@ validação (Intel i9-12900K), os tempos ficaram entre 0,6 e 1,2 vez estes.
 | `nonconvex` (Tab. 3) | 740 | 20 806 s |
 | `cauchy_budget` | 12 | 3 600 s |
 | `columns` (Seção 5.4)¹ | 120 | ≈ 120 s |
-| `timing` e `timing2` (repetição da Seção 5.1)¹ | 2 260 | ≈ 37 000 s |
+| `timing` (repetição da Seção 5.1)¹ | 2 680 | ≈ 80 000 s² |
 | `fronts`, `sensitivity`, `acceptance`, `family2`, `time_profile`, indicadores | ≈ 4 000 | ≈ 5 500 s |
-| **Total** | | **≈ 137 000 s ≈ 38 h** |
+| **Total** | | **≈ 180 000 s ≈ 50 h** |
 
 ¹ Tarefas acrescentadas na revisão; tempo na máquina de validação.
+² Soma das tarefas repetidas (`rules`, `competitors`, `real`, `nonconvex`, `columns`).
 
 As execuções mais caras são as de FS e da variante só bloco 0 reiniciada com ``n = 5000``, ``c = 1`` (cerca de
 11 500 s cada) e as dos métodos por blocos de segunda ordem com a perda de Cauchy (cerca de 16 min cada).

@@ -17,7 +17,9 @@ experiments/
   time_profile.jl  composição do tempo (S1.4)
   analysis/      summaries.jl, tables.jl, profiles.jl e section5.jl (texto principal), supplement.jl,
                  validation.jl
-  results/<tarefa>/w<w>.csv    execuções (um arquivo por processo)
+  matrices.jl    dimensões das matrizes reais e linhas atingidas por bloco
+  run_all.sh     lançamento das duas sessões (taskset, um processo por núcleo)
+  results/<tarefa>/w<w>_<protocolo>.csv    execuções (um arquivo por processo)
   tables/        corpos das tabelas em LaTeX, figuras, relatório em texto
 ```
 
@@ -33,6 +35,7 @@ model=:hess)`); `instance(spec, k)` constrói o problema uma vez por processo e 
 | `:family1_r3` | Família 1, ``r = 3``, construção (b) de uma matriz ``300\times50``, ``p = (1{,}5; 1{,}7; 1{,}9)`` |
 | `:real` | matriz da SuiteSparse, construção (a) ou (b), ``q = 10`` |
 | `:linear_power` | Família 2 com sobreposição ``\omega`` |
+| `:intro` | exemplo da introdução: ``f_i(x) = x_i + \|x\|^2/2``, ``n = 2``, blocos ``\{1\}`` e ``\{2\}``, ``x^0 = 0`` |
 | `:ff1` | FF1 com ``n = 1000`` e pontos iniciais espalhados ao longo do conjunto de Pareto |
 | `:scalarized` | soma ponderada de outra instância, com o ``k``-ésimo peso |
 | `:coupling`, `:conditioning`, `:gaussian` | famílias da revisão (acoplamento entre blocos, condicionamento) |
@@ -68,7 +71,7 @@ BCDMO_PROTOCOL=original julia --project=experiments experiments/runner.jl rules 
 ```
 
 roda as tarefas ``i`` de `tasks/rules.jl` com ``i \bmod 8 = 3`` (processo 3 de 8) e acrescenta as linhas em
-`results/rules/w3.csv`. Pode ser retomado: tarefas já gravadas no arquivo são puladas. Cada linha tem o
+`results/rules/w3_original.csv` (sufixo: o protocolo das tarefas). Pode ser retomado: tarefas já gravadas no arquivo são puladas. Cada linha tem o
 identificador, o rótulo da instância, ``k``, método, protocolo, ``\epsilon``, norma, os campos `RUN_FIELDS` de
 [`BCDStats`](@ref) (status, iter, fevals, grad\_evals, matrix\_passes, block0\_steps, doublings, doublings\_step5,
 numerical\_discards, max\_residual, os custos do bloco 0, Gfinal, σfinal), ``F`` no ponto final, o tempo (mínimo

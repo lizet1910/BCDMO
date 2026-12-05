@@ -14,8 +14,8 @@ Análises:
 | Script | Saída |
 | :--- | :--- |
 | `analysis/tables.jl` | corpos das tabelas (`tab_regras`, `tab_sinteticas`, `tab_cauchy`, e as tabelas da seção [Fora do texto principal](@ref fora-do-texto)) |
-| `analysis/profiles.jl` | Fig. 1 (`pp_convex_grad`, `pp_convex_time`) e as frações citadas no texto (impressas na tela) |
-| `analysis/section5.jl` | `section5_<protocolo>.txt`: números do texto que não estão nas tabelas (participação do bloco 0, razões entre métodos, normas das colunas, tempos nas duas sessões, segunda ordem) |
+| `analysis/profiles.jl` | Fig. 1 (`pp_convex_grad`, `pp_convex_time`) e `profiles_<protocolo>.txt`: frações citadas no texto e instâncias dos problemas em que cada método foi o mais barato ou ficou a mais de 4 vezes do melhor |
+| `analysis/section5.jl` | `section5_<protocolo>.txt`: procedência e status de todas as execuções e os números do texto que não estão nas tabelas (exemplo da introdução, razões entre as regras, participação do bloco 0, razões entre métodos, normas das colunas, dimensões das matrizes reais, tempos nas duas sessões, segunda ordem, execuções de 300 s) |
 | `analysis/supplement.jl` | `supplement_<protocolo>.txt`, com a comparação dos pontos finais e as rejeições no Passo 6 com a perda de Cauchy |
 
 ## 5.1 Implementação e medidas de custo
@@ -25,16 +25,23 @@ Análises:
 - Tempo: oito execuções simultâneas, cada uma presa a um núcleo de desempenho (Intel i9-12900K) e com a álgebra
   linear em uma thread; `warm_up()` compila os métodos antes da primeira tarefa. Na Tab. 1, o tempo é o menor de 5
   repetições; nas demais, o de uma execução.
-- **Repetição em outra sessão.** As tarefas `timing` (2080 execuções: `real`, `nonconvex` e `competitors` sem FS) e
-  `timing2` (180: FS de `competitors` e todas as execuções de `columns`) repetem execuções da primeira sessão com os
-  mesmos identificadores. `section5.jl` (bloco "Sec. 5.1") compara, execução a execução, iterações, avaliações de
-  ``F`` e gradientes equivalentes: 2255 das 2260 são idênticas; as 5 restantes são execuções de FS com
-  ``n = 5000``, ``c = 1``, interrompidas pelo limite de tempo, cujas contagens dependem da velocidade.
+- **Repetição em outra sessão.** A tarefa `timing` (2680 execuções: todas as de `rules`, `competitors`, `real`,
+  `nonconvex` e `columns`) repete, numa segunda sessão (`experiments/run_all.sh 2`), as execuções cujos tempos o texto
+  compara, com os mesmos identificadores. `section5.jl` (bloco "Sec. 5.1") compara, execução a execução, iterações,
+  avaliações de ``F`` e gradientes equivalentes e lista as execuções que diferem.
+- **Procedência e status.** `section5.jl` imprime, por tarefa, a procedência das execuções (commit, Julia, threads
+  do BLAS, máquina, processador, datas) e a contagem de cada status (convergiu, limite de iterações, de avaliações ou
+  de tempo, descartes numéricos), com os grupos em que alguma execução não convergiu.
 - **Critério para os tempos.** Um método é dito mais rápido que outro quando sua mediana de tempo é menor nas duas
   sessões; caso contrário, os tempos são próximos. `section5.jl` imprime, para cada comparação do texto, a relação
   e as razões nas duas sessões. As tabelas trazem os tempos da primeira sessão.
 
 ## 5.3 Tab. 1 `tab:regras`: regras para σ e uso do bloco 0
+
+- **Exemplo da introdução**: tarefa `intro` (instância `:intro`, ``f_i(x) = x_i + \|x\|^2/2``, ``n = 2``, blocos
+  ``\{1\}`` e ``\{2\}``, ``x^0 = 0``; método `blocks`). `section5.jl`, bloco "Sec. 5.3, example": todos os passos
+  aceitos estão no bloco 0 quando `block0_steps = iter` e não há descartes numéricos (os blocos próprios só saem de
+  ``C`` no Passo 3).
 
 - Tarefa `rules` (320 execuções). Instâncias: Família 1 com ``r = 2`` (construção (a), ``200\times50``, densidade
   0,1, blocos de 5); Família 1 com ``r = 3`` (construção (b), ``300\times50``, ``p = (1{,}5; 1{,}7; 1{,}9)``);
@@ -42,7 +49,7 @@ Análises:
   repetições.
 - Métodos: `rule_i`, `rule_ii`, `blocks` (regra (iii)), `block0`.
 - Colunas: problema, regra, iterações, avaliações de ``F``, gradientes equivalentes, passos no bloco 0, tempo
-  (`tab_regras`).
+  (`tab_regras`). Razões entre as regras e tempos nas duas sessões: `section5.jl`, bloco "Sec. 5.3, rules".
 - **Participação do bloco 0** (texto da seção): `section5.jl`, bloco "Sec. 5.3". Para o método por blocos com a
   regra por bloco e o modelo linear, execuções que atingiram a tolerância: medianas, por instância, da fração dos
   passos aceitos dados no bloco 0 e das frações dos gradientes, das passadas e do tempo gastas na fase do bloco 0
@@ -69,6 +76,8 @@ Análises:
   `normalize = true`), e uma matriz densa ``2000\times1000`` com colunas de norma aproximadamente 1 e 10 blocos de
   tamanho 100 (`:conditioning` com `base = :uniform` e ``d = 1``), ambas com ``A_1 = A_2``; métodos `blocks`, `block0`, `fs`, `fsbb`.
 - Razões citadas no texto: `section5.jl`, bloco "Sec. 5.4, column norms".
+- Variantes da seção S2.1 (`block0_rho2`, `block0_reset`) contra o método por blocos e a variante só bloco 0, nas
+  duas sessões: `section5.jl`, bloco "Sec. 5.4, synthetic matrices".
 
 ### Fig. 1 `fig:perfis-convexos`: perfis de desempenho
 
@@ -81,6 +90,9 @@ Análises:
 
 ### Matrizes reais e modelo de segunda ordem
 
+- Dimensões das matrizes reais e fração das linhas atingidas por cada bloco na construção (a):
+  `experiments/matrices.jl` (`results/matrices/matrices.csv`); resumo em `section5.jl`, bloco "Sec. 5.4, real
+  matrices (matrices.jl)".
 - Tarefa `real`: as nove matrizes da SuiteSparse, construção (a), 20 pontos; sintéticas com ``n = 2000``,
   ``c\in\{0,1\}``, 10 pontos; `maxiter` ``3\cdot10^5``, `max_fevals` ``3\cdot10^6``. Métodos: `blocks` com os
   modelos `:linear` e `:hess`; `block0` com `:linear` e `:hess_total` (não em Franz8, ``n = 7176 > 5000``, nem

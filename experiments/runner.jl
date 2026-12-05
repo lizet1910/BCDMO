@@ -6,7 +6,8 @@
 #   id, instance (see instances.jl), k (starting point), method (see methods.jl), protocol, ε,
 #   stationarity_norm, maxiter, max_fevals, time_limit, reps.
 # Worker w of nworkers runs the tasks at positions i with mod1(i, nworkers) == w and writes
-# experiments/results/<task>/w<w>.csv. Resumable: tasks whose id is already in the file are skipped.
+# experiments/results/<task>/w<w>_<protocol>.csv (w<w>.csv if the tasks mix protocols). Resumable: tasks whose id is
+# already in the file are skipped.
 # The time is the minimum over `reps` repetitions; the other columns come from the first one. BLAS runs in one
 # thread, so that every method is timed in one thread.
 
@@ -25,7 +26,8 @@ function main(args)
     list = Base.invokelatest(tasks)
 
     dir = joinpath(RESULTS, task); mkpath(dir)
-    file = joinpath(dir, "w$(worker).csv")
+    protocols = unique(t.protocol for t in list)
+    file = joinpath(dir, length(protocols) == 1 ? "w$(worker)_$(protocols[1]).csv" : "w$(worker).csv")
     done = Set{String}()
     if isfile(file)
         for (i, l) in enumerate(eachline(file))
