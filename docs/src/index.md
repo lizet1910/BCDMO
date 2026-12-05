@@ -42,9 +42,10 @@ Algoritmo 1 resolve isso com um passo em todas as variáveis, o bloco 0, dado ap
 consegue progredir; o critério de parada usa a medida calculada em todas as variáveis, de modo que o método só
 para em pontos ``\epsilon``-Pareto-estacionários.
 
-Os experimentos procuram responder com que frequência o bloco 0 é usado, qual regra de atualização do parâmetro de
-regularização funciona melhor, em que problemas a descida por blocos compensa em relação aos métodos que atualizam
-todas as variáveis e se as conclusões se mantêm com modelos de segunda ordem e com objetivos não convexos.
+Os experimentos ilustram os resultados teóricos: verificam com que frequência e a que custo o passo no bloco 0 é
+usado, o efeito da regra com um parâmetro por bloco, em que problemas a descida por blocos compensa em relação a
+métodos que atualizam todas as variáveis e o comportamento do método com modelos de segunda ordem, possivelmente
+indefinidos, em problemas não convexos.
 
 ## Conteúdo
 
@@ -55,7 +56,7 @@ todas as variáveis e se as conclusões se mantêm com modelos de segunda ordem 
 - Experimentos: [pipeline](experiments/pipeline.md) (instâncias, métodos, protocolos, executor, análises),
   [execução](experiments/running.md) (comandos e custo), [texto principal](experiments/main_text.md) e
   [material suplementar](experiments/supplementary.md) (uma seção por tabela ou figura).
-- Resultados: [validação](results/validation.md) contra o código e os dados submetidos, e
+- Resultados: [validação](results/validation.md) contra o código e os dados originais, e
   [tabelas e figuras](results/tables.md).
 - [Referência da API](api.md) (as docstrings estão em inglês, como o código).
 
@@ -67,6 +68,6 @@ todas as variáveis e se as conclusões se mantêm com modelos de segunda ordem 
 | `test/` | Testes de unidade e regressão de contagens exatas (`Pkg.test()`). |
 | `experiments/` | Pipeline dos experimentos: ambiente próprio, instâncias, métodos, executor, arquivos de tarefas, análises, resultados das rodadas de validação. |
 | `docs/` | Esta documentação. |
-| `resultados/` | Arquivos CSV da versão submetida (mantidos até os experimentos revisados os substituírem). |
-| `figuras/` | Figuras da versão submetida, com rótulos em português. |
+| `resultados/` | Arquivos CSV da versão original dos experimentos (mantidos até os experimentos revisados os substituírem). |
+| `figuras/` | Figuras da versão original dos experimentos, com rótulos em português. |
 | `figuras_en/` | As mesmas figuras, com rótulos em inglês. |

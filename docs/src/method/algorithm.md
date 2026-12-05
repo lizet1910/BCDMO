@@ -73,7 +73,7 @@ Passo 3.
     (teorema de descida suficiente, Seção 4.1 do manuscrito); em ponto flutuante, quando o decréscimo exigido ``\alpha\epsilon^2/(16\sigma)``
     fica abaixo do arredondamento de ``F``, o teste pode não ser decidido, e o limite impede que o método fique
     dobrando ``\sigma`` sem fim. Com ``\epsilon = 10^{-2}`` o limite não foi atingido nas execuções verificadas. O
-    código submetido não tinha esse limite (protocolo `:published`, `max_doublings = typemax(Int)`).
+    código original não tinha esse limite (protocolo `:original`, `max_doublings = typemax(Int)`).
 
 ## Regras para σ após um passo aceito (Passo 6)
 
@@ -99,8 +99,8 @@ mesmo teste, o que isola o efeito da decomposição.
 
 | Opção | Padrão | Efeito |
 | :--- | :--- | :--- |
-| `reuse_gradients` | `true` | o Passo 7 monta ``\nabla F(x^k)`` com os gradientes parciais do Passo 3, calculados no mesmo ``x^k``: mesmos iterados, um gradiente equivalente a menos por iteração no bloco 0. O código submetido recalculava (`false`). |
-| `max_doublings` | `30` | rejeições consecutivas do mesmo passo; ao exceder, um bloco próprio sai de ``C`` e o bloco 0 para com `:stagnation` (`numerical_discards`). O código submetido não tinha limite. Nunca atingido com ``\epsilon = 10^{-2}`` nos experimentos. |
+| `reuse_gradients` | `true` | o Passo 7 monta ``\nabla F(x^k)`` com os gradientes parciais do Passo 3, calculados no mesmo ``x^k``: mesmos iterados, um gradiente equivalente a menos por iteração no bloco 0. O código original recalculava (`false`). |
+| `max_doublings` | `30` | rejeições consecutivas do mesmo passo; ao exceder, um bloco próprio sai de ``C`` e o bloco 0 para com `:stagnation` (`numerical_discards`). O código original não tinha limite. Nunca atingido com ``\epsilon = 10^{-2}`` nos experimentos. |
 | `numerical_safeguard` | `false` | retira um bloco quando o decréscimo previsto pelo modelo linear fica abaixo do arredondamento. |
 | `difference_test` | `false` | testa ``F(x+s)-F(x)`` calculado diretamente ([`BCDMO.objectives_delta`](@ref)). |
 | `stationarity_norm` | `:max` | `:euclidean` troca ``\|\cdot\|_\infty`` por ``\|\cdot\|_2`` em ``G_j``. |
@@ -111,5 +111,5 @@ Todas as opções estão em [`BCDOptions`](@ref); os contadores de uma execuçã
 ## Parâmetros usados nos experimentos
 
 ``\alpha = 10^{-4}``, ``\theta = 1``, ``\sigma_0 = 1``, ``\epsilon = 10^{-2}`` (``10^{-3}`` na Tab. S1 e no FF1),
-blocos cíclicos, regra `:per_block` com ``\rho=\sqrt2``. Os dois protocolos (código submetido e padrões atuais)
+blocos cíclicos, regra `:per_block` com ``\rho=\sqrt2``. Os dois protocolos (código original e padrões atuais)
 estão descritos em [Pipeline](../experiments/pipeline.md#Métodos-e-protocolos).

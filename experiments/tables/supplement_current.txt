@@ -1,0 +1,168 @@
+S2.3 profile of grad_evals (180 problems): fraction with ratio 1, ≤ 2 and finite
+  blocks, first order          0.000  0.128  1.000
+  blocks, second order         0.217  0.606  1.000
+  block 0 only                 0.078  0.261  1.000
+  block 0 only, second order   0.672  0.878  0.889
+  Fliege–Svaiter               0.056  0.294  1.000
+  Fliege–Svaiter BB            0.033  0.417  1.000
+S2.3 profile of elapsed (180 problems): fraction with ratio 1, ≤ 2 and finite
+  blocks, first order          0.033  0.167  1.000
+  blocks, second order         0.000  0.011  1.000
+  block 0 only                 0.033  0.494  1.000
+  block 0 only, second order   0.000  0.000  0.889
+  Fliege–Svaiter               0.000  0.000  1.000
+  Fliege–Svaiter BB            0.933  1.000  1.000
+S2.2 median grad. FS / FS-BB (tab:grad)
+  ch6-6-b3                     0.90
+  ch7-8-b2                     0.97
+  mk10-b3                      0.98
+  Franz5                       2.47
+  Franz6                       1.54
+  Franz7                       1.90
+  Franz8                       1.30
+  Franz9                       1.69
+  Franz10                      1.66
+  Synthetic, $c=0$             0.73
+  Synthetic, $c=1$             0.76
+S3.1 r = 2: 100 runs, 100 converged, 100 nondominated; medians iter 506, fevals 806, block 0 10; Σ block 0 / Σ iter = 0.0225; largest residual of (7) 5.33e-15
+S3.1 r = 3: 200 runs, 200 converged, 200 nondominated; medians iter 342, fevals 542, block 0 12; Σ block 0 / Σ iter = 0.0379; largest residual of (7) 4.11e-15
+S1.2 per-block rule: σ/√2 (blocks) and σ/2 (blocks_rho2); medians
+  group                                         conv.      iter    fevals  rejections     grad.    σ final      time
+  sensitivity|Franz5|blocks                     10/10       633      1002         368        78         64    0.2394
+  sensitivity|Franz5|blocks_rho2                10/10       657      1358         702        79         48    0.2857
+  sensitivity|ch6-6-b3|blocks                   10/10       637      1006         369        77       45.3    0.1137
+  sensitivity|ch6-6-b3|blocks_rho2              10/10       691      1418         726        79         32    0.1409
+  sensitivity|family1_r2|blocks                 20/20       492       788         295        85        128  0.008318
+  sensitivity|family1_r2|blocks_rho2            20/20       476       990         515        79         64  0.007959
+  sensitivity|family1_r3|blocks                 20/20       354       560         203        68         32   0.04632
+  sensitivity|family1_r3|blocks_rho2            20/20       344       706         361        58         12   0.04174
+  sensitivity|family2_w0|blocks                 20/20       914      1310         395       207         16  0.007743
+  sensitivity|family2_w0|blocks_rho2            20/20       983      1770         790       219         16  0.009222
+  sensitivity|family2_w1|blocks                 20/20      1249      1678         428       466         16   0.01651
+  sensitivity|family2_w1|blocks_rho2            20/20      1310      2172         861       446          8   0.01706
+  sensitivity|n=1000|c=0.0|blocks               10/10      4683      7131        2447       453        181    0.5277
+  sensitivity|n=1000|c=0.0|blocks_rho2          10/10      4577      9249        4671       436         96    0.5991
+  sensitivity|n=1000|c=1.0|blocks               10/10     44750     67318       22567      8315   1.64e+04     5.155
+  sensitivity|n=1000|c=1.0|blocks_rho2          10/10     43795     87766       43970      8806   8.19e+03     6.166
+S1.3 acceptance tests (blocks_mixed, blocks, blocks_sigma); medians
+  group                                         conv.      iter    fevals  rejections     grad.    σ final      time
+  acceptance|family1_r2|blocks                  20/20       492       788         295        85        128  0.007141
+  acceptance|family1_r2|blocks_mixed            20/20       492       788         295        85        128  0.007965
+  acceptance|family1_r2|blocks_sigma            20/20       492       788         295        85        128  0.007307
+  acceptance|family1_r3|blocks                  20/20       354       560         203        68         32   0.05118
+  acceptance|family1_r3|blocks_mixed            20/20       354       560         203        68         32   0.04624
+  acceptance|family1_r3|blocks_sigma            20/20       354       560         203        68         32     0.051
+  acceptance|family2_w0|blocks                  20/20       914      1310         395       207         16  0.007655
+  acceptance|family2_w0|blocks_mixed            20/20       914      1310         395       207         16   0.00765
+  acceptance|family2_w0|blocks_sigma            20/20       914      1310         395       208         16   0.00765
+  acceptance|family2_w1|blocks                  20/20      1249      1678         428       466         16   0.01594
+  acceptance|family2_w1|blocks_mixed            20/20      1249      1678         428       466         16   0.01606
+  acceptance|family2_w1|blocks_sigma            20/20      1249      1677         428       466         16   0.01432
+S1.4 composition of the time (median of the fractions over the runs, %)
+  instance                                 method      time   grad      G    sub      F   copy   sync   rest
+  kind=real;name=ch7-8-b2;construction=a   blocks     0.266    3.4    2.1    0.6   60.9    0.5   32.2    0.1
+  kind=real;name=ch7-8-b2;construction=a   block0     0.019    3.5    2.2    0.9   64.9    0.3   26.8    0.0
+  kind=real;name=ch7-8-b2;construction=a   fsbb       0.016    4.3    2.8    0.6   92.0    0.1    0.0    0.0
+  kind=real;name=Franz5;construction=a     blocks     0.183    4.0    4.2    1.6   59.1    1.2   30.4    0.1
+  kind=real;name=Franz5;construction=a     block0     0.213    5.9    7.8    3.8   54.0    0.8   27.2    0.0
+  kind=real;name=Franz5;construction=a     fsbb       0.085    8.5    9.9    2.8   78.7    0.2    0.0    0.0
+  kind=real;name=Franz9;construction=a     blocks     0.718    4.4    2.1    0.8   60.0    0.7   32.0    0.1
+  kind=real;name=Franz9;construction=a     block0     0.298    5.3    4.5    1.6   58.7    0.4   29.4    0.0
+  kind=real;name=Franz9;construction=a     fsbb       0.104    7.0    5.8    1.6   85.5    0.2    0.0    0.0
+  kind=synthetic;n=2000;c=1.0;construction blocks    10.416   10.4   11.2    0.8   48.9    1.4   26.9    0.4
+  kind=synthetic;n=2000;c=1.0;construction block0    56.181    5.3    7.1    3.2   55.2    0.9   28.2    0.1
+  kind=synthetic;n=2000;c=1.0;construction fsbb      25.156    7.6    9.0    1.9   80.6    0.9    0.0    0.0
+S1.5 Family 2: ω, converged, Σ block 0 / Σ iter, median iter, median block-0 steps
+  0.00  10/10  0.0200  880  18
+  0.05  10/10  0.0202  991  20
+  0.10  10/10  0.0217  1098  23
+  0.25  10/10  0.0329  801  26
+  0.50  10/10  0.0260  917  24
+  0.75  10/10  0.0161  976  15
+  1.00  10/10  0.0200  1260  25
+S2.1 block 0 only, variants: n, c, method, converged, median grad., median time
+  1000  0  block0        10/10       1188    0.7136
+  1000  0  block0_rho2   10/10       1066    0.5558
+  1000  0  block0_reset  10/10        874     1.345
+  1000  1  block0        10/10      36205     15.54
+  1000  1  block0_rho2   10/10      32909     17.57
+  1000  1  block0_reset  10/10      15187      39.5
+  2000  0  block0        10/10       1792      1.57
+  2000  0  block0_rho2   10/10       1688     1.795
+  2000  0  block0_reset  10/10       1432     4.496
+  2000  1  block0        10/10      46219     41.06
+  2000  1  block0_rho2   10/10      48306     53.02
+  2000  1  block0_reset  10/10      26758     141.6
+  5000  0  block0        10/10        967     2.453
+  5000  0  block0_reset  10/10        902     8.116
+  5000  1  block0        10/10      88875       240
+  5000  1  block0_reset   7/10      49781     850.9
+S2.5 indicator L/L̄: instance, global (a), global (b), local (a) x0/final, (b) x0/final, Cauchy x0/final
+  ch6-6-b3      1.13    1.21    1.21    1.17    1.27    1.25    1.36    1.25
+  ch7-8-b2      1.11    1.17    1.13    1.14    1.20    1.18    1.29    1.21
+  mk10-b3       1.18    1.24    1.25    1.21    1.30    1.26    1.34    1.27
+  Franz5        2.57    2.53    2.54    2.54    2.42    2.49    2.31    2.48
+  Franz6        2.46    2.26    2.39    2.45    2.22    2.25    2.29    2.21
+  Franz7        2.41    2.42    2.83    2.44    2.59    2.38    2.51    2.25
+  Franz8        2.24    2.13    2.15    2.20    2.03    2.08    1.87    2.01
+  Franz9        3.46    3.13    3.19    3.38    2.96    3.02    2.70    2.83
+  Franz10       3.46    3.12    3.19    3.38    2.93    3.04    2.59    2.83
+  synthetic     1.57    1.79    1.61    1.62    1.90    1.81    2.25    1.86
+S2.5 median doublings per iteration, blocks of first order, construction (b): convex, Cauchy
+  ch6-6-b3            0.55    0.51
+  ch7-8-b2            0.54    0.52
+  mk10-b3             0.53    0.50
+  Franz5              0.56    0.51
+  Franz6              0.59    0.51
+  Franz7              0.53    0.52
+  Franz8              0.58    0.50
+  Franz9              0.55    0.51
+  Franz10             0.55    0.52
+  synthetic|c=0.0      NaN    0.50
+Sec. 5.5, Cauchy: pairs (method a, method b), comparisons, mutually nondominated, largest relative difference among them, largest relative difference among the dominated ones
+  blocks/linear          blocks/hess              95   95   0.0229   0.0000
+  blocks/linear          block0/linear            95   94   0.0224   0.0016
+  blocks/linear          fsbb/linear              95   95   0.0305   0.0000
+  blocks/hess            block0/linear            95   95   0.0305   0.0000
+  blocks/hess            fsbb/linear              95   94   0.0262   0.0002
+  block0/linear          fsbb/linear              95   95   0.0220   0.0000
+  blocks × (block 0 only, FS-BB): 380 comparisons, 378 mutually nondominated, largest relative difference 0.0305; dominated: largest 0.0016
+Sec. 5.5, Cauchy: median rejections in Step 6 per run (doublings − doublings_step5), blocks
+  linear  ch6-6-b3               4167   doublings in Step 5: 0
+  linear  ch7-8-b2               1684   doublings in Step 5: 0
+  linear  mk10-b3               10984   doublings in Step 5: 0
+  linear  Franz5                 2742   doublings in Step 5: 0
+  linear  Franz6                 2674   doublings in Step 5: 0
+  linear  Franz7                 1458   doublings in Step 5: 0
+  linear  Franz8                11075   doublings in Step 5: 0
+  linear  Franz9                 2483   doublings in Step 5: 0
+  linear  Franz10                2015   doublings in Step 5: 0
+  linear  synthetic|c=0.0       87067   doublings in Step 5: 0
+  hess    ch6-6-b3               3034   doublings in Step 5: 4
+  hess    ch7-8-b2                965   doublings in Step 5: 12
+  hess    mk10-b3               11013   doublings in Step 5: 0
+  hess    Franz5                 2375   doublings in Step 5: 10
+  hess    Franz6                 2139   doublings in Step 5: 9
+  hess    Franz7                 1325   doublings in Step 5: 11
+  hess    Franz8                 9337   doublings in Step 5: 12
+  hess    Franz9                 2218   doublings in Step 5: 25
+  hess    Franz10                1419   doublings in Step 5: 24
+  hess    synthetic|c=0.0       55987   doublings in Step 5: 37
+Sec. 5.5, Cauchy, synthetic c = 1, 300 s: method, status, final G (min, max), F at the final points
+  cauchy_budget|hess|blocks            time_limit  G ∈ [0.0179, 0.286]
+      k = 1  F = (1.125591e+03, 1.129101e+03)
+      k = 2  F = (1.110641e+03, 1.144324e+03)
+      k = 3  F = (1.123930e+03, 1.130366e+03)
+  cauchy_budget|linear|block0          time_limit  G ∈ [0.0235, 0.0651]
+      k = 1  F = (1.107973e+03, 1.147629e+03)
+      k = 2  F = (1.088061e+03, 1.170415e+03)
+      k = 3  F = (1.105930e+03, 1.151172e+03)
+  cauchy_budget|linear|blocks          time_limit,converged  G ∈ [0.00993, 0.0344]
+      k = 1  F = (1.129791e+03, 1.124547e+03)
+      k = 2  F = (1.122405e+03, 1.131951e+03)
+      k = 3  F = (1.136177e+03, 1.118317e+03)
+  cauchy_budget|linear|fsbb            time_limit  G ∈ [0.0277, 0.116]
+      k = 1  F = (1.111165e+03, 1.144223e+03)
+      k = 2  F = (1.083736e+03, 1.175455e+03)
+      k = 3  F = (1.099542e+03, 1.157799e+03)
+  pairs of final points: 66, with dominance: 0, largest relative difference: 0.0511

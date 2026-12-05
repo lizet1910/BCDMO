@@ -35,7 +35,7 @@ componente a componente.
   (Alg. 3); ``M = 0`` é o teste monótono.
 
 !!! note "Convenção da memória"
-    `memory = M` guarda ``\min(k,M)+1`` valores, como em [Mita2019Nonmonotone](@cite). O protocolo `:published`
+    `memory = M` guarda ``\min(k,M)+1`` valores, como em [Mita2019Nonmonotone](@cite). O protocolo `:original`
     usa `memory = 9` (os últimos 10 valores), e o protocolo `:current`, `memory = 10`. A combinação do teste não monótono com o passo
     inicial BB é o análogo multiobjetivo do gradiente espectral usado em [Amaral2026Flexible](@cite). A variante
     de [Chen2023BarzilaiBorwein](@cite), que usa passos BB para equilibrar as escalas dos objetivos, não foi

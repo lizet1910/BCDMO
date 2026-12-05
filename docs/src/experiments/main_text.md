@@ -1,13 +1,40 @@
 # Experimentos do texto principal
 
+Esta página segue a Seção 5 do manuscrito (implementação e experimentos numéricos). Para cada tabela, figura ou
+número citado no texto, ela dá a tarefa que gera as execuções, as instâncias, os métodos e a análise que produz o
+resultado (arquivos em `experiments/tables/`, sufixo `_<protocolo>`; rótulos em inglês). Todos os resultados vêm
+do protocolo `:current`.
+
 Configuração comum: ``\epsilon = 10^{-2}``, ``\alpha = 10^{-4}``, ``\theta = 1``, ``\sigma_0 = 1``, blocos cíclicos,
 regra por bloco com ``\rho = \sqrt2``; Família 1 com ``r = 2`` e ``p_1 = p_2 = 1{,}5``, salvo indicação; medianas
-sobre os pontos iniciais. Cada seção dá a pergunta, o arquivo de tarefas, as instâncias, os métodos e as colunas da
-tabela gerada por `analysis/tables.jl` (arquivo `tables/<nome>_<protocolo>.tex`).
+sobre os pontos iniciais, incluindo as execuções que não atingiram a tolerância (asterisco nas tabelas).
 
-## Tab. 1 `tab:regras`: regras para σ e uso do bloco 0
+Análises:
 
-*Com que frequência o bloco 0 é usado, e qual regra para σ funciona melhor?*
+| Script | Saída |
+| :--- | :--- |
+| `analysis/tables.jl` | corpos das tabelas (`tab_regras`, `tab_sinteticas`, `tab_cauchy`, e as tabelas da seção [Fora do texto principal](@ref fora-do-texto)) |
+| `analysis/profiles.jl` | Fig. 1 (`pp_convex_grad`, `pp_convex_time`) e as frações citadas no texto (impressas na tela) |
+| `analysis/section5.jl` | `section5_<protocolo>.txt`: números do texto que não estão nas tabelas (participação do bloco 0, razões entre métodos, normas das colunas, tempos nas duas sessões, segunda ordem) |
+| `analysis/supplement.jl` | `supplement_<protocolo>.txt`, com a comparação dos pontos finais e as rejeições no Passo 6 com a perda de Cauchy |
+
+## 5.1 Implementação e medidas de custo
+
+- Custos: gradientes equivalentes (`grad_evals`), passadas pela matriz (`matrix_passes`) e tempo (`elapsed`); ver
+  [Medidas de custo](../method/costs.md).
+- Tempo: oito execuções simultâneas, cada uma presa a um núcleo de desempenho (Intel i9-12900K) e com a álgebra
+  linear em uma thread; `warm_up()` compila os métodos antes da primeira tarefa. Na Tab. 1, o tempo é o menor de 5
+  repetições; nas demais, o de uma execução.
+- **Repetição em outra sessão.** As tarefas `timing` (2080 execuções: `real`, `nonconvex` e `competitors` sem FS) e
+  `timing2` (180: FS de `competitors` e todas as execuções de `columns`) repetem execuções da primeira sessão com os
+  mesmos identificadores. `section5.jl` (bloco "Sec. 5.1") compara, execução a execução, iterações, avaliações de
+  ``F`` e gradientes equivalentes: 2255 das 2260 são idênticas; as 5 restantes são execuções de FS com
+  ``n = 5000``, ``c = 1``, interrompidas pelo limite de tempo, cujas contagens dependem da velocidade.
+- **Critério para os tempos.** Um método é dito mais rápido que outro quando sua mediana de tempo é menor nas duas
+  sessões; caso contrário, os tempos são próximos. `section5.jl` imprime, para cada comparação do texto, a relação
+  e as razões nas duas sessões. As tabelas trazem os tempos da primeira sessão.
+
+## 5.3 Tab. 1 `tab:regras`: regras para σ e uso do bloco 0
 
 - Tarefa `rules` (320 execuções). Instâncias: Família 1 com ``r = 2`` (construção (a), ``200\times50``, densidade
   0,1, blocos de 5); Família 1 com ``r = 3`` (construção (b), ``300\times50``, ``p = (1{,}5; 1{,}7; 1{,}9)``);
@@ -15,70 +42,92 @@ tabela gerada por `analysis/tables.jl` (arquivo `tables/<nome>_<protocolo>.tex`)
   repetições.
 - Métodos: `rule_i`, `rule_ii`, `blocks` (regra (iii)), `block0`.
 - Colunas: problema, regra, iterações, avaliações de ``F``, gradientes equivalentes, passos no bloco 0, tempo
-  (`tab_regras`). Quartis dos gradientes na Tab. S3.
+  (`tab_regras`).
+- **Participação do bloco 0** (texto da seção): `section5.jl`, bloco "Sec. 5.3". Para o método por blocos com a
+  regra por bloco e o modelo linear, execuções que atingiram a tolerância: medianas, por instância, da fração dos
+  passos aceitos dados no bloco 0 e das frações dos gradientes, das passadas e do tempo gastas na fase do bloco 0
+  (campos `block0_steps`, `grad_evals_block0`, `matrix_passes_block0`, `elapsed_block0`), em seis conjuntos
+  (Tab. 1, sintéticas com ``n = 50`` e com ``n\ge1000``, matrizes reais nas construções (a) e (b), perda de
+  Cauchy).
 
-## Tab. 2 `tab:escalas`: escalas heterogêneas entre blocos
+## 5.4 Métodos que atualizam todas as variáveis
 
-*A regra por bloco ajuda quando os blocos têm escalas diferentes?*
-
-- Tarefa `scales`: sintéticas com ``n = 50`` e ``c \in \{0; 0{,}5; 1; 1{,}5\}`` (20 pontos, 5 repetições) para
-  `blocks`, `rule_ii` e `block0`; regra (ii) com ``n = 1000``, ``c\in\{0,1\}`` (10 pontos). As linhas com
-  ``n\ge1000`` de `blocks` e `block0` vêm da tarefa `competitors`; ``L/\bar L``, de `indicator.jl`.
-- Colunas: ``n``, ``c``, ``L/\bar L``, gradientes e tempo da regra por bloco, gradientes da regra (ii),
-  gradientes e tempo da variante só bloco 0 (`tab_escalas`).
-
-## Tab. 3 e 4 `tab:concorrentes`: métodos que atualizam todas as variáveis
-
-*Em que problemas a decomposição em blocos compensa?*
+### Tab. 2 `tab:concorrentes`: matrizes sintéticas
 
 - Tarefa `competitors`: sintéticas com ``n\in\{1000, 2000, 5000\}``, ``c\in\{0,1\}``, construção (a), 10 pontos;
   `maxiter` ``2\cdot10^5`` (``n = 1000``) ou ``3\cdot10^5``, `max_fevals` ``5\cdot10^7``, 1200 s por execução.
-- Métodos: `blocks`, `block0`, `fs`, `fsbb`; para a S2.1, também `block0_rho2` e `block0_reset` (``n\le2000``) e
-  `block0_reset` com ``n = 5000`` (a variante só bloco 0 com menor mediana de gradientes em ``n = 2000``,
-  ``c = 1``).
-- Colunas: Tab. 3, gradientes e passadas pela matriz dos quatro métodos (`tab_concorrentes`); Tab. 4, tempos
-  (`tab_concorrentes-tempo`). Asterisco: alguma execução parou por `maxiter` ou por tempo.
+- Métodos: `blocks`, `block0`, `fs`, `fsbb` (as variantes `block0_rho2` e `block0_reset` da mesma tarefa entram
+  na seção S2.1 do material suplementar).
+- Colunas: gradientes e tempos dos quatro métodos (`tab_sinteticas`). Asterisco: alguma execução parou por tempo.
+- Razões citadas no texto (gradientes e passadas em relação ao melhor concorrente, variante só bloco 0) e relações
+  de tempo nas duas sessões: `section5.jl`, bloco "Sec. 5.4, synthetic matrices".
 
-## Tab. 5 e 6 `tab:grad`, `tab:tempo`: matrizes reais e modelos de segunda ordem
+### Normas das colunas
 
-*As conclusões se mantêm nas matrizes reais e com modelos de segunda ordem?*
+- Tarefa `columns` (120 execuções, 10 pontos, limites de `competitors` com ``n = 1000``): a sintética com
+  ``n = 1000``, ``c = 0`` como está e com as colunas normalizadas (instância `:conditioning` com
+  `normalize = true`), e uma matriz densa ``2000\times1000`` com colunas de norma aproximadamente 1 e 10 blocos de
+  tamanho 100 (`:conditioning` com `base = :uniform` e ``d = 1``), ambas com ``A_1 = A_2``; métodos `blocks`, `block0`, `fs`, `fsbb`.
+- Razões citadas no texto: `section5.jl`, bloco "Sec. 5.4, column norms".
 
-- Tarefa `real`: as nove matrizes da SuiteSparse, construção (a), 20 pontos; sintética com ``n = 2000``,
-  ``c\in\{0,1\}``, 10 pontos; `maxiter` ``3\cdot10^5``, `max_fevals` ``3\cdot10^6``.
-- Métodos: `blocks` com os modelos `:linear` e `:hess`; `block0` com `:linear` e `:hess_total` (não em Franz8,
-  ``n = 7176 > 5000``, nem nas sintéticas); `fs`; `fsbb`.
-- Colunas: matriz, ``L/\bar L``, gradientes dos seis métodos (`tab_grad`); tempos (`tab_tempo`).
+### Fig. 1 `fig:perfis-convexos`: perfis de desempenho
+
+- `analysis/profiles.jl`, conjunto `convex`: 240 problemas (instância, ponto inicial), as nove matrizes reais na
+  construção (a) com 20 pontos (tarefa `real`) e as seis sintéticas da Tab. 2 com 10 (tarefa `competitors`);
+  métodos de primeira ordem `blocks`, `block0`, `fs`, `fsbb`; custo infinito se a execução não atinge a
+  tolerância. Perfis [Dolan2002Benchmarking](@cite) em gradientes equivalentes e em tempo
+  (`pp_convex_grad`, `pp_convex_time`); o script imprime a fração dos problemas em que cada método foi o mais
+  barato, ficou a um fator 2 e a um fator 4 do melhor e atingiu a tolerância.
+
+### Matrizes reais e modelo de segunda ordem
+
+- Tarefa `real`: as nove matrizes da SuiteSparse, construção (a), 20 pontos; sintéticas com ``n = 2000``,
+  ``c\in\{0,1\}``, 10 pontos; `maxiter` ``3\cdot10^5``, `max_fevals` ``3\cdot10^6``. Métodos: `blocks` com os
+  modelos `:linear` e `:hess`; `block0` com `:linear` e `:hess_total` (não em Franz8, ``n = 7176 > 5000``, nem
+  nas sintéticas); `fs`; `fsbb`.
+- Texto: gradientes em relação ao melhor concorrente, método mais rápido em cada sessão e, para o modelo de segunda
+  ordem, razões de gradientes e relação de tempo com o modelo linear: `section5.jl`, bloco "Sec. 5.4, real
+  matrices".
 
 !!! note "Modelo de segunda ordem no bloco 0"
     Com `:hess` (`hessian_max_size = 2000`), o bloco 0 também usa a Hessiana comum densa quando ``n\le2000``
-    (ch7-8-b2, Franz7, sintética com ``n = 2000``). O manuscrito não diz isso.
+    (ch7-8-b2, Franz7, sintéticas com ``n = 2000``), como diz a Seção 5.5 do manuscrito.
 
-## Tab. 7 e 8 `tab:naoconvexo`: problemas não convexos
+## 5.5 Tab. 3 `tab:naoconvexo`: problemas não convexos
 
-*As conclusões se mantêm com objetivos não convexos?*
-
-- Tarefa `nonconvex`: construção (b) nas nove matrizes reais, com a perda convexa e com a perda de Cauchy
-  (10 pontos), e a sintética com ``n = 2000``, ``c = 0``, com a perda de Cauchy (5 pontos); `maxiter`
-  ``3\cdot10^5``, `max_fevals` ``3\cdot10^6``.
+- Tarefa `nonconvex`: perda de Cauchy na construção (b) das nove matrizes reais (10 pontos) e da sintética com
+  ``n = 2000``, ``c = 0`` (5 pontos); `maxiter` ``3\cdot10^5``, `max_fevals` ``3\cdot10^6``. A mesma tarefa roda
+  as matrizes reais com a perda convexa (ver [Fora do texto principal](@ref fora-do-texto)).
 - Métodos: `blocks` (`:linear`, `:hess`), `block0`, `fsbb`.
-- Colunas: matriz, gradientes dos quatro métodos com a perda convexa e com a perda de Cauchy, mediana das
-  duplicações no Passo 5 dos blocos de segunda ordem com a perda de Cauchy (`tab_naoconvexo`); tempos
-  (`tab_naoconvexo-tempo`).
-- Afirmações do texto da seção, geradas por `analysis/supplement.jl` (`supplement_<protocolo>.txt`):
-  - **"358 das 360 comparações"**: para cada ponto inicial, os valores finais de ``F`` dos métodos por blocos de
-    primeira e de segunda ordem são comparados com os da variante só bloco 0 e com os de FS-BB (quatro pares; nove
-    matrizes reais mais a sintética: 95 + 85 + 95 + 85 = 360). A diferença relativa entre dois pontos é
-    ``\max_i|a_i-b_i|/\min(a_i,b_i)``.
-  - Rejeições no Passo 6 por execução: medianas de `doublings − doublings_step5`.
-  - Sintética com ``c = 1`` e perda de Cauchy: tarefa `cauchy_budget`, os quatro métodos (`blocks` de primeira e
-    de segunda ordem, `block0`, `fsbb`) por 300 s a partir de 3 pontos (`maxiter` ``10^8``, `max_fevals`
-    ``10^9``); o relatório dá o ``G`` e o ``F`` finais e a dominância entre todos os pares de pontos finais. Essas
-    execuções terminam por tempo, de modo que suas contagens dependem da máquina.
+- Colunas: gradientes e tempos dos quatro métodos e mediana das duplicações no Passo 5 dos blocos de segunda ordem
+  (`tab_cauchy`).
+- Texto:
+  - gradientes em relação ao melhor de `block0` e `fsbb`, relação de tempo com FS-BB nas duas sessões, método mais
+    rápido e segunda ordem: `section5.jl`, bloco "Sec. 5.5";
+  - **"378 das 380 comparações"**: `supplement.jl` (bloco "Sec. 5.5, Cauchy"). Para cada ponto inicial, os valores
+    finais de ``F`` dos métodos por blocos de primeira e de segunda ordem são comparados com os da variante só
+    bloco 0 e com os de FS-BB (quatro pares, nove matrizes reais mais a sintética: ``4\times95 = 380``). A
+    diferença relativa entre dois pontos é ``\max_i|a_i-b_i|/\min(a_i,b_i)``;
+  - rejeições no Passo 6 por execução: medianas de `doublings − doublings_step5` (`supplement.jl`);
+  - sintética com ``c = 1``: tarefa `cauchy_budget`, os quatro métodos por 300 s a partir de 3 pontos
+    (`maxiter` ``10^8``, `max_fevals` ``10^9``); o relatório de `supplement.jl` dá o ``G`` e o ``F`` finais e a
+    dominância entre os pontos finais. Essas execuções terminam por tempo, de modo que suas contagens dependem da
+    máquina.
 
-## Fig. 1 `fig:dispersao`: quando os blocos compensam
+## 5.6 Síntese
 
-Razão entre as medianas de gradientes (blocos / só bloco 0, ambos com o modelo linear) contra ``L/\bar L``, para as
-sintéticas (``n = 50`` de `scales`, ``n\ge1000`` de `competitors`), as matrizes reais na construção (a) (`real`) e
-na (b) (`nonconvex`, perdas convexa e de Cauchy) e a sintética com a perda de Cauchy. ``L/\bar L`` vem de
-`indicator.jl` (construção (b): média sobre ``A_1, A_2``). Gerada por `tables.jl`
-(`dispersao_indicador_global_<protocolo>.pdf`).
+Sem números novos: resume os resultados das seções anteriores.
+
+## [Fora do texto principal](@id fora-do-texto)
+
+As tabelas e as figuras abaixo continuam sendo geradas a partir das mesmas execuções, mas não aparecem na Seção 5
+do manuscrito. Parte delas entra no [material suplementar](supplementary.md).
+
+| Arquivo | Conteúdo | Tarefas |
+| :--- | :--- | :--- |
+| `tab_escalas` | sintéticas com ``n = 50`` e ``c\in\{0; 0{,}5; 1; 1{,}5\}`` e com ``n\ge1000``: ``L/\bar L``, gradientes e tempo da regra por bloco, gradientes da regra (ii), gradientes e tempo da variante só bloco 0 | `scales`, `competitors`, `indicator.jl` |
+| `tab_concorrentes`, `tab_concorrentes-tempo` | sintéticas com ``n\ge1000``: gradientes e passadas pela matriz dos quatro métodos; tempos | `competitors` |
+| `tab_grad`, `tab_tempo` | matrizes reais e sintéticas com ``n = 2000``: ``L/\bar L``, gradientes e tempos de blocos e da variante só bloco 0 com os dois modelos, FS e FS-BB | `real` |
+| `tab_naoconvexo`, `tab_naoconvexo-tempo` | construção (b): gradientes e tempos com a perda convexa e com a perda de Cauchy | `nonconvex` |
+| `dispersao_indicador_global` | razão entre as medianas de gradientes (blocos / só bloco 0) contra ``L/\bar L`` | `scales`, `competitors`, `real`, `nonconvex`, `indicator.jl` |
+| `pp_cauchy_grad`, `pp_cauchy_time` | perfis de desempenho dos 95 problemas com a perda de Cauchy (conjunto `cauchy` de `profiles.jl`) | `nonconvex` |

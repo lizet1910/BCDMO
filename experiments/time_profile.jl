@@ -118,6 +118,7 @@ function main(args)
     cases = Any[((kind=:real, name=name, construction=:a), 3) for name in ("ch7-8-b2", "Franz5", "Franz9")]
     push!(cases, ((kind=:synthetic, n=2000, c=1.0, construction=:a), 1))
     header = ["instance", "method", "k", "iter", "grad_evals", "elapsed", string.(COMPONENTS)..., "rest", "provenance"]
+    BLAS.set_num_threads(1)     # times in one thread, as in runner.jl
     rows = Any[]; prov = provenance()
     file = joinpath(RESULTS, "time_profile", "time_profile_$(protocol).csv")
     warm_up()

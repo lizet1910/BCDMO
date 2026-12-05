@@ -27,12 +27,13 @@ function quantile_(v, t)
     return s[lo] + (h - lo) * (s[hi] - s[lo])
 end
 
-"Provenance of a run: commit of BCDMO (with +mod if the tracked files changed), Julia, host, CPU, date."
+"Provenance of a run: commit of BCDMO (with +mod if the tracked files changed), Julia, BLAS threads, host, CPU, date."
 function provenance()
     commit = try readchomp(`git -C $ROOT rev-parse --short HEAD`) catch; "?" end
     dirty = try !isempty(readchomp(`git -C $ROOT status --porcelain --untracked-files=no`)) catch; false end
     cpu = isempty(Sys.cpu_info()) ? "?" : strip(Sys.cpu_info()[1].model)
-    return "commit=$(commit)$(dirty ? "+mod" : "");julia=$(VERSION);host=$(gethostname());cpu=$(cpu);" *
+    return "commit=$(commit)$(dirty ? "+mod" : "");julia=$(VERSION);blas_threads=$(BLAS.get_num_threads());" *
+           "host=$(gethostname());cpu=$(cpu);" *
            "date=$(Libc.strftime("%Y-%m-%dT%H:%M:%S", time()))"
 end
 

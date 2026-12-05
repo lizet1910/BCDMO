@@ -13,7 +13,9 @@ lida: um produto com as colunas de um bloco (gradiente parcial ou avaliação no
 dos gradientes equivalentes, inclui as avaliações de ``F``. O contador é [`BCDMO.MATRIX_PASSES`](@ref); o executor
 o zera antes de cada execução.
 
-**Tempo** (`elapsed`), numa única thread; o pipeline reporta o mínimo das repetições quando indicado.
+**Tempo** (`elapsed`), numa única thread, inclusive na álgebra linear densa: o executor fixa a OpenBLAS em 1 thread
+(`BLAS.set_num_threads(1)`) e registra o número de threads na procedência de cada execução. O pipeline reporta o
+mínimo das repetições quando indicado.
 
 Outros contadores: iterações (`iter`, passos aceitos), passos no bloco 0 (`block0_steps`), avaliações de ``F``
 (`fevals`), duplicações de ``\sigma`` (`doublings`; as do Passo 5 em `doublings_step5`, as demais são rejeições no

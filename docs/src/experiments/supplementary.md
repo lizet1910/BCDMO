@@ -1,19 +1,21 @@
 # Experimentos do material suplementar
 
 Gerados por `analysis/supplement.jl` em `tables/` (sufixo `_<protocolo>`; rótulos em inglês). As células
-"mediana [q1; q3]" usam quartis com interpolação linear sobre todas as execuções do grupo.
+"mediana [q1; q3]" usam quartis com interpolação linear sobre todas as execuções do grupo. A numeração segue o
+material suplementar da versão submetida do manuscrito; Tab. 1–3 são as tabelas da Seção 5, e as tabelas fora do
+texto principal são indicadas pelo nome do arquivo (ver [Experimentos do texto principal](main_text.md)).
 
 ## Tabelas a partir das execuções do texto principal
 
 | Tabela | Conteúdo | Tarefa de origem | Observações |
 | :--- | :--- | :--- | :--- |
 | S3 | gradientes da Tab. 1, mediana [q1; q3] | `rules` | colunas (i), (ii), (iii), só bloco 0 |
-| S4 | gradientes das Tab. 2 e 3, mediana [q1; q3]: blocos, regra (ii), só bloco 0, FS, FS-BB | `scales`, `competitors` | "--" onde não foi rodado |
-| S5 | gradientes da Tab. 5, mediana [q1; q3] | `real` | matrizes reais: só execuções que convergiram |
-| S7 | gradientes da Tab. 7, mediana [q1; q3] | `nonconvex` | |
-| S8 | blocos de primeira e de segunda ordem: iterações, passos no bloco 0, rejeições no Passo 6 por iteração (mediana sobre as execuções de `(doublings − doublings_step5)/iter`), duplicações no Passo 5 | `real`, `real_eps3`, `nonconvex` | seções Tab. 5, Tab. S1, Tab. 7 convexa, Tab. 7 Cauchy |
+| S4 | gradientes de `tab_escalas` e da Tab. 2, mediana [q1; q3]: blocos, regra (ii), só bloco 0, FS, FS-BB | `scales`, `competitors` | "--" onde não foi rodado |
+| S5 | gradientes de `tab_grad`, mediana [q1; q3] | `real` | matrizes reais: só execuções que convergiram |
+| S7 | gradientes de `tab_naoconvexo`, mediana [q1; q3] | `nonconvex` | |
+| S8 | blocos de primeira e de segunda ordem: iterações, passos no bloco 0, rejeições no Passo 6 por iteração (mediana sobre as execuções de `(doublings − doublings_step5)/iter`), duplicações no Passo 5 | `real`, `real_eps3`, `nonconvex` | seções `tab_grad`, Tab. S1, `tab_naoconvexo` (perda convexa), Tab. 3 (perda de Cauchy) |
 | S9 | avaliações de ``F`` por iteração (mediana sobre as execuções de `fevals/iter`) | `real` | |
-| S10 | passadas pela matriz (mediana) nas matrizes reais | `real` | o código submetido as calculava numa rodada separada |
+| S10 | passadas pela matriz (mediana) nas matrizes reais | `real` | o código original as calculava numa rodada separada |
 
 ## Tab. S1 e S6: tolerância ``10^{-3}``
 
@@ -49,7 +51,7 @@ dos quatro métodos no FF1 e a frente exata.
 
 ## Fig. S1: perfis de desempenho
 
-Perfis [Dolan2002Benchmarking](@cite) de gradientes e de tempo nas matrizes reais da Tab. 5 (problema =
+Perfis [Dolan2002Benchmarking](@cite) de gradientes e de tempo nas matrizes reais de `tab_grad` (problema =
 (matriz, ponto inicial), 180 problemas; seis métodos; uma execução que não convergiu, ou que não foi rodada, conta
 como falha). `fig_S1_grad`, `fig_S1_time`; o relatório dá, para cada método, a fração de problemas com razão 1, com
 razão até 2 e finita (S2.3).
@@ -66,7 +68,7 @@ da condição (7) (S1.1).
 
 Tarefa `sensitivity`: regra por bloco com ``\rho = \sqrt2`` (`blocks`) e com ``\rho = 2`` (`blocks_rho2`) nos quatro
 problemas da Tab. 1 (20 pontos), nas sintéticas com ``n = 1000``, ``c\in\{0,1\}`` (10 pontos) e em ch6-6-b3 e
-Franz5, construção (a) (10 pontos); `maxiter` ``3\cdot10^5``. O material suplementar submetido tinha também uma
+Franz5, construção (a) (10 pontos); `maxiter` ``3\cdot10^5``. O material suplementar original tinha também uma
 regra "σ/2 após dois sucessos", que não está mais no código.
 
 ## S1.3: testes de aceitação
@@ -92,7 +94,7 @@ Tarefa `family2`: o Algoritmo 1 na Família 2 com ``\omega\in\{0; 0{,}05; 0{,}1;
 ## S2.1, S2.2 e S2.5
 
 - S2.1: as variantes só bloco 0 com ``\rho = 2`` e reiniciada, da tarefa `competitors`.
-- S2.2: razão entre as medianas de gradientes de FS e de FS-BB na Tab. 5.
+- S2.2: razão entre as medianas de gradientes de FS e de FS-BB em `tab_grad`.
 - S2.5: `indicator.jl local`: ``L/\bar L`` de ``W(x)^{1/2}A_i``, com ``W(x)`` a derivada segunda truncada da perda
   por linha, média sobre os objetivos, no primeiro ponto inicial e no ponto final de uma execução do Algoritmo 1
   (primeira ordem), nas construções (a) e (b) e na perda de Cauchy em (b); e a mediana das duplicações por

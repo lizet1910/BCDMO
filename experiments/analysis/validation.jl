@@ -1,4 +1,4 @@
-# Compare the runs of tasks/validation.jl (protocol :published) with the per-run CSV files of the
+# Compare the runs of tasks/validation.jl (protocol :original) with the per-run CSV files of the
 # manuscript. Integer counts (iterations, evaluations of F) must be equal on the real matrices; on the
 # synthetic ones they may vary with the CPU. Gradients: with reuse_gradients = false they are compared
 # directly.
@@ -23,7 +23,7 @@ function pub_variant(table, method, model)
     return method == "fs" ? "Fliege–Svaiter" : "Fliege–Svaiter BB"
 end
 
-# key of a published row and of one of our runs: (file, instance, variant, k)
+# key of an original row and of one of our runs: (file, instance, variant, k)
 function pub_rows()
     out = Dict{Any,Dict{String,Any}}()
     for r in read_rows(joinpath(PUB, "tabelas_1_2_execucoes.csv"))

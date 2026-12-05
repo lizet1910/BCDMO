@@ -7,7 +7,8 @@
 #   stationarity_norm, maxiter, max_fevals, time_limit, reps.
 # Worker w of nworkers runs the tasks at positions i with mod1(i, nworkers) == w and writes
 # experiments/results/<task>/w<w>.csv. Resumable: tasks whose id is already in the file are skipped.
-# The time is the minimum over `reps` repetitions; the other columns come from the first one.
+# The time is the minimum over `reps` repetitions; the other columns come from the first one. BLAS runs in one
+# thread, so that every method is timed in one thread.
 
 include(joinpath(@__DIR__, "common.jl"))
 include(joinpath(@__DIR__, "instances.jl"))
@@ -34,6 +35,7 @@ function main(args)
         open(io -> println(io, join(HEADER, ',')), file, "w")
     end
     mine = [t for (i, t) in enumerate(list) if mod1(i, nworkers) == worker && !(t.id in done)]
+    BLAS.set_num_threads(1)     # times in one thread, also in dense linear algebra (Cholesky of second-order models)
     prov = provenance()
     println("worker $worker/$nworkers: $(length(mine)) pending tasks out of $(length(list)); $prov")
 

@@ -39,22 +39,25 @@ julia --project=experiments -e 'using Pkg; Pkg.instantiate()'        # experimen
 | `test/` | Testes de unidade e regressão de contagens exatas. |
 | `experiments/` | Instâncias, métodos e protocolos, executor, um arquivo de tarefas por experimento (`tasks/`), análises (`analysis/`), resultados (`results/`). |
 | `docs/` | Documentação (Documenter.jl). |
-| `resultados/`, `figuras/`, `figuras_en/` | Resultados e figuras da versão submetida (os scripts que os geraram estão no histórico do repositório, pasta `exemplos/`). |
+| `resultados/`, `figuras/`, `figuras_en/` | Resultados e figuras da versão original dos experimentos (os scripts que os geraram estão no histórico do repositório, pasta `exemplos/`). |
 
 ## Reproduzir os resultados
 
 ```bash
-export BCDMO_PROTOCOL=current          # ou published, para reproduzir o código submetido
+export BCDMO_PROTOCOL=current          # ou original, para reproduzir o código original
 julia --project=experiments experiments/indicator.jl
 julia --project=experiments experiments/runner.jl rules 1 4    # processo 1 de 4; um arquivo de tarefas por experimento
 julia --project=experiments experiments/analysis/tables.jl $BCDMO_PROTOCOL
+julia --project=experiments experiments/analysis/profiles.jl $BCDMO_PROTOCOL
+julia --project=experiments experiments/analysis/section5.jl $BCDMO_PROTOCOL
 julia --project=experiments experiments/analysis/supplement.jl $BCDMO_PROTOCOL
 ```
 
-Os arquivos de tarefas são `rules`, `scales`, `competitors`, `real` e `nonconvex` (texto principal) e
+Os arquivos de tarefas são `rules`, `scales`, `competitors`, `real`, `nonconvex`, `columns`, `timing` e `timing2`
+(texto principal; as duas últimas repetem execuções para a comparação de tempos) e
 `real_eps3`, `sensitivity`, `acceptance`, `family2`, `fronts` e `cauchy_budget` (material suplementar), além de
 `experiments/time_profile.jl` e `experiments/indicator.jl local`. A documentação (páginas *Experimentos* e
-*Execução*) dá, para cada tabela e figura, a tarefa, as instâncias, as opções e o custo (cerca de 28 h de CPU no
+*Execução*) dá, para cada tabela e figura, a tarefa, as instâncias, as opções e o custo (cerca de 38 h de CPU no
 total). Todos os dados e pontos iniciais usam sementes fixas; os tempos, e as contagens de iterações de algumas
 instâncias, dependem da máquina.
 

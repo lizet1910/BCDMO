@@ -9,7 +9,7 @@
 #   tab_S2_metrics     Tab. S2, metrics of the fronts F1–F6;
 #   fig_S1_grad, fig_S1_time (performance profiles), fig_S2_r2, fig_S2_r3 (fronts of Family 1),
 #   fig_S3_ff1 (FF1), all in PDF;
-#   supplement_<protocol>.txt   numbers quoted in the text (S1.1–S3.1, Cauchy comparisons of Sec. 8).
+#   supplement_<protocol>.txt   numbers quoted in the text (S1.1–S3.1, Cauchy comparisons of Sec. 5.5).
 # Cells "median [q1; q3]" use quartiles with linear interpolation (type 7) over all the runs of the group,
 # except where a function says "converged runs only".
 
@@ -336,14 +336,14 @@ function compare_points(a, b)
 end
 
 """
-Sec. 8 (Cauchy loss, construction (b)): comparison of the final values of F from each starting point, for each
+Sec. 5.5 (Cauchy loss, construction (b)): comparison of the final values of F from each starting point, for each
 pair of methods (nine real matrices and the synthetic matrix c = 0); and the runs with a time budget on the
-synthetic matrix c = 1. Relative difference of two points: max_i |a_i − b_i| / min(|a_i|, |b_i|). The "360
+synthetic matrix c = 1. Relative difference of two points: max_i |a_i − b_i| / min(|a_i|, |b_i|). The "380
 comparisons" of the text are the four pairs (blocks of first or second order) × (block 0 only, FS-BB).
 """
 function report_cauchy(N, B)
     methods = [("blocks", "linear"), ("blocks", "hess"), ("block0", "linear"), ("fsbb", "linear")]
-    say("Sec. 8, Cauchy: pairs (method a, method b), comparisons, mutually nondominated, largest relative difference " *
+    say("Sec. 5.5, Cauchy: pairs (method a, method b), comparisons, mutually nondominated, largest relative difference " *
         "among them, largest relative difference among the dominated ones")
     total = zeros(Int, 2); totrel = zeros(2)
     for i in 1:4, j in i+1:4
@@ -366,14 +366,14 @@ function report_cauchy(N, B)
     end
     say(@sprintf("  blocks × (block 0 only, FS-BB): %d comparisons, %d mutually nondominated, largest relative difference %.4f; dominated: largest %.4f",
                  total[1], total[2], totrel...))
-    say("Sec. 8, Cauchy: median rejections in Step 6 per run (doublings − doublings_step5), blocks")
+    say("Sec. 5.5, Cauchy: median rejections in Step 6 per run (doublings − doublings_step5), blocks")
     for model in ("linear", "hess"), name in [REAL; "synthetic|c=0.0"]
         g = get(N, "nonconvex|cauchy|$name|$model|blocks", nothing); g === nothing && continue
         say(@sprintf("  %-7s %-16s %10s   doublings in Step 5: %s", model, name,
                      pint(med([Float64(r["doublings"] - r["doublings_step5"]) for r in g.rows])), pint(g.med["doublings_step5"])))
     end
     isempty(B) && return
-    say("Sec. 8, Cauchy, synthetic c = 1, 300 s: method, status, final G (min, max), F at the final points")
+    say("Sec. 5.5, Cauchy, synthetic c = 1, 300 s: method, status, final G (min, max), F at the final points")
     allF = Tuple{String,Int,Vector{Float64}}[]
     for (key, g) in sort(collect(B); by=first)
         G = Float64.([r["Gfinal"] for r in g.rows])

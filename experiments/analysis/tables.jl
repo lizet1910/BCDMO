@@ -2,7 +2,7 @@
 #
 #   julia --project=experiments experiments/analysis/tables.jl [protocol]
 #
-# protocol: current (default) or published; labels in English. For each task, writes
+# protocol: current (default) or original; labels in English. For each task, writes
 # experiments/results/<task>/summary_<protocol>.csv (one line per group of runs: medians over the starting
 # points, including runs that did not converge, quartiles, number of converged runs, largest residual of
 # condition (7)) and experiments/tables/<label>_<protocol>.tex (body of the table, between \midrule
@@ -55,6 +55,15 @@ function table_competitors(C)
         push!(Lt, "$n & $(cfmt(c)) & " * join([cell(g, "elapsed") for g in gs], " & ") * " \\\\")
     end
     write_table("tab_concorrentes", Lg); write_table("tab_concorrentes-tempo", Lt)
+    # Tab. 2 of Sec. 5 (n ≥ 1000): gradients and time of the four methods side by side
+    Ls = String[]
+    for n in (1000, 2000, 5000), c in (0.0, 1.0)
+        gs = [get(C, "competitors|n=$n|c=$c|$m", nothing) for m in methods]
+        cell(g, k) = g === nothing ? "--" : (k == "elapsed" ? ftime(g.med[k]) : fint(g.med[k])) * star(g)
+        push!(Ls, "$n & $(cfmt(c)) & " * join([cell(g, "grad_evals") for g in gs], " & ") * " & " *
+                  join([cell(g, "elapsed") for g in gs], " & ") * " \\\\")
+    end
+    write_table("tab_sinteticas", Ls)
 end
 
 function table_real(R)
@@ -89,6 +98,16 @@ function table_nonconvex(N)
                   join([cell(g, "elapsed") for g in gc], " & ") * " \\\\")
     end
     write_table("tab_naoconvexo", Lg); write_table("tab_naoconvexo-tempo", Lt)
+    # Tab. 3 of Sec. 5 (Cauchy loss only): gradients, time and doublings in Step 5
+    Lc = String[]
+    for name in names
+        lab = name == "synthetic|c=0.0" ? "Synthetic, \$c=0\$" : name
+        gc = [get(N, "nonconvex|cauchy|$name|$model|$m", nothing) for (m, model) in cols]
+        p5 = gc[2] === nothing ? "--" : fint(gc[2].med["doublings_step5"])
+        push!(Lc, "$lab & " * join([cell(g, "grad_evals") for g in gc], " & ") * " & " *
+                  join([cell(g, "elapsed") for g in gc], " & ") * " & $p5 \\\\")
+    end
+    write_table("tab_cauchy", Lc)
 end
 
 "Fig. fig:dispersao: ratio of the medians of gradients (blocks / block 0 only) against L/L̄."

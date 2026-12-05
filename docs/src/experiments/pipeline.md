@@ -15,7 +15,8 @@ experiments/
   tasks/         um arquivo por experimento; cada um define tasks()
   indicator.jl   L/L̄ das instâncias (e o indicador local)
   time_profile.jl  composição do tempo (S1.4)
-  analysis/      summaries.jl, tables.jl (texto principal), supplement.jl, validation.jl
+  analysis/      summaries.jl, tables.jl, profiles.jl e section5.jl (texto principal), supplement.jl,
+                 validation.jl
   results/<tarefa>/w<w>.csv    execuções (um arquivo por processo)
   tables/        corpos das tabelas em LaTeX, figuras, relatório em texto
 ```
@@ -50,7 +51,7 @@ pontos são sorteados, e todos os métodos usam os mesmos pontos.
 [Métodos comparados](../method/steepest_descent.md)). Dois protocolos diferem só em detalhes de implementação que
 mudam contagens, não os métodos:
 
-| | `:current` (padrões do pacote) | `:published` (código submetido, `f57f7eb`) |
+| | `:current` (padrões do pacote) | `:original` (código original, `f57f7eb`) |
 | :--- | :--- | :--- |
 | `reuse_gradients` | `true` | `false` |
 | `max_doublings` | 30 | sem limite |
@@ -63,7 +64,7 @@ resultados.
 ## Executor
 
 ```bash
-BCDMO_PROTOCOL=published julia --project=experiments experiments/runner.jl rules 3 8
+BCDMO_PROTOCOL=original julia --project=experiments experiments/runner.jl rules 3 8
 ```
 
 roda as tarefas ``i`` de `tasks/rules.jl` com ``i \bmod 8 = 3`` (processo 3 de 8) e acrescenta as linhas em
@@ -77,8 +78,10 @@ processador, data). Antes da primeira tarefa, `warm_up()` compila os métodos.
 ## Análises
 
 ```bash
-julia --project=experiments experiments/analysis/tables.jl published      # texto principal
-julia --project=experiments experiments/analysis/supplement.jl published  # material suplementar
+julia --project=experiments experiments/analysis/tables.jl original      # tabelas do texto principal
+julia --project=experiments experiments/analysis/profiles.jl original    # perfis de desempenho (Fig. 1)
+julia --project=experiments experiments/analysis/section5.jl original    # números do texto da Seção 5
+julia --project=experiments experiments/analysis/supplement.jl original  # material suplementar
 ```
 
 Argumento: o protocolo. Os rótulos das tabelas e das figuras são em inglês. `summaries.jl` agrupa as execuções de uma

@@ -1,10 +1,10 @@
 # Validation of the pipeline (phase C3) against the per-run CSV files of the manuscript (resultados/),
-# with protocol :published: a sample of each main-text task. Compared by analysis/validation.jl.
+# with protocol :original: a sample of each main-text task. Compared by analysis/validation.jl.
 for f in ("rules", "scales", "competitors", "real", "nonconvex")
     include(joinpath(@__DIR__, f * ".jl"))
 end
 function tasks()
-    p = :published
+    p = :original
     T = NamedTuple[]
     append!(T, rules_tasks(; protocol=p, reps=1))
     append!(T, [t for t in scales_tasks(; protocol=p, points50=1:5, points1000=1:2, reps=1)])

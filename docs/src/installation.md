@@ -51,5 +51,5 @@ podem ter pequenas diferenças devidas a essas instruções fundidas e à ordem 
 ([FAQ da OpenBLAS](https://github.com/OpenMathLib/OpenBLAS/wiki/Faq)). Uma diferença no último dígito pode inverter
 a comparação do teste de aceitação do Passo 6, e a partir daí as execuções seguem caminhos diferentes. Nos
 experimentos, isso aconteceu nas sintéticas com ``n\ge1000``, na construção (b), com a perda de Cauchy e com
-``\epsilon = 10^{-3}``; o código submetido, rodado na mesma máquina que o pipeline, deu as mesmas contagens que ele
+``\epsilon = 10^{-3}``; o código original, rodado na mesma máquina que o pipeline, deu as mesmas contagens que ele
 ([Validação](results/validation.md)).

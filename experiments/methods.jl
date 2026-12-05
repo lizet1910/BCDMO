@@ -18,7 +18,7 @@
 # Protocols:
 #   :current    defaults of the library: reuse_gradients = true, max_doublings = 30, FS-BB with M = 10
 #               (reference over the last min(k, 10) + 1 values);
-#   :published  code of the submitted manuscript (f57f7eb): Step 7 recomputes ∇F (reuse_gradients = false),
+#   :original   original code of the experiments (f57f7eb): Step 7 recomputes ∇F (reuse_gradients = false),
 #               no limit of doublings, FS-BB with the last 10 values (M = 9 in the current convention).
 
 const BCD_VARIANTS = Dict(
@@ -35,7 +35,7 @@ const BCD_VARIANTS = Dict(
 
 const PROTOCOLS = Dict(
     :current   => (; bcd=(; reuse_gradients=true, max_doublings=30), fsbb_memory=10),
-    :published => (; bcd=(; reuse_gradients=false, max_doublings=typemax(Int)), fsbb_memory=9),
+    :original => (; bcd=(; reuse_gradients=false, max_doublings=typemax(Int)), fsbb_memory=9),
 )
 
 "Columns recorded for every run (in this order in the CSV files)."
