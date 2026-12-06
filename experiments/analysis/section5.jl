@@ -211,6 +211,9 @@ function report_real(S1, S2)
             "second order: grad. $(f2(mf(S1, "$p|linear|blocks", "grad_evals") / mf(S1, "$p|hess|blocks", "grad_evals"))), " *
             "time $(relation(S1, S2, "$p|hess|blocks", "$p|linear|blocks"))")
     end
+    p = "real|synthetic|c=1.0"
+    say("  synthetic|c=1.0, time of each method that updates all the variables against the blocks of second order: ",
+        join(["$m $(relation(S1, S2, "$p|linear|$m", "$p|hess|blocks"))" for m in ("block0", "fs", "fsbb")], ", "))
 end
 
 function report_matrices()

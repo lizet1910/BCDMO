@@ -114,6 +114,7 @@ Sec. 5.4, real matrices, construction (a), and synthetic n = 2000 (task real): b
   Franz10: grad. 0.59; fastest: linear|fsbb, linear|fsbb; FS-BB / fastest other (0.39, 0.35); second order: grad. 3.16, time slower (1.29, 1.33)
   synthetic|c=0.0: grad. 1.36; fastest: linear|fsbb, linear|fsbb; FS-BB / fastest other (0.84, 0.87); second order: grad. 2.91, time slower (2.53, 2.30)
   synthetic|c=1.0: grad. 1.49; fastest: linear|blocks, linear|blocks; FS-BB / fastest other (1.16, 1.37); second order: grad. 21.23, time faster (0.23, 0.24)
+  synthetic|c=1.0, time of each method that updates all the variables against the blocks of second order: block0 slower (8.22, 9.25), fs slower (45.06, 52.65), fsbb slower (5.01, 5.78)
 Sec. 5.5, Cauchy loss (task nonconvex): best of block 0 only and FS-BB / blocks in gradients (first order); blocks (first order) against FS-BB in time; fastest method; second order: gradients first / second order, time second / first order
   ch6-6-b3: grad. 2.28; blocks against FS-BB faster (0.71, 0.70); fastest: linear|blocks, linear|blocks; second order: grad. 1.53, time slower (8.53, 6.61)
   ch7-8-b2: grad. 1.13; blocks against FS-BB slower (1.66, 1.65); fastest: linear|block0, linear|fsbb; second order: grad. 1.68, time slower (2.69, 2.37)
