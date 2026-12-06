@@ -1,0 +1,56 @@
+convex, grad_evals
+  240 problems; method: ratio 1 / ≤ 2 / ≤ 4 / solved
+  blocks, first order    0.450  0.713  0.908  1.000
+  block 0 only           0.113  0.412  0.863  1.000
+  Fliege–Svaiter         0.171  0.625  0.883  0.983
+  Fliege–Svaiter BB      0.329  0.754  0.946  1.000
+    blocks, first order    ratio 1   108: Franz5 20, Franz6 20, Franz8 20, synthetic n=1000 c=0.0 8, synthetic n=1000 c=1.0 8, synthetic n=2000 c=0.0 8, synthetic n=2000 c=1.0 8, synthetic n=5000 c=0.0 6, synthetic n=5000 c=1.0 10
+    blocks, first order    ratio > 4  22: Franz7 2, ch7-8-b2 20
+    block 0 only           ratio 1    27: ch6-6-b3 5, ch7-8-b2 14, mk10-b3 6, synthetic n=5000 c=0.0 2
+    block 0 only           ratio > 4  33: Franz5 4, Franz6 12, synthetic n=1000 c=0.0 3, synthetic n=1000 c=1.0 5, synthetic n=2000 c=1.0 4, synthetic n=5000 c=1.0 5
+    Fliege–Svaiter         ratio 1    41: ch6-6-b3 15, ch7-8-b2 10, mk10-b3 10, synthetic n=1000 c=0.0 1, synthetic n=1000 c=1.0 2, synthetic n=2000 c=0.0 2, synthetic n=5000 c=0.0 1
+    Fliege–Svaiter         ratio > 4  28: Franz5 5, Franz6 17, synthetic n=1000 c=1.0 1, synthetic n=2000 c=1.0 1, synthetic n=5000 c=1.0 4
+    Fliege–Svaiter BB      ratio 1    79: Franz10 20, Franz7 20, Franz9 20, ch6-6-b3 5, ch7-8-b2 6, mk10-b3 4, synthetic n=1000 c=0.0 1, synthetic n=2000 c=1.0 2, synthetic n=5000 c=0.0 1
+    Fliege–Svaiter BB      ratio > 4  13: Franz6 5, synthetic n=1000 c=1.0 3, synthetic n=2000 c=1.0 2, synthetic n=5000 c=1.0 3
+convex, elapsed
+  240 problems; method: ratio 1 / ≤ 2 / ≤ 4 / solved
+  blocks, first order    0.146  0.325  0.537  1.000
+  block 0 only           0.054  0.487  0.917  1.000
+  Fliege–Svaiter         0.000  0.000  0.154  0.983
+  Fliege–Svaiter BB      0.804  0.946  0.979  1.000
+    blocks, first order    ratio 1    35: Franz6 4, Franz8 2, synthetic n=1000 c=1.0 8, synthetic n=2000 c=0.0 4, synthetic n=2000 c=1.0 7, synthetic n=5000 c=1.0 10
+    blocks, first order    ratio > 4 111: Franz10 20, Franz5 5, Franz6 1, Franz7 20, Franz9 20, ch6-6-b3 19, ch7-8-b2 20, mk10-b3 5, synthetic n=1000 c=0.0 1
+    block 0 only           ratio 1    13: Franz6 1, Franz8 3, ch6-6-b3 1, ch7-8-b2 4, mk10-b3 1, synthetic n=1000 c=0.0 1, synthetic n=2000 c=0.0 1, synthetic n=5000 c=0.0 1
+    block 0 only           ratio > 4  20: Franz10 2, Franz5 2, Franz7 1, Franz9 1, ch7-8-b2 1, mk10-b3 2, synthetic n=1000 c=1.0 2, synthetic n=2000 c=1.0 3, synthetic n=5000 c=1.0 6
+    Fliege–Svaiter         ratio 1     0: 
+    Fliege–Svaiter         ratio > 4 203: Franz10 20, Franz5 20, Franz6 20, Franz7 20, Franz8 16, Franz9 20, ch6-6-b3 11, ch7-8-b2 11, mk10-b3 9, synthetic n=1000 c=0.0 9, synthetic n=1000 c=1.0 9, synthetic n=2000 c=0.0 9, synthetic n=2000 c=1.0 10, synthetic n=5000 c=0.0 9, synthetic n=5000 c=1.0 10
+    Fliege–Svaiter BB      ratio 1   193: Franz10 20, Franz5 20, Franz6 15, Franz7 20, Franz8 15, Franz9 20, ch6-6-b3 19, ch7-8-b2 16, mk10-b3 20, synthetic n=1000 c=0.0 9, synthetic n=1000 c=1.0 2, synthetic n=2000 c=0.0 5, synthetic n=2000 c=1.0 3, synthetic n=5000 c=0.0 9
+    Fliege–Svaiter BB      ratio > 4   5: synthetic n=1000 c=1.0 1, synthetic n=2000 c=1.0 1, synthetic n=5000 c=1.0 3
+cauchy, grad_evals
+  95 problems; method: ratio 1 / ≤ 2 / ≤ 4 / solved
+  blocks, first order    0.347  0.768  0.958  1.000
+  blocks, second order   0.611  0.874  0.947  1.000
+  block 0 only           0.021  0.168  0.589  1.000
+  Fliege–Svaiter BB      0.021  0.200  0.642  1.000
+    blocks, first order    ratio 1    33: Franz10 3, Franz5 3, Franz6 3, Franz7 4, Franz8 5, Franz9 5, ch6-6-b3 4, mk10-b3 6
+    blocks, first order    ratio > 4   4: Franz10 1, Franz5 1, Franz8 1, ch7-8-b2 1
+    blocks, second order   ratio 1    58: Franz10 7, Franz5 6, Franz6 7, Franz7 6, Franz8 5, Franz9 5, ch6-6-b3 6, ch7-8-b2 8, mk10-b3 4, synthetic|c=0.0 4
+    blocks, second order   ratio > 4   5: Franz10 2, Franz5 2, mk10-b3 1
+    block 0 only           ratio 1     2: ch7-8-b2 1, synthetic|c=0.0 1
+    block 0 only           ratio > 4  39: Franz10 6, Franz5 7, Franz6 4, Franz7 4, Franz8 3, Franz9 6, ch6-6-b3 3, mk10-b3 5, synthetic|c=0.0 1
+    Fliege–Svaiter BB      ratio 1     2: Franz5 1, ch7-8-b2 1
+    Fliege–Svaiter BB      ratio > 4  34: Franz10 5, Franz5 4, Franz6 5, Franz7 4, Franz8 4, Franz9 5, ch6-6-b3 3, ch7-8-b2 2, mk10-b3 2
+cauchy, elapsed
+  95 problems; method: ratio 1 / ≤ 2 / ≤ 4 / solved
+  blocks, first order    0.484  0.863  0.968  1.000
+  blocks, second order   0.000  0.000  0.084  1.000
+  block 0 only           0.074  0.653  0.937  1.000
+  Fliege–Svaiter BB      0.442  0.853  0.979  1.000
+    blocks, first order    ratio 1    46: Franz10 5, Franz5 5, Franz6 8, Franz7 3, Franz8 8, Franz9 4, ch6-6-b3 7, ch7-8-b2 1, mk10-b3 5
+    blocks, first order    ratio > 4   3: ch7-8-b2 3
+    blocks, second order   ratio 1     0: 
+    blocks, second order   ratio > 4  87: Franz10 6, Franz5 9, Franz6 10, Franz7 10, Franz8 10, Franz9 10, ch6-6-b3 10, ch7-8-b2 7, mk10-b3 10, synthetic|c=0.0 5
+    block 0 only           ratio 1     7: Franz9 1, ch6-6-b3 1, ch7-8-b2 3, synthetic|c=0.0 2
+    block 0 only           ratio > 4   6: Franz10 1, Franz5 2, Franz9 2, mk10-b3 1
+    Fliege–Svaiter BB      ratio 1    42: Franz10 5, Franz5 5, Franz6 2, Franz7 7, Franz8 2, Franz9 5, ch6-6-b3 2, ch7-8-b2 6, mk10-b3 5, synthetic|c=0.0 3
+    Fliege–Svaiter BB      ratio > 4   2: Franz10 1, Franz9 1

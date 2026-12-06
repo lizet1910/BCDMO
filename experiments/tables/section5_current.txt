@@ -1,0 +1,132 @@
+Provenance of the runs (commit, Julia, BLAS threads, machine, processor) and dates, per task
+  rules: 320 runs, 2026-12-05T19:37:27 to 2026-12-05T19:37:27; commit=7d7a649;julia=1.13.1;blas_threads=1;host=borwein;cpu=12th Gen Intel(R) Core(TM) i9-12900K
+  scales: 260 runs, 2026-12-05T19:39:36 to 2026-12-05T19:39:37; commit=7d7a649;julia=1.13.1;blas_threads=1;host=borwein;cpu=12th Gen Intel(R) Core(TM) i9-12900K
+  competitors: 340 runs, 2026-12-05T19:41:39 to 2026-12-05T19:41:39; commit=7d7a649;julia=1.13.1;blas_threads=1;host=borwein;cpu=12th Gen Intel(R) Core(TM) i9-12900K
+  real: 1160 runs, 2026-12-05T20:58:32 to 2026-12-05T20:58:33; commit=7d7a649;julia=1.13.1;blas_threads=1;host=borwein;cpu=12th Gen Intel(R) Core(TM) i9-12900K
+  nonconvex: 740 runs, 2026-12-05T21:27:27 to 2026-12-05T21:27:27; commit=7d7a649;julia=1.13.1;blas_threads=1;host=borwein;cpu=12th Gen Intel(R) Core(TM) i9-12900K
+  columns: 120 runs, 2026-12-05T21:54:44 to 2026-12-05T21:54:44; commit=7d7a649;julia=1.13.1;blas_threads=1;host=borwein;cpu=12th Gen Intel(R) Core(TM) i9-12900K
+  intro: 1 runs, 2026-12-05T21:55:14 to 2026-12-05T21:55:14; commit=7d7a649;julia=1.13.1;blas_threads=1;host=borwein;cpu=12th Gen Intel(R) Core(TM) i9-12900K
+  cauchy_budget: 12 runs, 2026-12-05T22:04:46 to 2026-12-05T22:04:46; commit=7d7a649;julia=1.13.1;blas_threads=1;host=borwein;cpu=12th Gen Intel(R) Core(TM) i9-12900K
+  real_eps3: 900 runs, 2026-12-05T21:55:25 to 2026-12-05T21:55:25; commit=7d7a649;julia=1.13.1;blas_threads=1;host=borwein;cpu=12th Gen Intel(R) Core(TM) i9-12900K
+  sensitivity: 240 runs, 2026-12-05T21:59:25 to 2026-12-05T21:59:25; commit=7d7a649;julia=1.13.1;blas_threads=1;host=borwein;cpu=12th Gen Intel(R) Core(TM) i9-12900K
+  acceptance: 240 runs, 2026-12-05T22:00:02 to 2026-12-05T22:00:02; commit=7d7a649;julia=1.13.1;blas_threads=1;host=borwein;cpu=12th Gen Intel(R) Core(TM) i9-12900K
+  family2: 70 runs, 2026-12-05T22:00:15 to 2026-12-05T22:00:16; commit=7d7a649;julia=1.13.1;blas_threads=1;host=borwein;cpu=12th Gen Intel(R) Core(TM) i9-12900K
+  fronts: 3140 runs, 2026-12-05T22:00:28 to 2026-12-05T22:00:28; commit=7d7a649;julia=1.13.1;blas_threads=1;host=borwein;cpu=12th Gen Intel(R) Core(TM) i9-12900K
+  timing: 2680 runs, 2026-12-05T22:33:58 to 2026-12-05T22:33:59; commit=7d7a649;julia=1.13.1;blas_threads=1;host=borwein;cpu=12th Gen Intel(R) Core(TM) i9-12900K
+Load of the machine during the sessions (results/load): minutes recorded, largest 1-minute load average, minutes with processes of other users above 20% CPU
+  session 1: 160 minutes, 2026-12-05T19:34:56 to 2026-12-05T22:13:59; largest load 8.21; with other processes: 9 (root:x2golistsession root:libx2go-server-)
+  session 2: 120 minutes, 2026-12-05T22:33:47 to 2026-12-06T00:32:49; largest load 8.38; with other processes: 6 (root:x2golistsession root:libx2go-server-)
+Status of the runs, per task: counts of each status (maxiter = limit of iterations), runs with numerical discards (blocks removed by the safeguards); groups with runs that did not converge
+  rules: 320 runs; converged 320; with numerical discards: 0
+  scales: 260 runs; converged 235, maxiter 25; with numerical discards: 0
+    scales|n=1000|c=1.0|rule_ii: 0/10 converged; maxiter
+    scales|n=50|c=1.5|rule_ii: 5/20 converged; maxiter
+  competitors: 340 runs; converged 334, time_limit 6; with numerical discards: 0
+    competitors|n=5000|c=1.0|block0_reset: 8/10 converged; time_limit
+    competitors|n=5000|c=1.0|fs: 6/10 converged; time_limit
+  real: 1160 runs; converged 1160; with numerical discards: 0
+  nonconvex: 740 runs; converged 740; with numerical discards: 0
+  columns: 120 runs; converged 120; with numerical discards: 0
+  intro: 1 runs; converged 1; with numerical discards: 0
+  cauchy_budget: 12 runs; converged 1, time_limit 11; with numerical discards: 0
+    cauchy_budget|hess|blocks: 0/3 converged; time_limit
+    cauchy_budget|linear|block0: 0/3 converged; time_limit
+    cauchy_budget|linear|blocks: 1/3 converged; time_limit
+    cauchy_budget|linear|fsbb: 0/3 converged; time_limit
+  real_eps3: 900 runs; converged 900; with numerical discards: 0
+  sensitivity: 240 runs; converged 240; with numerical discards: 0
+  acceptance: 240 runs; converged 240; with numerical discards: 0
+  family2: 70 runs; converged 70; with numerical discards: 0
+  fronts: 3140 runs; converged 3140; with numerical discards: 0
+  timing: 2680 runs; converged 2673, time_limit 7; with numerical discards: 0
+    competitors|n=5000|c=1.0|block0_reset: 7/10 converged; time_limit
+    competitors|n=5000|c=1.0|fs: 6/10 converged; time_limit
+Sec. 5.1, repetition (task timing): iterations, evaluations of F and equivalent gradients compared with the first session, run by run
+  runs: 2680; identical: 2673
+  differs: competitors|n=5000|c=1.0|block0_reset k=10: status converged / time_limit, iterations 78101 / 68341
+  differs: competitors|n=5000|c=1.0|block0_reset k=3: status time_limit / time_limit, iterations 73646 / 71206
+  differs: competitors|n=5000|c=1.0|block0_reset k=4: status time_limit / time_limit, iterations 72536 / 72877
+  differs: competitors|n=5000|c=1.0|fs k=3: status time_limit / time_limit, iterations 53756 / 53519
+  differs: competitors|n=5000|c=1.0|fs k=4: status time_limit / time_limit, iterations 55711 / 55589
+  differs: competitors|n=5000|c=1.0|fs k=6: status time_limit / time_limit, iterations 54413 / 52775
+  differs: competitors|n=5000|c=1.0|fs k=10: status time_limit / time_limit, iterations 55899 / 53400
+Sec. 5.3, example of the Introduction (task intro): every accepted step is in block 0 when block0_steps = iter and there are no numerical discards
+  intro|blocks k=1: status converged, iterations 6, steps in block 0 6, numerical discards 0, evaluations of F 7, G_0 final 0.0078125; only block 0: true
+Sec. 5.3, rules (task rules, Tab. 1): rule (i) / per-block rule and rule (ii) / per-block rule in gradients; block 0 only / per-block rule in gradients and evaluations of F; median times (first session, repetition)
+  family1_r2: (i) 41.67, (ii) 1.83; block 0 only grad. 0.89, F 0.15; times rule_i (0.2084, 0.2071), rule_ii (0.0094, 0.0093), blocks (0.0060, 0.0059), block0 (0.0019, 0.0019); fastest: block0, block0
+  family1_r3: (i) 59.70, (ii) 1.30; block 0 only grad. 0.88, F 0.17; times rule_i (2.6012, 2.9942), rule_ii (0.0577, 0.0633), blocks (0.0448, 0.0488), block0 (0.0094, 0.0098); fastest: block0, block0
+  family2_w0: (i) 9.25, (ii) 1.91; block 0 only grad. 0.33, F 0.08; times rule_i (0.0676, 0.0715), rule_ii (0.0128, 0.0136), blocks (0.0073, 0.0077), block0 (0.0007, 0.0007); fastest: block0, block0
+  family2_w1: (i) 11.71, (ii) 2.37; block 0 only grad. 0.20, F 0.08; times rule_i (0.1798, 0.1942), rule_ii (0.0310, 0.0321), blocks (0.0133, 0.0136), block0 (0.0009, 0.0009); fastest: block0, block0
+Sec. 5.3, share of block 0 (Algorithm 1, rule per block, linear model, converged runs), in %: range over the instances of the medians of steps in block 0 / accepted steps, gradients, matrix passes and time of block 0 / total; largest share of gradients in one run
+  rules (n <= 100)                        4 instances  steps 1.89–3.52  grad. 5.87–20.11  passes --–--  time 5.73–22.06  largest 37.52
+  synthetic, n = 50                       4 instances  steps 2.22–7.82  grad. 14.68–25.00  passes 18.00–34.80  time 7.79–18.63  largest 59.23
+  synthetic, n >= 1000                    6 instances  steps 0.23–2.32  grad. 3.52–10.29  passes 5.03–17.86  time 1.68–9.21  largest 22.17
+  real, construction (a)                  9 instances  steps 0.21–0.48  grad. 3.11–6.03  passes 3.85–8.02  time 1.58–3.12  largest 12.10
+  real, construction (b), convex loss     9 instances  steps 0.24–0.52  grad. 3.03–5.90  passes 3.89–7.88  time 1.75–3.82  largest 8.13
+  Cauchy loss (real and synthetic)       10 instances  steps 0.19–1.45  grad. 1.61–9.19  passes 2.22–11.14  time 1.13–6.92  largest 50.64
+Sec. 5.4, synthetic matrices (task competitors): best competitor / blocks in gradients and in matrix passes; block 0 only / blocks in gradients and in time; time of the blocks against each method; fastest method
+  n = 1000, c = 0: grad. 1.94, passes 2.13; block 0 only: grad. 2.62, time 0.76
+    blocks against block0 close (1.31, 0.94), fs faster (0.31, 0.22), fsbb slower (2.34, 1.59); block 0 only against blocks close (0.76, 1.07); fastest: fsbb, fsbb; slowest: fs, fs
+    block0_rho2 / blocks: grad. 2.35, passes 3.79, time close (0.83, 1.15); against block 0 only: grad. 0.90, time slower (1.09, 1.08)
+    block0_reset / blocks: grad. 1.93, passes 9.02, time slower (1.98, 2.80); against block 0 only: grad. 0.74, time slower (2.60, 2.62)
+  n = 1000, c = 1: grad. 1.71, passes 3.32; block 0 only: grad. 4.35, time 2.83
+    blocks against block0 faster (0.35, 0.33), fs faster (0.11, 0.10), fsbb faster (0.76, 0.69); block 0 only against blocks slower (2.83, 3.04); fastest: blocks, blocks; slowest: fs, fs
+    block0_rho2 / blocks: grad. 3.96, passes 7.38, time slower (3.06, 3.39); against block 0 only: grad. 0.91, time slower (1.08, 1.12)
+    block0_reset / blocks: grad. 1.83, passes 16.80, time slower (7.19, 7.80); against block 0 only: grad. 0.42, time slower (2.54, 2.57)
+  n = 2000, c = 0: grad. 1.36, passes 2.37; block 0 only: grad. 1.70, time 1.25
+    blocks against block0 faster (0.80, 0.85), fs faster (0.19, 0.20), fsbb close (0.96, 1.04); block 0 only against blocks slower (1.25, 1.17); fastest: blocks, fsbb; slowest: fs, fs
+    block0_rho2 / blocks: grad. 1.60, passes 3.07, time slower (1.36, 1.33); against block 0 only: grad. 0.94, time slower (1.09, 1.14)
+    block0_reset / blocks: grad. 1.36, passes 7.67, time slower (3.51, 3.43); against block 0 only: grad. 0.80, time slower (2.81, 2.93)
+  n = 2000, c = 1: grad. 1.49, passes 2.77; block 0 only: grad. 2.38, time 2.08
+    blocks against block0 faster (0.48, 0.49), fs faster (0.09, 0.09), fsbb faster (0.74, 0.74); block 0 only against blocks slower (2.08, 2.06); fastest: blocks, blocks; slowest: fs, fs
+    block0_rho2 / blocks: grad. 2.48, passes 5.15, time slower (2.68, 2.62); against block 0 only: grad. 1.05, time slower (1.29, 1.27)
+    block0_reset / blocks: grad. 1.37, passes 13.95, time slower (7.19, 7.23); against block 0 only: grad. 0.58, time slower (3.46, 3.51)
+  n = 5000, c = 0: grad. 1.20, passes 1.66; block 0 only: grad. 1.29, time 0.67
+    blocks against block0 slower (1.50, 1.53), fs faster (0.32, 0.32), fsbb slower (1.78, 1.75); block 0 only against blocks faster (0.67, 0.65); fastest: fsbb, fsbb; slowest: fs, fs
+    block0_reset / blocks: grad. 1.20, passes 6.35, time slower (2.29, 2.28); against block 0 only: grad. 0.93, time slower (3.44, 3.48)
+  n = 5000, c = 1: grad. 2.93, passes 4.29; block 0 only: grad. 5.32, time 4.84
+    blocks against block0 faster (0.21, 0.22), fs faster (0.04, 0.04), fsbb faster (0.46, 0.46); block 0 only against blocks slower (4.84, 4.65); fastest: blocks, blocks; slowest: fs, fs
+    block0_reset / blocks: grad. 2.98, passes 31.99, time slower (15.50, 17.71); against block 0 only: grad. 0.56, time slower (3.20, 3.81)
+Sec. 5.4, column norms (task columns): blocks / block 0 only and blocks / FS-BB, in gradients and in time
+  synthetic|raw: block 0 only grad. 0.38, time 1.33; FS-BB grad. 0.52, time 2.30; blocks against block 0 only close (1.33, 0.96)
+  synthetic|normalized: block 0 only grad. 1.61, time 4.23; FS-BB grad. 1.89, time 6.14; blocks against block 0 only slower (4.23, 3.97)
+  dense: block 0 only grad. 1.44, time 1.26; FS-BB grad. 2.11, time 2.93; blocks against block 0 only slower (1.26, 1.32)
+Sec. 5.4, real matrices (matrices.jl): rows, columns, nonzeros, blocks, fraction of the rows reached by a block in construction (a) (smallest, median, largest over the blocks)
+  ch6-6-b3    5400 ×  2400, nnz    21600, 10 blocks, rows reached 0.142, 0.206, 0.310
+  ch7-8-b2   11760 ×  1176, nnz    35280, 10 blocks, rows reached 0.151, 0.192, 0.259
+  mk10-b3     4725 ×  3150, nnz    18900, 10 blocks, rows reached 0.146, 0.187, 0.319
+  Franz5      7382 ×  2882, nnz    44056, 10 blocks, rows reached 0.234, 0.336, 0.523
+  Franz6      7576 ×  3016, nnz    45456, 10 blocks, rows reached 0.231, 0.368, 0.624
+  Franz7     10164 ×  1740, nnz    40424, 10 blocks, rows reached 0.147, 0.246, 0.537
+  Franz8     16728 ×  7176, nnz   100368, 10 blocks, rows reached 0.238, 0.283, 0.481
+  Franz9     19588 ×  4164, nnz    97508, 10 blocks, rows reached 0.212, 0.276, 0.651
+  Franz10    19588 ×  4164, nnz    97508, 10 blocks, rows reached 0.212, 0.282, 0.651
+  ranges: rows 4725–19588, columns 1176–7176; fraction reached, smallest 0.142, largest 0.651, medians 0.187–0.368
+Sec. 5.4, real matrices, construction (a), and synthetic n = 2000 (task real): best competitor / blocks in gradients (first order); fastest first-order method; FS-BB against the fastest of the others; second order of the blocks: gradients first / second order, time second / first order
+  ch6-6-b3: grad. 0.40; fastest: linear|fsbb, linear|fsbb; FS-BB / fastest other (0.68, 0.75); second order: grad. 1.59, time slower (5.40, 3.98)
+  ch7-8-b2: grad. 0.10; fastest: linear|fsbb, linear|fsbb; FS-BB / fastest other (0.83, 0.86); second order: grad. 1.78, time slower (1.85, 1.80)
+  mk10-b3: grad. 0.61; fastest: linear|fsbb, linear|fsbb; FS-BB / fastest other (0.75, 0.84); second order: grad. 1.50, time slower (8.48, 8.05)
+  Franz5: grad. 1.46; fastest: linear|fsbb, linear|fsbb; FS-BB / fastest other (0.38, 0.39); second order: grad. 2.26, time slower (2.35, 2.06)
+  Franz6: grad. 3.08; fastest: linear|fsbb, linear|fsbb; FS-BB / fastest other (0.78, 0.80); second order: grad. 1.57, time slower (3.94, 3.74)
+  Franz7: grad. 0.30; fastest: linear|fsbb, linear|fsbb; FS-BB / fastest other (0.41, 0.41); second order: grad. 1.96, time slower (1.96, 1.95)
+  Franz8: grad. 1.59; fastest: linear|fsbb, linear|fsbb; FS-BB / fastest other (0.64, 0.57); second order: grad. 2.27, time slower (8.36, 8.13)
+  Franz9: grad. 0.60; fastest: linear|fsbb, linear|fsbb; FS-BB / fastest other (0.41, 0.36); second order: grad. 3.25, time slower (1.43, 1.50)
+  Franz10: grad. 0.59; fastest: linear|fsbb, linear|fsbb; FS-BB / fastest other (0.39, 0.35); second order: grad. 3.16, time slower (1.29, 1.33)
+  synthetic|c=0.0: grad. 1.36; fastest: linear|fsbb, linear|fsbb; FS-BB / fastest other (0.84, 0.87); second order: grad. 2.91, time slower (2.53, 2.30)
+  synthetic|c=1.0: grad. 1.49; fastest: linear|blocks, linear|blocks; FS-BB / fastest other (1.16, 1.37); second order: grad. 21.23, time faster (0.23, 0.24)
+Sec. 5.5, Cauchy loss (task nonconvex): best of block 0 only and FS-BB / blocks in gradients (first order); blocks (first order) against FS-BB in time; fastest method; second order: gradients first / second order, time second / first order
+  ch6-6-b3: grad. 2.28; blocks against FS-BB faster (0.71, 0.70); fastest: linear|blocks, linear|blocks; second order: grad. 1.53, time slower (8.53, 6.61)
+  ch7-8-b2: grad. 1.13; blocks against FS-BB slower (1.66, 1.65); fastest: linear|block0, linear|fsbb; second order: grad. 1.68, time slower (2.69, 2.37)
+  mk10-b3: grad. 2.35; blocks against FS-BB faster (0.87, 0.77); fastest: linear|blocks, linear|blocks; second order: grad. 0.99, time slower (20.55, 19.53)
+  Franz5: grad. 2.03; blocks against FS-BB slower (1.08, 1.19); fastest: linear|fsbb, linear|fsbb; second order: grad. 1.06, time slower (7.55, 5.99)
+  Franz6: grad. 3.24; blocks against FS-BB faster (0.93, 0.92); fastest: linear|blocks, linear|blocks; second order: grad. 1.05, time slower (7.21, 5.81)
+  Franz7: grad. 2.56; blocks against FS-BB slower (1.14, 1.19); fastest: linear|fsbb, linear|fsbb; second order: grad. 1.00, time slower (13.33, 9.03)
+  Franz8: grad. 2.10; blocks against FS-BB faster (0.72, 0.65); fastest: linear|blocks, linear|blocks; second order: grad. 1.45, time slower (24.81, 23.71)
+  Franz9: grad. 2.81; blocks against FS-BB close (1.03, 0.87); fastest: linear|fsbb, linear|blocks; second order: grad. 1.06, time slower (5.46, 5.98)
+  Franz10: grad. 2.82; blocks against FS-BB faster (0.54, 0.57); fastest: linear|blocks, linear|blocks; second order: grad. 1.20, time slower (5.21, 4.89)
+  synthetic|c=0.0: grad. 0.77; blocks against FS-BB slower (1.67, 1.62); fastest: linear|block0, linear|block0; second order: grad. 2.30, time slower (4.56, 4.48)
+Sec. 5.5, Cauchy loss, synthetic n = 2000, c = 1, 300 s per run (task cauchy_budget): status, final G and time of each run
+  cauchy_budget|hess|blocks: k=1 time_limit G=0.317 t=300.1; k=2 time_limit G=0.0119 t=300.0; k=3 time_limit G=0.117 t=300.1
+  cauchy_budget|linear|block0: k=1 time_limit G=0.048 t=300.0; k=2 time_limit G=0.0236 t=300.0; k=3 time_limit G=0.0521 t=300.0
+  cauchy_budget|linear|blocks: k=1 time_limit G=0.0141 t=300.0; k=2 converged G=0.00993 t=159.8; k=3 time_limit G=0.025 t=300.0
+  cauchy_budget|linear|fsbb: k=1 time_limit G=0.0285 t=300.0; k=2 time_limit G=0.0249 t=300.0; k=3 time_limit G=0.0452 t=300.0
