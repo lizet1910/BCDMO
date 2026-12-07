@@ -10,7 +10,7 @@
 #   "block0_reset"  block 0 only, σ ← 1 after each accepted step
 #   "blocks_rho2"   proper blocks, per-block rule with σ_j ← max(1, σ/2) (sensitivity, S1.2)
 #   "blocks_mixed"  proper blocks, mixed acceptance test of [A] (S1.3)
-#   "blocks_sigma"  proper blocks, acceptance test with σ‖s‖² of Theorem 7.6 (S1.3)
+#   "blocks_sigma"  proper blocks, acceptance test with σ‖s‖² of Theorem 4.4 (S1.3)
 # Steepest descent of Fliege and Svaiter (steepest_descent): Armijo with c = 1e-4, t0 = 1, t ← t/2,
 # t ≥ 1e-20, monotone ("fs"); "fsbb": Barzilai–Borwein initial step truncated to [1e-10, 1e10]
 # (t = 1 if ⟨s, y⟩ ≤ 0) and nonmonotone max-type test of Mita, Fukuda and Yamashita (2019) with memory M.

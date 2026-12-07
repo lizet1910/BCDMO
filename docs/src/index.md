@@ -66,8 +66,6 @@ indefinidos, em problemas não convexos.
 | ---: | :--- |
 | `src/` | O pacote: Algoritmo 1 (`bcd.jl`, `options.jl`), medidas (`measure.jl`), subproblema (`subproblem.jl`), máxima descida (`steepest_descent.jl`), vários pontos iniciais e frentes (`pareto.jl`), métricas (`metrics.jl`), problemas-teste (`problems/`). |
 | `test/` | Testes de unidade e regressão de contagens exatas (`Pkg.test()`). |
-| `experiments/` | Pipeline dos experimentos: ambiente próprio, instâncias, métodos, executor, arquivos de tarefas, análises, resultados das rodadas de validação. |
+| `experiments/` | Pipeline dos experimentos: ambiente próprio, instâncias, métodos, executor, arquivos de tarefas, análises, resultados da rodada do manuscrito e da validação. |
 | `docs/` | Esta documentação. |
-| `resultados/` | Arquivos CSV da versão original dos experimentos (mantidos até os experimentos revisados os substituírem). |
-| `figuras/` | Figuras da versão original dos experimentos, com rótulos em português. |
-| `figuras_en/` | As mesmas figuras, com rótulos em inglês. |
+| `resultados/` | Arquivos CSV da versão original dos experimentos (commit `f57f7eb`), usados na [validação](results/validation.md). |

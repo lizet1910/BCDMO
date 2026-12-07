@@ -1,5 +1,6 @@
 # Composition of the time (S1.4): the loops of Algorithm 1 (per-block rule with ρ = √2, test of Step 6,
-# linear model) and of FS-BB, rewritten with stopwatches around the same functions of the library.
+# linear model), of the variant with block 0 only and of FS-BB, rewritten with stopwatches around the same
+# functions of the library.
 # Components:
 #   grad    block_jacobian (partial or full gradients);
 #   G       stationarity_measure (G_j or G_0);

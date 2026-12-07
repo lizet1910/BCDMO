@@ -19,7 +19,9 @@ const _CompactBlock = Tuple{SparseMatrixCSC{Float64,Int},Vector{Int}}
 
 Counter of passes over the data matrices of [`LpRegression`](@ref): a product with the columns `idx` adds
 `Σ_i nnz(A_i[:, idx]) / Σ_i nnz(A_i)`; a full recomputation of the residuals adds 1. Reset with
-`BCDMO.MATRIX_PASSES[] = 0.0` before a run.
+`BCDMO.MATRIX_PASSES[] = 0.0` before a run if the counter itself is read; `BCDStats.matrix_passes` is a difference
+and needs no reset. Assembling the curvature matrices (`use_hessian = true`) and copying the changed rows when a
+step is accepted are not counted.
 """
 const MATRIX_PASSES = Ref(0.0)
 _nnz_total(P) = sum(nnz, P.A)
@@ -48,8 +50,10 @@ _ResidualCache() = _ResidualCache(Float64[], Vector{Float64}[], Vector{Float64}[
     LpRegression(A, b, p; use_hessian=false, common_hessian=false, hessian_max_size=2000, D=1.0, loss=:power)
 
 Family 1: `f_i(x) = Σ_l ϱ((A_i x − b_i)_l)` with `ϱ(t) = |t|^p_i/p_i` (`loss = :power`, convex) or
-`ϱ(t) = log(1 + |t|^p_i)` (`loss = :cauchy`, nonconvex), `1 < p_i ≤ 2`. With `use_hessian = true` the models use
-`B_{i,(j)} = A_{i,(j)}ᵀ D̃_i A_{i,(j)}`, with the second derivative of the loss truncated at `D`; `common_hessian`
+`ϱ(t) = log(1 + |t|^p_i)` (`loss = :cauchy`, nonconvex). `A`, `b` and `p` are vectors with one entry per objective;
+the constructor asserts `1 < p_i ≤ 2`, the same number of columns in every `A_i` and `loss ∈ {:power, :cauchy}`.
+With `use_hessian = true` the models use `B_{i,(j)} = A_{i,(j)}ᵀ D̃_i A_{i,(j)}`, with the second derivative of
+the loss clamped to `[−D, D]` (negative weights are possible with `:cauchy`); `common_hessian`
 uses their mean in every objective; blocks with more than `hessian_max_size` coordinates use the linear model.
 Keeps the residuals at the current iterate, so a block step costs `nnz(A_i[:, idx])`. See
 [`lp_regression_same_matrix`](@ref) and [`lp_regression_split_rows`](@ref).
@@ -63,7 +67,7 @@ struct LpRegression <: AbstractMOProblem
     hessian_max_size::Int     # blocks with more coordinates use B = 0 (in general, only block 0)
     loss::Symbol     # :power, ρ(t) = |t|^p/p (convex), or :cauchy, ρ(t) = log(1 + |t|^p) (nonconvex)
     D::Float64        # truncation of the Hessian weights
-    B::Float64        # bound of Hypothesis 2
+    B::Float64        # bound of Assumption 2
     cache::_ResidualCache
 end
 
@@ -220,7 +224,7 @@ function curvature_matrices(P::LpRegression, x, idx)
 end
 
 """Guaranteed upper bound for ‖A‖₂: √(‖A‖₁‖A‖_∞). Used in the constant B of
-Hypothesis 2 when `use_hessian = true`."""
+Assumption 2 when `use_hessian = true`."""
 function estimated_norm2(A)
     Aabs = abs.(A)
     n1 = maximum(sum(Aabs; dims=1))      # ‖A‖₁: largest column sum
@@ -228,7 +232,12 @@ function estimated_norm2(A)
     return sqrt(n1 * ninf)
 end
 
-"Construction (a): the same matrix A for all objectives, random vectors b_i."
+"""
+    lp_regression_same_matrix(A, p; seed = 1, kwargs...)
+
+Construction (a): the same matrix `A` for all objectives, vectors `b_i` with standard normal entries (generator
+seeded with `seed`), one objective per entry of `p`. The other keywords go to [`LpRegression`](@ref).
+"""
 function lp_regression_same_matrix(A, p::AbstractVector; seed::Int=1, kwargs...)
     rng = MersenneTwister(seed)
     r = length(p)
@@ -237,7 +246,13 @@ function lp_regression_same_matrix(A, p::AbstractVector; seed::Int=1, kwargs...)
     return LpRegression([A for _ in 1:r], b, p; kwargs...)
 end
 
-"Construction (b): the rows of A are split randomly into r groups."
+"""
+    lp_regression_split_rows(A, p; seed = 1, kwargs...)
+
+Construction (b): the rows of `A` are split randomly into `r = length(p)` groups of nearly equal sizes, one per
+objective, with vectors `b_i` with standard normal entries (generator seeded with `seed`). The other keywords go to
+[`LpRegression`](@ref).
+"""
 function lp_regression_split_rows(A, p::AbstractVector; seed::Int=1, kwargs...)
     rng = MersenneTwister(seed)
     r = length(p)

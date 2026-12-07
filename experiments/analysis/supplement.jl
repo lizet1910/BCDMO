@@ -120,10 +120,10 @@ function table_S8(R, E, N)
     cell(g) = g === nothing ? "-- & -- & -- & --" :
         "$(fint(g.med["iter"])) & $(fint(g.med["block0_steps"])) & " *
         "$(fdec(med([(r["doublings"] - r["doublings_step5"]) / r["iter"] for r in g.rows]), 2)) & $(fint(g.med["doublings_step5"]))"
-    sections = [("Table 5", [(lab, "$pre|linear|blocks", "$pre|hess|blocks", R) for (lab, pre, _) in real_rows()]),
-                ("Table S1", [(name, "real|$name|linear|blocks|eps=0.001", "real|$name|hess|blocks|eps=0.001", E) for name in REAL]),
-                ("Table 7, convex", [(name, "nonconvex|power|$name|linear|blocks", "nonconvex|power|$name|hess|blocks", N) for name in REAL]),
-                ("Table 7, Cauchy", [(name == "synthetic|c=0.0" ? synthetic_label(0.0) : name,
+    sections = [("Real, (a)", [(lab, "$pre|linear|blocks", "$pre|hess|blocks", R) for (lab, pre, _) in real_rows()]),
+                ("Real, (a), \$\\epsilon=10^{-3}\$", [(name, "real|$name|linear|blocks|eps=0.001", "real|$name|hess|blocks|eps=0.001", E) for name in REAL]),
+                ("(b), convex", [(name, "nonconvex|power|$name|linear|blocks", "nonconvex|power|$name|hess|blocks", N) for name in REAL]),
+                ("(b), Cauchy-type", [(name == "synthetic|c=0.0" ? synthetic_label(0.0) : name,
                                                               "nonconvex|cauchy|$name|linear|blocks", "nonconvex|cauchy|$name|hess|blocks", N)
                                                              for name in [REAL; "synthetic|c=0.0"]])]
     for (i, (sec, rows)) in enumerate(sections)

@@ -28,11 +28,14 @@ gradiente às coordenadas do bloco.
 
 Ou seja, o gradiente parcial de ``f_i`` no bloco ``j`` varia de forma controlada quando só as variáveis desse bloco
 mudam; com ``\beta_{i,j}=1``, é a condição de Lipschitz. Essa condição implica a desigualdade usada na análise do
-manuscrito (Hipótese 1),
+manuscrito (Hipótese A1),
 ``f_i(x+U_js_{(j)}) \le f_i(x)+\langle\nabla_{(j)}f_i(x),s_{(j)}\rangle+L_{i,j}\|s_{(j)}\|^{1+\beta_{i,j}}``, com
-``L_{i,j}=H_{i,j}/(1+\beta_{i,j})``. As constantes podem ser diferentes em cada bloco e em geral são menores que as
-do bloco 0, o que permite passos maiores. Na regressão em ``\ell_p`` com ``p\in(1,2]``, vale com
+``L_{i,j}=H_{i,j}/(1+\beta_{i,j})``. As constantes de cada bloco nunca precisam ser maiores que as do bloco 0 e podem
+ser bem menores, o que permite passos maiores. Na regressão em ``\ell_p`` com ``p\in(1,2]``, vale com
 ``\beta_{i,j}=p-1``.
+
+As matrizes ``B_{i,(j)}(x)`` do modelo são simétricas, com ``\|B_{i,(j)}(x)\|\le B`` para algum ``B\ge1``
+(Hipótese A2); no modelo linear, ``B_{i,(j)}=0``. Uma duplicação no Passo 5 só ocorre se ``\sigma<(B+\theta)/2``.
 
 A **medida de estacionariedade no bloco j** é
 
@@ -49,7 +52,8 @@ Dados: ``x^0``, ``\alpha\in(0,1)``, ``\theta>0``, ``\epsilon\in(0,1)``, ``\sigma
 ``\sigma_\ell = \sigma_0`` por bloco ``\ell = 0,\dots,q``.
 
 1. ``C \leftarrow \{1,\dots,q\}``.
-2. Se ``C = \emptyset``, vá ao Passo 7; senão, escolha ``j \in C`` (ordem cíclica por padrão).
+2. Se ``C = \emptyset``, vá ao Passo 7; senão, escolha ``j \in C`` (o manuscrito não fixa a escolha; o código usa a ordem
+   cíclica, padrão, ou aleatória, `selection = :random`).
 3. Se ``G_j(x^k) \le \epsilon``, retire ``j`` de ``C`` e volte ao Passo 2.
 4. ``\sigma \leftarrow \sigma_j``.
 5. Enquanto ``\lambda_{\min}(B_{i,(j)}(x^k) + 2\sigma I) < \theta`` para algum ``i``, dobre ``\sigma``. Calcule um
@@ -70,9 +74,9 @@ Passo 3.
     que corresponde a multiplicar ``\sigma`` por ``2^{30}\approx10^9``. Ao exceder o limite, um bloco próprio sai de
     ``C`` até o próximo passo aceito (contado em `numerical_discards`), e, no bloco 0, a execução para com status
     `:stagnation`. Em aritmética exata, o teste do Passo 6 é satisfeito depois de um número finito de duplicações
-    (teorema de descida suficiente, Seção 4.1 do manuscrito); em ponto flutuante, quando o decréscimo exigido ``\alpha\epsilon^2/(16\sigma)``
+    (Teorema 4.1 do manuscrito); em ponto flutuante, quando o decréscimo exigido ``\alpha\epsilon^2/(16\sigma)``
     fica abaixo do arredondamento de ``F``, o teste pode não ser decidido, e o limite impede que o método fique
-    dobrando ``\sigma`` sem fim. Com ``\epsilon = 10^{-2}`` o limite não foi atingido nas execuções verificadas. O
+    dobrando ``\sigma`` sem fim. O limite não foi atingido em nenhuma execução dos experimentos. O
     código original não tinha esse limite (protocolo `:original`, `max_doublings = typemax(Int)`).
 
 ## Regras para σ após um passo aceito (Passo 6)
@@ -84,23 +88,23 @@ Passo 3.
 | `:decrease` | ``\sigma_\ell = \max\{1, \sigma/\rho\}`` para todo ``\ell`` | regra (ii) |
 | `:reset` | ``\sigma_\ell = 1`` para todo ``\ell`` | variante só bloco 0 reiniciada (S2.1) |
 
-``\rho`` é `sigma_decrease` (padrão ``\sqrt2``); com ``1 < \rho \le 2`` valem as cotas de complexidade do
-manuscrito. `use_blocks = false` dá a **variante só bloco 0**: todo passo é conjunto, com o mesmo subproblema e o
+``\rho`` é `sigma_decrease` (padrão ``\sqrt2``), que deve estar em ``(1, 2]``, o intervalo das cotas de
+complexidade do manuscrito; outro valor é recusado. `use_blocks = false` dá a **variante só bloco 0**: todo passo é conjunto, com o mesmo subproblema e o
 mesmo teste, o que isola o efeito da decomposição.
 
 ## Testes de aceitação (`acceptance`)
 
 - `:epsilon` (padrão): decréscimo ``\alpha\epsilon^2/(16\sigma)``, como no Algoritmo 1;
 - `:mixed`: ``\min\{\alpha\epsilon^2/(16\sigma), \alpha\|s\|^2\}``, o teste do método escalar;
-- `:sigma`: ``\alpha\sigma\|s\|^2``, os testes alternativos do manuscrito (Teorema 7.6); o piso das regras passa a
-  ser ``\max\{1, (B+\theta)/2\}``.
+- `:sigma`: ``\alpha\sigma\|s\|^2``, os testes alternativos do manuscrito (Teorema 4.4); o piso das regras passa a
+  ser ``\max\{1, (\max\{1, B\}+\theta)/2\}``.
 
 ## Opções de implementação que não mudam o método
 
 | Opção | Padrão | Efeito |
 | :--- | :--- | :--- |
 | `reuse_gradients` | `true` | o Passo 7 monta ``\nabla F(x^k)`` com os gradientes parciais do Passo 3, calculados no mesmo ``x^k``: mesmos iterados, um gradiente equivalente a menos por iteração no bloco 0. O código original recalculava (`false`). |
-| `max_doublings` | `30` | rejeições consecutivas do mesmo passo; ao exceder, um bloco próprio sai de ``C`` e o bloco 0 para com `:stagnation` (`numerical_discards`). O código original não tinha limite. Nunca atingido com ``\epsilon = 10^{-2}`` nos experimentos. |
+| `max_doublings` | `30` | rejeições consecutivas do mesmo passo; ao exceder, um bloco próprio sai de ``C`` e o bloco 0 para com `:stagnation` (`numerical_discards`). O código original não tinha limite. Nunca atingido nos experimentos. |
 | `numerical_safeguard` | `false` | retira um bloco quando o decréscimo previsto pelo modelo linear fica abaixo do arredondamento. |
 | `difference_test` | `false` | testa ``F(x+s)-F(x)`` calculado diretamente ([`BCDMO.objectives_delta`](@ref)). |
 | `stationarity_norm` | `:max` | `:euclidean` troca ``\|\cdot\|_\infty`` por ``\|\cdot\|_2`` em ``G_j``. |

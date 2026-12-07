@@ -19,11 +19,26 @@
 # ---------------------------------------------------------------------------
 
 """
-    steepest_descent(P, x0; ε, c_armijo, maxiter, max_fevals, bb_step, memory, time_limit, stationarity_norm)
+    steepest_descent(P, x0; ε = 1e-4, c_armijo = 1e-4, maxiter = 100_000, max_fevals = 1_000_000,
+                     bb_step = false, memory = 0, time_limit = Inf, stationarity_norm = :max)
+
+Multiobjective steepest descent of Fliege and Svaiter from `x0`: direction `d = −Σ_i γ_i ∇f_i(x)`,
+with `γ` minimizing `‖Σ_i γ_i ∇f_i(x)‖²` over the simplex, and Armijo backtracking (halving `t`)
+with constant `c_armijo`. The stopping test is the one of Algorithm 1, `G(x) ≤ ε`, with the norm
+`stationarity_norm`.
+
+- `bb_step = false`, `memory = 0` (original version): `t` starts at 1 and the test is monotone,
+  `f_i(x + t d) ≤ f_i(x) + c t ⟨∇f_i(x), d⟩` for every `i`.
+- `bb_step = true`: `t` starts at the Barzilai–Borwein step `⟨s, s⟩/⟨s, y⟩`, with `s = x_k − x_{k−1}`
+  and `y = (V_k − V_{k−1})γ_k`, truncated to `[1e−10, 1e10]` (`t = 1` if `⟨s, y⟩ ≤ 0`).
+- `memory = M`: nonmonotone max-type test of Mita, Fukuda and Yamashita (2019, Algorithm 3), with
+  `max_{0≤l≤min(k,M)} f_i(x_{k−l})` in place of `f_i(x)`.
 
 Return `(x, F(x), stats)`, with `stats::BCDStats`. In `stats`, `iter` counts the iterations
 (each one with a full gradient), `fevals` the evaluations of F and `doublings`
-the step reductions in the Armijo line search.
+the step reductions in the Armijo line search; `status` is `:min_step` when `t` falls below
+`1e-20` without acceptance (rounding error only). The limits are tested at the start of each
+iteration.
 """
 function steepest_descent(P::AbstractMOProblem, x0::AbstractVector; ε::Real=1e-4, c_armijo::Real=1e-4,
                     maxiter::Int=100_000, max_fevals::Int=1_000_000,

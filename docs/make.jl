@@ -3,8 +3,8 @@
 #   julia --project=docs -e 'using Pkg; Pkg.instantiate()'
 #   julia --project=docs docs/make.jl
 #
-# The pages of experiments/ and results/ include the LaTeX table bodies and figures written by the
-# analyses (experiments/tables) when they exist; they are not copied into the documentation.
+# The pages of experiments/ and results/ point to the LaTeX table bodies and figures written by the analyses
+# (experiments/tables); they are not copied into the documentation.
 
 using Documenter, DocumenterCitations, BCDMO
 

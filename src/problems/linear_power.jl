@@ -29,10 +29,12 @@ function block_jacobian(P::LinearPower, x, idx)
 end
 
 """
-Family 2 with controlled conflict between blocks: each block is assigned to one
-objective (round-robin), and a_i is random on its blocks. On the other blocks,
-a_i receives noise of intensity `overlap`. With overlap = 0 and x = 0,
-G_j(0) = 0 for every proper block and G(0) > 0.
+    linear_power_blocks(blocks, r; p = 1.5, overlap = 0.0, seed = 1)
+
+Return a [`LinearPower`](@ref) (Family 2) with `r` objectives and controlled conflict between blocks: each block
+is assigned to one objective (round-robin), and `a_i` has standard normal entries on its blocks. On the other
+blocks, `a_i` receives standard normal noise multiplied by `overlap`. With `overlap = 0` and `x = 0`,
+`G_j(0) = 0` for every proper block (if `r ≥ 2`) and `G(0) > 0` (if every objective owns a block, `q ≥ r`).
 """
 function linear_power_blocks(blocks::Vector{Vector{Int}}, r::Int;
                                 p::Real=1.5, overlap::Real=0.0, seed::Int=1)

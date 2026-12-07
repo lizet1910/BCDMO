@@ -39,8 +39,9 @@ end
 """
     bcdmo(P, x0, blocks; opts = BCDOptions())
 
-Run Algorithm 1 from `x0` with the partition `blocks` of `1:n` (a vector of index vectors).
-Return `(x, F(x), stats)`, with `stats::BCDStats`.
+Run Algorithm 1 from `x0` with the partition `blocks` of `1:n`, a `Vector{Vector{Int}}` (asserted to
+partition `1:n`; `length(x0) == n` is also asserted). Return `(x, F(x), stats)`, with
+`stats::BCDStats`.
 """
 function bcdmo(P::AbstractMOProblem, x0::AbstractVector, blocks::Vector{Vector{Int}};
                opts::BCDOptions=BCDOptions())
@@ -53,7 +54,7 @@ function bcdmo(P::AbstractMOProblem, x0::AbstractVector, blocks::Vector{Vector{I
 
     @assert opts.σ0 >= 1 "Algorithm 1 requires σ0 ≥ 1"
     @assert 1 < opts.sigma_decrease <= 2 "sigma_decrease must lie in (1, 2]"
-    # floor of the Step 6 rules: 1; the test with σ‖s‖² (Theorem 7.6) requires (B+θ)/2
+    # floor of the Step 6 rules: 1; the test with σ‖s‖² (Theorem 4.4) requires (B+θ)/2
     σmin = opts.acceptance == :sigma ? max(1.0, (max(1.0, curvature_bound(P)) + opts.θ) / 2) : 1.0
     σk = max(opts.σ0, σmin)
     σblock = fill(σk, q + 1)                         # used only by the per-block rule

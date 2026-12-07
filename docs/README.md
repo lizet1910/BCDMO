@@ -3,7 +3,7 @@
 As páginas estão em `docs/src/` (em português até a versão final do artigo; as docstrings e o código estão em
 inglês). Documenter.jl, DocumenterCitations.jl e LiveServer.jl rodam num ambiente Julia separado
 (`docs/Project.toml`), com o BCDMO tomado do repositório pelo caminho. Recomendamos a versão estável mais
-recente do Julia; os experimentos foram rodados com o Julia 1.13.1.
+recente do Julia; este ambiente exige o Julia 1.11 ou mais novo, e os experimentos foram rodados com o Julia 1.13.1.
 
 Uma vez, na raiz do repositório:
 

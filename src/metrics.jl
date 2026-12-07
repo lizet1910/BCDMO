@@ -36,7 +36,12 @@ function _hv2(F::AbstractMatrix, R)
     return hv
 end
 
-"Hypervolume in 2 or 3 dimensions (in 3D, by slices in f₃)."
+"""
+    hypervolume(F, R)
+
+Hypervolume (minimization) of the points in the columns of `F` (r × N, r = 2 or 3, asserted) with respect to
+the reference point `R`; points not strictly below `R` in every objective are ignored. In 3D, by slices in f₃.
+"""
 function hypervolume(F::AbstractMatrix, R::AbstractVector)
     r = size(F, 1)
     r == 2 && return _hv2(F, R)
@@ -54,7 +59,12 @@ function hypervolume(F::AbstractMatrix, R::AbstractVector)
     return hv
 end
 
-"Γ and Δ of Custódio et al. for the front F (already normalized), with reference extremes lo and hi."
+"""
+    spread(F, lo, hi)
+
+Return `(Γ, Δ)` of Custódio et al. for the front `F` (r × N, already normalized), with reference extremes `lo`
+and `hi`; each is the largest value over the objectives.
+"""
 function spread(F::AbstractMatrix, lo::AbstractVector, hi::AbstractVector)
     r, N = size(F)
     Γ = 0.0; Δ = 0.0
@@ -78,8 +88,10 @@ end
 """
     front_metrics(fronts)
 
-Take a vector of fronts (r × N_s, one per method) and return, for each method,
-a tuple (nondominated points, purity, Γ, Δ, hypervolume).
+Take a vector of fronts (r × N_s, one per method) and return a vector with one NamedTuple per method,
+`(points, purity, Γ, Δ, hypervolume)`, where `points` is the number of nondominated points of the method. The
+values are normalized per objective over the union of the fronts; `Γ` and `Δ` use the extremes of the
+nondominated points of that union, and the hypervolume the reference point `(1.1, …, 1.1)` (r = 2 or 3).
 """
 function front_metrics(fronts::Vector{<:AbstractMatrix})
     Fn = _normalize(fronts)
@@ -103,7 +115,7 @@ end
 
 T: problems × methods matrix with the cost of each run (Inf for failure).
 Return (τ, ρ), with ρ[k, s] = fraction of the problems in which method s has performance
-ratio ≤ τ[k] (Dolan and Moré, 2002).
+ratio ≤ τ[k] (Dolan and Moré, 2002); problems in which every method failed are left out of the fraction.
 """
 function performance_profile(T::AbstractMatrix)
     best = vec(minimum(T; dims=2))
@@ -132,7 +144,9 @@ end
     block_lipschitz_ratio(A, blocks)
 
 Ratio L/L̄ between ‖A‖² and the mean of ‖A U_j‖² over the blocks, the classical
-quantity of the analysis of block coordinate descent (Nesterov, 2012; Wright, 2015).
+quantity of the analysis of block coordinate descent (Nesterov, 2012; Wright, 2015). ‖A‖² and ‖A U_j‖² of blocks
+with more than 1500 columns are estimated by 300 iterations of the power method; the other blocks use the exact
+largest eigenvalue.
 """
 function block_lipschitz_ratio(A, blocks)
     L = _lmax(A)

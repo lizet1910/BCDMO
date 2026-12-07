@@ -13,9 +13,9 @@ texto principal são indicadas pelo nome do arquivo (ver [Experimentos do texto 
 | S4 | gradientes de `tab_escalas` e da Tab. 2, mediana [q1; q3]: blocos, regra (ii), só bloco 0, FS, FS-BB | `scales`, `competitors` | "--" onde não foi rodado |
 | S5 | gradientes de `tab_grad`, mediana [q1; q3] | `real` | matrizes reais: só execuções que convergiram |
 | S7 | gradientes de `tab_naoconvexo`, mediana [q1; q3] | `nonconvex` | |
-| S8 | blocos de primeira e de segunda ordem: iterações, passos no bloco 0, rejeições no Passo 6 por iteração (mediana sobre as execuções de `(doublings − doublings_step5)/iter`), duplicações no Passo 5 | `real`, `real_eps3`, `nonconvex` | seções `tab_grad`, Tab. S1, `tab_naoconvexo` (perda convexa), Tab. 3 (perda de Cauchy) |
-| S9 | avaliações de ``F`` por iteração (mediana sobre as execuções de `fevals/iter`) | `real` | |
-| S10 | passadas pela matriz (mediana) nas matrizes reais | `real` | o código original as calculava numa rodada separada |
+| S8 | blocos de primeira e de segunda ordem: iterações, passos no bloco 0, rejeições no Passo 6 por iteração (mediana sobre as execuções de `(doublings − doublings_step5)/iter`), duplicações no Passo 5 | `real`, `real_eps3`, `nonconvex` | seções "Real, (a)" (`tab_grad`), "Real, (a), ``\epsilon = 10^{-3}``" (Tab. S1), "(b), convex" (`tab_naoconvexo`) e "(b), Cauchy-type" (Tab. 3) |
+| S9 | avaliações de ``F`` por iteração (mediana sobre as execuções de `fevals/iter`) | `real` | matrizes reais: só execuções que convergiram |
+| S10 | passadas pela matriz (mediana) nas matrizes reais | `real` | só execuções que convergiram; o código original as calculava numa rodada separada |
 
 ## Tab. S1 e S6: tolerância ``10^{-3}``
 
@@ -33,10 +33,10 @@ Algoritmo 1 aplicado a ``\sum_iw_if_i``, um problema com ``r = 1``, a partir dos
 | :--- | :--- | :--- |
 | F1 | Família 1, ``r = 2``, construção (a), ``200\times50`` | ``(t, 1-t)``, 100 |
 | F2 | Família 1, ``r = 3``, construção (b), ``300\times50`` | grade ``(a, b, h-a-b)/h``, ``h = 19``, 210 |
-| F3 | perda de Cauchy, ``200\times50``, construção (b) | 100 |
+| F3 | perda do tipo Cauchy, ``200\times50``, construção (b) | 100 |
 | F4 | Franz5, construção (b) | 100 |
-| F5 | Franz5, construção (b), perda de Cauchy | 100 |
-| F6 | FF1 [Fonseca1995Overview](@cite), ``n = 1000``, 50 blocos, ``\epsilon = 10^{-3}`` | 100 pontos ``x^0_k = \xi_ka + 0{,}3z_k/\sqrt n``, com ``\xi_k`` igualmente espaçados em ``[-1{,}5; 1{,}5]`` |
+| F5 | Franz5, construção (b), perda do tipo Cauchy | 100 |
+| F6 | FF1 [Fonseca1995Overview](@cite), ``n = 1000``, 20 blocos de 50, ``\epsilon = 10^{-3}`` | 100 pontos ``x^0_k = \xi_ka + 0{,}3z_k/\sqrt n``, com ``\xi_k`` igualmente espaçados em ``[-1{,}5; 1{,}5]`` |
 
 No FF1, longe do conjunto de Pareto, ``F\approx(1,1)`` é quase constante, e um ponto inicial distante seria aceito
 como ``\epsilon``-estacionário sem nenhuma iteração; por isso os pontos são espalhados ao longo do conjunto de
@@ -78,7 +78,7 @@ Tarefa `acceptance`: `blocks` (teste do Passo 6), `blocks_mixed` (teste misto) e
 
 ## S1.4: composição do tempo
 
-`time_profile.jl`: os laços do Algoritmo 1 (regra por bloco, modelo linear) e de FS-BB, reescritos com cronômetros
+`time_profile.jl`: os laços do Algoritmo 1 (regra por bloco, modelo linear), da variante só bloco 0 e de FS-BB, reescritos com cronômetros
 em torno das mesmas funções do pacote, em ch7-8-b2, Franz5 e Franz9 (construção (a), 3 pontos) e na sintética com
 ``n = 2000``, ``c = 1`` (1 ponto). Componentes: gradientes, medida ``G``, subproblema, avaliação de ``F``, cópia do
 ponto tentativo, atualização dos resíduos e o restante. Antes do primeiro ponto de cada instância, o script confere
@@ -97,5 +97,5 @@ Tarefa `family2`: o Algoritmo 1 na Família 2 com ``\omega\in\{0; 0{,}05; 0{,}1;
 - S2.2: razão entre as medianas de gradientes de FS e de FS-BB em `tab_grad`.
 - S2.5: `indicator.jl local`: ``L/\bar L`` de ``W(x)^{1/2}A_i``, com ``W(x)`` a derivada segunda truncada da perda
   por linha, média sobre os objetivos, no primeiro ponto inicial e no ponto final de uma execução do Algoritmo 1
-  (primeira ordem), nas construções (a) e (b) e na perda de Cauchy em (b); e a mediana das duplicações por
+  (primeira ordem), nas construções (a) e (b) e na perda do tipo Cauchy em (b); e a mediana das duplicações por
   iteração dos blocos de primeira ordem na construção (b).

@@ -14,6 +14,8 @@ pontos.
 | `fs` | máxima descida de Fliege e Svaiter [Fliege2000Steepest](@cite) (FS) |
 | `fsbb` | FS com passo inicial de Barzilai–Borwein e busca não monótona (FS-BB) |
 
+Todos os parâmetros de cada método estão no cabeçalho de `experiments/methods.jl`.
+
 ## FS e FS-BB ([`steepest_descent`](@ref))
 
 Em ``x^k``, com ``V_k = [\nabla f_1(x^k)\cdots\nabla f_r(x^k)]``, ``\gamma`` minimiza ``\tfrac12\gamma^TV_k^TV_k\gamma``
@@ -29,7 +31,7 @@ componente a componente.
 
 - **FS:** ``t_0 = 1`` e ``F_{\rm ref} = F(x^k)`` (Armijo, monótona).
 - **FS-BB:** ``t_0 = \langle s,s\rangle/\langle s,y\rangle`` truncado em ``[10^{-10}, 10^{10}]``, com
-  ``s = x^k - x^{k-1}`` e ``y = (V_k - V_{k-1})\gamma`` [Barzilai1988TwoPoint](@cite); ``t_0 = 1`` se
+  ``s = x^k - x^{k-1}`` e ``y = (V_k - V_{k-1})\gamma``, com o ``\gamma`` de ``x^k``, [Barzilai1988TwoPoint](@cite); ``t_0 = 1`` se
   ``\langle s,y\rangle\le 0`` e em ``k = 0``. ``F_{\rm ref}`` é o máximo componente a componente dos últimos
   ``\min(k, M)+1`` valores de ``F``, o teste não monótono do tipo máximo de [Mita2019Nonmonotone](@cite)
   (Alg. 3); ``M = 0`` é o teste monótono.

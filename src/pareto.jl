@@ -21,14 +21,15 @@ function nondominated(F::AbstractMatrix)
 end
 
 """
-    multistart(P, blocks, N; opts, scale, seed, show_progress, method, points)
+    multistart(P, blocks, N; opts = BCDOptions(), scale = 1.0, seed = 1, show_progress = true,
+               method = :bcdmo, points = nothing)
 
-Run Algorithm 1 (method = :bcdmo) or the steepest descent of Fliege and Svaiter
-(method = :fs, or :fsbb with the Barzilai–Borwein step and nonmonotone line search;
-ε, maxiter, max_fevals, time_limit and stationarity_norm come from `opts`;
-:fsbb uses memory = 10) from N starting points
-x0 = scale·randn(n), or from the columns of `points` (n × N), if given;
-the starting points do not depend on the method.
+Run Algorithm 1 (method = :bcdmo; any value other than :fs and :fsbb also runs it) or the steepest
+descent of Fliege and Svaiter (method = :fs, or :fsbb with the Barzilai–Borwein step and nonmonotone line
+search; ε, maxiter, max_fevals, time_limit and stationarity_norm come from `opts`, `c_armijo` keeps its
+default; :fsbb uses memory = 10) from N starting points x0 = scale .* randn(n) (`scale` a number or a
+vector of length n; generator seeded with `seed`), or from the columns of `points` (n × N), if given;
+the starting points do not depend on the method. `show_progress` prints one line per run.
 Return (X, F, stats_list), with X (n × N) and F (r × N).
 """
 function multistart(P::AbstractMOProblem, blocks, N::Int;
@@ -61,7 +62,7 @@ end
 
 _median(v) = (s = sort(v); m = length(s); isodd(m) ? s[(m + 1) ÷ 2] : (s[m ÷ 2] + s[m ÷ 2 + 1]) / 2)
 
-"Print medians of the statistics of several runs."
+"Print the number of converged runs, the medians of the statistics of several runs and the fraction of steps in block 0."
 function summarize(stats_list::Vector{BCDStats})
     conv = count(e -> e.status == :converged, stats_list)
     @printf("converged: %d of %d\n", conv, length(stats_list))
@@ -74,7 +75,15 @@ function summarize(stats_list::Vector{BCDStats})
     @printf("  fraction of steps in block 0: %.4f\n", frac)
 end
 
-"Write the statistics (one row per run) to a CSV file."
+"""
+    save_stats(file, stats_list, F)
+
+Write the statistics to a CSV file, one row per run, with `F` (r × N) the final values of the runs. Columns:
+`execucao` (run index), `status`, `iter`, `avalF` (`fevals`), `avalGj` (`block_measure_evals`), `avalG0`
+(`full_measure_evals`), `passos_bloco0` (`block0_steps`), `duplicacoes` (`doublings`), `grad_equiv`
+(`grad_evals`), `sigma_final`, `G_final`, `residuo_max`, `tempo` (`elapsed`) and `f1`, …, `fr`. The other fields
+of [`BCDStats`](@ref) are not written.
+"""
 function save_stats(file::AbstractString, stats_list::Vector{BCDStats}, F::AbstractMatrix)
     r = size(F, 1)
     col_names = ["execucao" "status" "iter" "avalF" "avalGj" "avalG0" "passos_bloco0" "duplicacoes" "grad_equiv" "sigma_final" "G_final" "residuo_max" "tempo" ["f$i" for i in 1:r]...]

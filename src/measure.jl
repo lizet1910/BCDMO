@@ -6,10 +6,10 @@
 #   r = 2: golden-section search over t ∈ [0,1] (the function is convex).
 #   r = 3: nested golden-section search over the triangle (the partial minimization
 #          of a convex function is convex).
-#   r ≥ 4: linear program (Remark 2.6), solved by HiGHS.
+#   r ≥ 4: linear program (Remark 2.2), solved by HiGHS.
 # ---------------------------------------------------------------------------
 
-# With stationarity_norm = :euclidean (Remark 2.5, Euclidean variant), G_j = min_γ ‖Σ_i γ_i ∇_(j) f_i‖₂,
+# With stationarity_norm = :euclidean (Remark 2.2, Euclidean variant), G_j = min_γ ‖Σ_i γ_i ∇_(j) f_i‖₂,
 # computed by the same QP over the simplex used in the subproblem (qp_simplex): exactly for r ≤ 6,
 # numerically (Clarabel) for r ≥ 7.
 """

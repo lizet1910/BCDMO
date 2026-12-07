@@ -10,7 +10,7 @@
 # and, optionally,
 #   curvature_matrices(P, x, idx)  nothing (linear model), one matrix common to all
 #                                  objectives, or a vector with one matrix per objective
-#   curvature_bound(P)             constant B of Hypothesis 2
+#   curvature_bound(P)             constant B of Assumption 2
 #   curvature_psd(P)               true if the matrices B_{i,(j)} are always positive
 #                                  semidefinite (the test of Step 5 reduces to 2σ ≥ θ)
 # ---------------------------------------------------------------------------
@@ -20,7 +20,8 @@
 
 Supertype of the problems. A problem implements [`nobjectives`](@ref), [`nvariables`](@ref),
 [`objectives`](@ref) and [`block_jacobian`](@ref); optionally [`objectives_step`](@ref),
-[`curvature_matrices`](@ref), [`curvature_bound`](@ref) and [`curvature_psd`](@ref).
+[`BCDMO.objectives_delta`](@ref) (used with `difference_test`), [`curvature_matrices`](@ref),
+[`curvature_bound`](@ref) and [`curvature_psd`](@ref).
 """
 abstract type AbstractMOProblem end
 
@@ -49,7 +50,8 @@ function block_jacobian end
 """
     curvature_bound(P)
 
-Constant `B` of Hypothesis 2 (`‖B_{i,(j)}‖ ≤ B`); default 0.
+Constant `B` of Assumption 2 (`‖B_{i,(j)}‖ ≤ B`); default 0. Used only with `acceptance = :sigma`, in which
+[`bcdmo`](@ref) takes `max(1, B)`.
 """
 curvature_bound(::AbstractMOProblem) = 0.0
 

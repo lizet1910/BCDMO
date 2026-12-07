@@ -1,6 +1,6 @@
 # ---------------------------------------------------------------------------
 # Weighted-sum scalarization: f_w(x) = Σ_i w_i f_i(x), as a problem with r = 1.
-# With r = 1, Algorithm 1 is the scalar block method of [A] (Remark 7.7).
+# With r = 1, Algorithm 1 is the scalar block method of [A] (Remark 4.3).
 # Uses the linear model (B = 0) and inherits the cache of the original problem.
 # ---------------------------------------------------------------------------
 

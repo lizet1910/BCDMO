@@ -20,6 +20,12 @@ experiments/
   matrices.jl    dimensões das matrizes reais e linhas atingidas por bloco
   run_all.sh     lançamento das duas sessões (taskset, um processo por núcleo)
   results/<tarefa>/w<w>_<protocolo>.csv    execuções (um arquivo por processo)
+  results/validation/    execuções da validação (protocolo `:original`, `tasks/validation.jl`)
+  results/indicator/     indicator.csv e indicator_local.csv (indicator.jl)
+  results/matrices/      matrices.csv (matrices.jl)
+  results/time_profile/  time_profile_<protocolo>.csv (time_profile.jl)
+  results/load/          carga da máquina em cada sessão (run_all.sh)
+  logs/                  registros de run_all.sh (fora do controle de versão)
   tables/        corpos das tabelas em LaTeX, figuras, relatório em texto
 ```
 
@@ -38,9 +44,10 @@ model=:hess)`); `instance(spec, k)` constrói o problema uma vez por processo e 
 | `:intro` | exemplo da introdução: ``f_i(x) = x_i + \|x\|^2/2``, ``n = 2``, blocos ``\{1\}`` e ``\{2\}``, ``x^0 = 0`` |
 | `:ff1` | FF1 com ``n = 1000`` e pontos iniciais espalhados ao longo do conjunto de Pareto |
 | `:scalarized` | soma ponderada de outra instância, com o ``k``-ésimo peso |
-| `:coupling`, `:conditioning`, `:gaussian` | famílias da revisão (acoplamento entre blocos, condicionamento) |
+| `:conditioning` | ``A_1 = A_2``: sintética com ``n = 1000`` (`base = :synthetic`, `normalize` normaliza as colunas) ou matriz de acoplamento ``2000\times1000`` de densidade ``d`` com colunas multiplicadas por ``10^{s u_c}`` (`base = :uniform`); usada em `columns` |
+| `:coupling`, `:gaussian` | acoplamento entre blocos e matrizes gaussianas densas; definidas em `instances.jl`, sem uso nas tarefas atuais |
 
-Campos comuns: `loss` (`:power`, `:cauchy`), `model` (`:linear`; `:hess`, Hessiana comum truncada nos blocos com
+Campos comuns: `p` (expoente da Família 1, padrão 1,5), `loss` (`:power`, `:cauchy`), `model` (`:linear`; `:hess`, Hessiana comum truncada nos blocos com
 até 2000 coordenadas; `:hess_total`, até 5000), `x0_seed`.
 
 **Pontos iniciais.** ``x^0_k`` é o ``k``-ésimo de uma sequência sorteada com `MersenneTwister(3)`:
@@ -60,7 +67,8 @@ mudam contagens, não os métodos:
 | `max_doublings` | 30 | sem limite |
 | FS-BB `memory` | 10 (``\min(k,10)+1`` valores) | 9 (os últimos 10 valores) |
 
-O protocolo de um arquivo de tarefas vem da variável de ambiente `BCDMO_PROTOCOL` (padrão `current`); ele faz
+O protocolo de um arquivo de tarefas vem da variável de ambiente `BCDMO_PROTOCOL` (padrão `current`; `tasks/validation.jl`
+usa sempre `:original`); ele faz
 parte do identificador de cada execução, de modo que execuções dos dois protocolos podem dividir a mesma pasta de
 resultados.
 
@@ -70,24 +78,24 @@ resultados.
 BCDMO_PROTOCOL=original julia --project=experiments experiments/runner.jl rules 3 8
 ```
 
-roda as tarefas ``i`` de `tasks/rules.jl` com ``i \bmod 8 = 3`` (processo 3 de 8) e acrescenta as linhas em
-`results/rules/w3_original.csv` (sufixo: o protocolo das tarefas). Pode ser retomado: tarefas já gravadas no arquivo são puladas. Cada linha tem o
-identificador, o rótulo da instância, ``k``, método, protocolo, ``\epsilon``, norma, os campos `RUN_FIELDS` de
+roda as tarefas ``i`` de `tasks/rules.jl` com `mod1(i, 8) == 3` (processo 3 de 8; os processos são numerados de 1 a 8) e acrescenta as linhas em
+`results/rules/w3_original.csv` (sufixo: o protocolo das tarefas; `w3.csv` se o arquivo misturar protocolos). Pode ser retomado: tarefas já gravadas no arquivo são puladas. Cada linha tem o
+identificador, a tarefa, o rótulo da instância, ``k``, método, protocolo, ``\epsilon``, norma, os campos `RUN_FIELDS` de
 [`BCDStats`](@ref) (status, iter, fevals, grad\_evals, matrix\_passes, block0\_steps, doublings, doublings\_step5,
 numerical\_discards, max\_residual, os custos do bloco 0, Gfinal, σfinal), ``F`` no ponto final, o tempo (mínimo
-sobre `reps` repetições; as contagens vêm da primeira) e a procedência (commit, versão do Julia, máquina,
-processador, data). Antes da primeira tarefa, `warm_up()` compila os métodos.
+sobre `reps` repetições; as contagens vêm da primeira), `reps` e a procedência (commit, com o sufixo `+mod` se havia arquivos versionados alterados sem commit fora de `experiments/results/`, versão do Julia, threads do
+BLAS, máquina, processador, data). Antes da primeira tarefa, `warm_up()` compila os métodos.
 
 ## Análises
 
 ```bash
-julia --project=experiments experiments/analysis/tables.jl original      # tabelas do texto principal
-julia --project=experiments experiments/analysis/profiles.jl original    # perfis de desempenho (Fig. 1)
-julia --project=experiments experiments/analysis/section5.jl original    # números do texto da Seção 5
-julia --project=experiments experiments/analysis/supplement.jl original  # material suplementar
+julia --project=experiments experiments/analysis/tables.jl current      # tabelas do texto principal
+julia --project=experiments experiments/analysis/profiles.jl current    # perfis de desempenho (Fig. 1)
+julia --project=experiments experiments/analysis/section5.jl current    # números do texto da Seção 5
+julia --project=experiments experiments/analysis/supplement.jl current  # material suplementar
 ```
 
-Argumento: o protocolo. Os rótulos das tabelas e das figuras são em inglês. `summaries.jl` agrupa as execuções de uma
+Argumento: o protocolo (`current` para os resultados do manuscrito). Os rótulos das tabelas e das figuras são em inglês. `summaries.jl` agrupa as execuções de uma
 tarefa pelo identificador sem o ponto inicial e calcula medianas (média dos dois valores centrais quando o número é
 par), quartis (interpolação linear, tipo 7), o número de execuções que convergiram e o maior resíduo; grava
 `results/<tarefa>/summary_<protocolo>.csv`. As medianas incluem as execuções que não convergiram (marcadas com

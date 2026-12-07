@@ -1,18 +1,18 @@
 # ---------------------------------------------------------------------------
-# Block subproblem (Section 4):
+# Block subproblem (Section 3.1):
 #   min_z max_i φ_i(z),  φ_i(z) = ⟨g_i, z⟩ + ½⟨B_i z, z⟩ + σ‖z‖²
 #
 # V (n_j × r) has columns g_i = ∇_(j) f_i(x^k). Bs can be
 #   nothing         → B_i = 0 (linear model)
-#   a matrix        → common B_i = B (Remark 4.3: quadratic dual in γ)
-#   vector of matrices → one B_i per objective: exact dual method for r ≤ 6 (_qcqp_dual), and the
+#   a matrix        → common B_i = B (Remark 3.1(i): quadratic dual in γ)
+#   vector of matrices → one B_i per objective: dual method for r ≤ 6 (_qcqp_dual), and the
 #                        quadratically constrained problem solved by Clarabel for r ≥ 7
 # ---------------------------------------------------------------------------
 
 struct SubproblemSolution
     s::Vector{Float64}
     γ::Vector{Float64}
-    residual::Float64   # ‖Σ_i γ_i ∇φ_i(s)‖  (condition (7) of Definition 4.1)
+    residual::Float64   # ‖Σ_i γ_i ∇φ_i(s)‖  (condition (7) of Definition 3.1)
     φmax::Float64      # max_i φ_i(s)       (condition (6): must be ≤ 0)
 end
 
@@ -23,9 +23,17 @@ _Bmul(Bs::AbstractVector, i, s) = Bs[i] * s
 """
     solve_subproblem(V, Bs, σ)
 
-Exact minimizer of `max_i φ_i(z)`, `φ_i(z) = ⟨g_i, z⟩ + ½⟨B_i z, z⟩ + σ‖z‖²`, with `g_i` the columns of `V` and
-`Bs` equal to `nothing` (`B_i = 0`), a common matrix, or a vector with one matrix per objective. Returns
-`(s, γ, residual, φmax)`: the step, the multipliers, the residual of condition (7) and `max_i φ_i(s)`.
+Minimizer of `max_i φ_i(z)`, `φ_i(z) = ⟨g_i, z⟩ + ½⟨B_i z, z⟩ + σ‖z‖²`, with `g_i` the columns of `V` and
+`Bs` equal to `nothing` (`B_i = 0`), a common matrix, or a vector with one matrix per objective. Each
+`B_i + 2σI` must be positive definite (otherwise the Cholesky factorization throws), as Step 5 ensures.
+
+- `nothing` or a common matrix: `γ` from [`BCDMO.qp_simplex`](@ref) (exact for `r ≤ 6`, Clarabel for `r ≥ 7`)
+  and `s = −(B + 2σI)⁻¹ V γ`.
+- One matrix per objective: dual method for `r ≤ 6` (bisection for `r = 2`, Newton on the simplex with at
+  most 100 iterations for `3 ≤ r ≤ 6`); Clarabel for `r ≥ 7`.
+
+Returns a `SubproblemSolution` with fields `s`, `γ`, `residual` and `φmax`: the step, the multipliers,
+the residual of condition (7) and `max_i φ_i(s)` (condition (6) requires `φmax ≤ 0`).
 """
 function solve_subproblem(V::AbstractMatrix{<:Real}, Bs, σ::Real)
     r = size(V, 2)
@@ -51,8 +59,8 @@ function solve_subproblem(V::AbstractMatrix{<:Real}, Bs, σ::Real)
     return SubproblemSolution(s, γ, norm(gradΣ), φmax)
 end
 
-"""Solve min ½ γ'Mγ over the simplex: closed-form formula for r = 2, exact
-enumeration of the faces of the simplex for 3 ≤ r ≤ 6, and Clarabel for r ≥ 7."""
+"""Return the minimizer `γ` of ½ γ'Mγ over the simplex: closed-form formula for r = 2, exact
+enumeration of the faces of the simplex for r = 1 and 3 ≤ r ≤ 6, and Clarabel for r ≥ 7."""
 function qp_simplex(M::AbstractMatrix)
     r = size(M, 1)
     if r == 2

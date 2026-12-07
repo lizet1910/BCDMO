@@ -20,21 +20,21 @@ com a perda
 \varrho(t) = \frac{|t|^{p_i}}{p_i} \qquad (\texttt{loss = :power}, \text{ convexa})
 ```
 
-ou
+ou a perda do tipo Cauchy (com ``p_i = 2``, a perda de Cauchy usual)
 
 ```math
 \varrho(t) = \log\big(1+|t|^{p_i}\big) \qquad (\texttt{loss = :cauchy}, \text{ não convexa}),
 ```
 
-e ``1 < p_i \le 2``; o gradiente é ``(p_i-1)``-Hölder. Com a perda de Cauchy, ``\varrho''(t) < 0`` para
+e ``1 < p_i \le 2``; o gradiente é ``(p_i-1)``-Hölder. Com a perda do tipo Cauchy, ``\varrho''(t) < 0`` para
 ``|t|^p > p-1``, de modo que as ``f_i`` não são convexas, e as cotas de Hölder são as mesmas.
 
 - **Construção (a)** ([`lp_regression_same_matrix`](@ref)): ``A_i = A`` para todo ``i``, com ``b_i\sim N(0,I)``
   independentes (semente 2 nos experimentos).
 - **Construção (b)** ([`lp_regression_split_rows`](@ref)): as linhas de ``A`` são repartidas aleatoriamente em
-  ``r`` grupos ``A_1,\dots,A_r``.
+  ``r`` grupos de tamanhos quase iguais, ``A_1,\dots,A_r``, com ``b_i\sim N(0,I)`` (semente 2).
 - **Modelo de segunda ordem** (`use_hessian = true`): ``B_{i,(j)} = A_{i,(j)}^T \tilde D_i A_{i,(j)}``, com a
-  derivada segunda da perda truncada em ``D = 1`` (limitada a ``[-D, D]`` na perda de Cauchy, em que pode ser
+  derivada segunda da perda truncada em ``D = 1`` (limitada a ``[-D, D]`` na perda do tipo Cauchy, em que pode ser
   negativa); `common_hessian = true` usa a média ``(1/r)\sum_i B_{i,(j)}`` em todos os objetivos (subproblema com
   uma só fatoração de Cholesky); blocos com mais de `hessian_max_size` coordenadas usam o modelo linear. Nos
   experimentos, `hessian_max_size = 2000` (modelo `:hess`), de modo que o bloco 0 também tem Hessiana densa
@@ -56,6 +56,9 @@ experimentos:
 | 1000 | 3000 | 0,005 | 50 | 20 |
 | 2000 | 6000 | 0,002 | 100 | 20 |
 | 5000 | 15000 | 0,001 | 100 | 50 |
+
+A Família 1 com ``r = 3`` (Tab. 1) usa a construção (b) de uma matriz ``300\times50`` de densidade 0,1, blocos de
+5 e ``p = (1{,}5; 1{,}7; 1{,}9)``.
 
 ## Matrizes reais
 
@@ -97,4 +100,4 @@ objetivos; nos seus blocos, ``a_i`` é normal padrão, e nos demais é normal pa
 - [`Scalarized`](@ref): soma ponderada ``\sum_i w_if_i`` como problema com ``r = 1`` (o método escalar por blocos);
   usada nas frentes da soma ponderada.
 - FF1 [Fonseca1995Overview](@cite) com ``a = \mathbf 1/\sqrt n``: ``f_{1,2}(x) = 1-\exp(-\|x\mp a\|^2)``; definido
-  em `experiments/instances.jl` (usado só na Fig. S3).
+  em `experiments/instances.jl` (usado na Fig. S3 e na frente F6 da Tab. S2).
