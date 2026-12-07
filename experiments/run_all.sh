@@ -4,6 +4,10 @@
 #
 #   experiments/run_all.sh 1    first session: indicators, matrices, composition of the time and all task files
 #   experiments/run_all.sh 2    second session: task timing (repetition of the timed runs, Sec. 5.1)
+#   experiments/run_all.sh 3    validation against the original code (resultados/), protocol :original: the tasks
+#                               validation (sample of the main text), real_eps3, fronts, sensitivity, acceptance,
+#                               family2, cauchy_budget and time_profile.jl; reports by analysis/validation.jl and
+#                               analysis/validation_supplement.jl
 #
 # Environment: CPUS (cores, one process each; default the eight performance cores of an i9-12900K, "0 2 4 6 8 10 12
 # 14"), JULIA (default julia), BCDMO_PROTOCOL (default current), WAIT_IDLE (default 1: start only after the 5-minute
@@ -70,8 +74,14 @@ case "$1" in
     2)
         run_tasks timing
         ;;
+    3)
+        export BCDMO_PROTOCOL=original
+        echo "$(date +%FT%T) composition of the time (protocol original)"
+        taskset -c "${C[0]}" $J experiments/time_profile.jl original > "$LOG/time_profile.log" 2>&1
+        run_tasks validation real_eps3 fronts sensitivity acceptance family2 cauchy_budget
+        ;;
     *)
-        echo "usage: $0 1|2"; exit 1
+        echo "usage: $0 1|2|3"; exit 1
         ;;
 esac
 echo "$(date +%FT%T) session $1 finished"
