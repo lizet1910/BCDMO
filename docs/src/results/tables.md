@@ -1,34 +1,34 @@
-# Tabelas e figuras
+# Tables and figures
 
-As análises gravam em `experiments/tables/`, com rótulos em inglês, um arquivo `<nome>_<protocolo>` por saída:
-`.tex` para os corpos das tabelas (`tab_*`), `.pdf` para as figuras e `.txt` para os relatórios.
+The analyses write to `experiments/tables/`, with labels in English, one file `<name>_<protocol>` per output:
+`.tex` for the table bodies (`tab_*`), `.pdf` for the figures and `.txt` for the reports.
 
-| Arquivo | Conteúdo | Script |
+| File | Content | Script |
 | :--- | :--- | :--- |
-| `tab_regras`, `tab_sinteticas`, `pp_convex_grad`, `pp_convex_time`, `tab_cauchy` | Tab. 1, Tab. 2, Fig. 1 e Tab. 3 da Seção 5 (correspondência abaixo) | `tables.jl`, `profiles.jl` |
-| `section5` | procedência e status das execuções e números citados no texto da Seção 5 que não estão nas tabelas | `section5.jl` |
-| `profiles` | frações dos perfis de desempenho e instâncias dos problemas de cada fração | `profiles.jl` |
-| `tab_escalas`, `tab_concorrentes`, `tab_concorrentes-tempo`, `tab_grad`, `tab_tempo`, `tab_naoconvexo`, `tab_naoconvexo-tempo`, `dispersao_indicador_global`, `pp_cauchy_grad`, `pp_cauchy_time` | tabelas e figuras fora do texto principal (ver [Experimentos do texto principal](../experiments/main_text.md)) | `tables.jl`, `profiles.jl` |
-| `tab_S1`, `tab_S2_metrics`, `tab_S3` … `tab_S10` | corpos das tabelas do suplementar | `supplement.jl` |
-| `fig_S1_grad`, `fig_S1_time`, `fig_S2_r2`, `fig_S2_r3`, `fig_S3_ff1` | figuras do suplementar | `supplement.jl` |
-| `supplement` | números citados no suplementar e, com a perda do tipo Cauchy, na Seção 5.5 | `supplement.jl` |
+| `tab_rules`, `tab_synthetic`, `pp_convex_grad`, `pp_convex_time`, `tab_cauchy` | Tab. 1, Tab. 2, Fig. 1 and Tab. 3 of Section 5 (correspondence below) | `tables.jl`, `profiles.jl` |
+| `section5` | provenance and status of the runs and numbers cited in the text of Section 5 that are not in the tables | `section5.jl` |
+| `profiles` | fractions of the performance profiles and instances of the problems of each fraction | `profiles.jl` |
+| `tab_scales`, `tab_competitors`, `tab_competitors-time`, `tab_grad`, `tab_time`, `tab_nonconvex`, `tab_nonconvex-time`, `scatter_indicator_global`, `pp_cauchy_grad`, `pp_cauchy_time` | tables and figures outside the main text (see [Experiments of the main text](../experiments/main_text.md)) | `tables.jl`, `profiles.jl` |
+| `tab_S1`, `tab_S2_metrics`, `tab_S3` … `tab_S10` | table bodies of the supplement | `supplement.jl` |
+| `fig_S1_grad`, `fig_S1_time`, `fig_S2_r2`, `fig_S2_r3`, `fig_S3_ff1` | figures of the supplement | `supplement.jl` |
+| `supplement` | numbers cited in the supplement and, with the Cauchy-type loss, in Section 5.5 | `supplement.jl` |
 
-Correspondência com o manuscrito (os nomes dos arquivos não seguem os rótulos do `.tex`):
+Correspondence with the manuscript (the file names do not follow the labels of the `.tex`):
 
-| Manuscrito | Arquivo |
+| Manuscript | File |
 | :--- | :--- |
-| Tab. 1 (`tab:regras`) | `tab_regras` |
-| Tab. 2 (`tab:concorrentes`) | `tab_sinteticas` |
-| Fig. 1 (`pp_convexo_grad.pdf`, `pp_convexo_tempo.pdf` no `.tex`) | `pp_convex_grad`, `pp_convex_time` |
+| Tab. 1 (`tab:regras`) | `tab_rules` |
+| Tab. 2 (`tab:concorrentes`) | `tab_synthetic` |
+| Fig. 1 (`pp_convexo_grad.pdf`, `pp_convexo_tempo.pdf` in the `.tex`) | `pp_convex_grad`, `pp_convex_time` |
 | Tab. 3 (`tab:naoconvexo`) | `tab_cauchy` |
 
-`tab_concorrentes` e `tab_naoconvexo` não são as Tab. 2 e 3: são tabelas fora do texto.
+`tab_competitors` and `tab_nonconvex` are not Tab. 2 and 3: they are tables outside the text.
 
-Cada análise também grava, por meio de `summaries.jl`, `experiments/results/<tarefa>/summary_<protocolo>.csv`: para
-cada grupo de execuções, o número de execuções e de execuções que convergiram, as medianas e os quartis das medidas e o
-maior resíduo. Há um resumo para cada tarefa, salvo `validation`, `timing`, `columns` e `intro`.
+Each analysis also writes, through `summaries.jl`, `experiments/results/<task>/summary_<protocol>.csv`: for
+each group of runs, the number of runs and of runs that converged, the medians and quartiles of the measures and the
+largest residual. There is one summary for each task, except `validation`, `timing`, `columns` and `intro`.
 
-Os resultados da Seção 5 vêm das execuções com o protocolo `:current` da rodada do commit `7d7a649` (máquina e
-configuração em [Execução](../experiments/running.md)). A tarefa `timing` repete as execuções cronometradas em outra
-sessão, para o critério de tempo da Seção 5.1. As execuções com o protocolo `:original` são as da
-[validação](validation.md).
+The results of Section 5 come from the runs with the `:current` protocol of the run at commit `7d7a649` (machine and
+configuration in [Running](../experiments/running.md)). The task `timing` repeats the timed runs in another
+session, for the time criterion of Section 5.1. The runs with the `:original` protocol are those of the
+[validation](validation.md).

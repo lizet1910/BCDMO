@@ -4,7 +4,7 @@
 #
 #   experiments/run_all.sh 1    first session: indicators, matrices, composition of the time and all task files
 #   experiments/run_all.sh 2    second session: task timing (repetition of the timed runs, Sec. 5.1)
-#   experiments/run_all.sh 3    validation against the original code (resultados/), protocol :original: the tasks
+#   experiments/run_all.sh 3    validation against the original code (original_results/), protocol :original: the tasks
 #                               validation (sample of the main text), real_eps3, fronts, sensitivity, acceptance,
 #                               family2, cauchy_budget and time_profile.jl; reports by analysis/validation.jl and
 #                               analysis/validation_supplement.jl

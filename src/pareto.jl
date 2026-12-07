@@ -79,14 +79,13 @@ end
     save_stats(file, stats_list, F)
 
 Write the statistics to a CSV file, one row per run, with `F` (r × N) the final values of the runs. Columns:
-`execucao` (run index), `status`, `iter`, `avalF` (`fevals`), `avalGj` (`block_measure_evals`), `avalG0`
-(`full_measure_evals`), `passos_bloco0` (`block0_steps`), `duplicacoes` (`doublings`), `grad_equiv`
-(`grad_evals`), `sigma_final`, `G_final`, `residuo_max`, `tempo` (`elapsed`) and `f1`, …, `fr`. The other fields
-of [`BCDStats`](@ref) are not written.
+`run` (run index), then the fields `status`, `iter`, `fevals`, `block_measure_evals`, `full_measure_evals`,
+`block0_steps`, `doublings`, `grad_evals`, `σfinal`, `Gfinal`, `max_residual` and `elapsed` of [`BCDStats`](@ref), and
+`f1`, …, `fr`. The other fields of [`BCDStats`](@ref) are not written.
 """
 function save_stats(file::AbstractString, stats_list::Vector{BCDStats}, F::AbstractMatrix)
     r = size(F, 1)
-    col_names = ["execucao" "status" "iter" "avalF" "avalGj" "avalG0" "passos_bloco0" "duplicacoes" "grad_equiv" "sigma_final" "G_final" "residuo_max" "tempo" ["f$i" for i in 1:r]...]
+    col_names = ["run" "status" "iter" "fevals" "block_measure_evals" "full_measure_evals" "block0_steps" "doublings" "grad_evals" "σfinal" "Gfinal" "max_residual" "elapsed" ["f$i" for i in 1:r]...]
     rows = [Any[k, string(e.status), e.iter, e.fevals, e.block_measure_evals, e.full_measure_evals, e.block0_steps,
                   e.doublings, e.grad_evals, e.σfinal, e.Gfinal, e.max_residual, e.elapsed, F[:, k]...]
               for (k, e) in enumerate(stats_list)]

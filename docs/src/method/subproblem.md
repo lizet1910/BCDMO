@@ -1,54 +1,54 @@
-# Medidas e subproblema
+# Measures and subproblem
 
-## Medida de estacionariedade
+## Stationarity measure
 
-[`stationarity_measure`](@ref)`(V)` recebe ``V = [\nabla_{(j)}f_1(x)\ \cdots\ \nabla_{(j)}f_r(x)]`` e devolve
+[`stationarity_measure`](@ref)`(V)` takes ``V = [\nabla_{(j)}f_1(x)\ \cdots\ \nabla_{(j)}f_r(x)]`` and returns
 ``(G_j(x), \gamma)``:
 
-| ``r`` | método |
+| ``r`` | method |
 | :--- | :--- |
 | 1 | ``\|\nabla_{(j)} f_1(x)\|_\infty`` |
-| 2 | busca da razão áurea em ``t\in[0,1]``, ``\gamma = (t, 1-t)`` (a função é convexa), 80 iterações, mais os extremos |
-| 3 | duas buscas da razão áurea encaixadas no triângulo, 60 iterações em cada busca |
-| ``\ge 4`` | programa linear resolvido pelo HiGHS |
+| 2 | golden-section search in ``t\in[0,1]``, ``\gamma = (t, 1-t)`` (the function is convex), 80 iterations, plus the endpoints |
+| 3 | two nested golden-section searches over the triangle, 60 iterations in each search |
+| ``\ge 4`` | linear program solved by HiGHS |
 
-Para ``r = 2, 3`` o valor é o de um ``\gamma`` viável, portanto uma **cota superior** de ``G_j(x)``: quando o teste
-do Passo 7 vale, ``x^k`` é de fato ``\epsilon``-Pareto-estacionário. Com `stationarity_norm = :euclidean`, ``G_j``
-é a norma euclidiana do elemento de norma mínima do fecho convexo, calculado por [`BCDMO.qp_simplex`](@ref).
+For ``r = 2, 3`` the value is that of a feasible ``\gamma``, hence an **upper bound** on ``G_j(x)``: when the test
+of Step 7 holds, ``x^k`` is indeed ``\epsilon``-Pareto-stationary. With `stationarity_norm = :euclidean`, ``G_j``
+is the Euclidean norm of the minimum-norm element of the convex hull, computed by [`BCDMO.qp_simplex`](@ref).
 
-## Subproblema do bloco
+## Block subproblem
 
-Com ``g_i = \nabla_{(j)} f_i(x^k)`` e ``B_i = B_{i,(j)}(x^k)``, os modelos são
+With ``g_i = \nabla_{(j)} f_i(x^k)`` and ``B_i = B_{i,(j)}(x^k)``, the models are
 
 ```math
 \varphi_i(z) = \langle g_i, z\rangle + \tfrac12\langle B_i z, z\rangle + \sigma\|z\|^2 ,
 \qquad \min_{z}\ \max_{1\le i\le r} \varphi_i(z).
 ```
 
-Um par ``(s,\gamma)``, com ``\gamma\in\Delta^{r-1}``, é **aceitável** se ``\varphi_i(s)\le 0`` para todo ``i`` (condição (6)) e
-``\|\sum_i\gamma_i\nabla\varphi_i(s)\|\le\theta\|s\|`` (condição (7)). O manuscrito só exige um par aceitável;
-[`solve_subproblem`](@ref) calcula o minimizador exato, para o qual o resíduo de (7) é zero a menos de arredondamento (o maior resíduo fica em
-`max_residual`; abaixo de ``10^{-12}`` em todos os experimentos):
+A pair ``(s,\gamma)``, with ``\gamma\in\Delta^{r-1}``, is **acceptable** if ``\varphi_i(s)\le 0`` for all ``i``
+(condition (6)) and ``\|\sum_i\gamma_i\nabla\varphi_i(s)\|\le\theta\|s\|`` (condition (7)). The manuscript only
+requires an acceptable pair; [`solve_subproblem`](@ref) computes the exact minimizer, for which the residual of (7)
+is zero up to rounding (the largest residual is stored in `max_residual`; below ``10^{-12}`` in all the
+experiments):
 
-| modelos | cálculo |
+| models | computation |
 | :--- | :--- |
-| lineares, ``B_i = 0`` | ``\gamma`` minimiza ``\tfrac12\gamma^T V^TV\gamma`` no simplex, ``s = -V\gamma/(2\sigma)`` |
-| matriz comum ``B_i = B`` | Cholesky de ``B + 2\sigma I``, ``W = (B+2\sigma I)^{-1}V``, ``\gamma`` minimiza ``\tfrac12\gamma^T V^T W\gamma``, ``s = -W\gamma`` |
-| uma matriz por objetivo, ``r \le 6`` | método dual exato: ``s(\gamma) = -(\sum_i\gamma_i H_i)^{-1}\sum_i\gamma_i g_i``, com ``H_i = B_i + 2\sigma I``; o dual côncavo é maximizado no simplex (bisseção para ``r = 2``; para ``3\le r\le 6``, método de Newton no simplex em que cada passo resolve um problema quadrático no simplex por enumeração das faces, com busca de Armijo) |
-| uma matriz por objetivo, ``r \ge 7`` | problema com restrições quadráticas resolvido pelo Clarabel |
+| linear, ``B_i = 0`` | ``\gamma`` minimizes ``\tfrac12\gamma^T V^TV\gamma`` over the simplex, ``s = -V\gamma/(2\sigma)`` |
+| common matrix ``B_i = B`` | Cholesky of ``B + 2\sigma I``, ``W = (B+2\sigma I)^{-1}V``, ``\gamma`` minimizes ``\tfrac12\gamma^T V^T W\gamma``, ``s = -W\gamma`` |
+| one matrix per objective, ``r \le 6`` | exact dual method: ``s(\gamma) = -(\sum_i\gamma_i H_i)^{-1}\sum_i\gamma_i g_i``, with ``H_i = B_i + 2\sigma I``; the concave dual is maximized over the simplex (bisection for ``r = 2``; for ``3\le r\le 6``, Newton's method on the simplex in which each step solves a quadratic problem over the simplex by enumeration of the faces, with an Armijo search) |
+| one matrix per objective, ``r \ge 7`` | quadratically constrained problem solved by Clarabel |
 
-`qp_simplex` (mínimo de ``\tfrac12\gamma^TM\gamma`` no simplex) usa a fórmula fechada para ``r = 2``, a enumeração
-exata das faces para ``3\le r\le 6`` e o Clarabel para ``r\ge 7``.
+`qp_simplex` (minimum of ``\tfrac12\gamma^TM\gamma`` over the simplex) uses the closed-form formula for ``r = 2``,
+exact enumeration of the faces for ``3\le r\le 6``, and Clarabel for ``r\ge 7``.
 
-!!! note "Por que o método dual exato"
-    Com uma matriz por objetivo, a tolerância absoluta de um solver cônico devolvia passos com
-    ``\max_i\varphi_i(s) > 0`` quando ``\sigma`` era grande, o que causava rejeições, duplicações de ``\sigma`` e
-    blocos descartados. O método dual não tem essa tolerância. Nos experimentos, o modelo de segunda ordem usa
-    uma matriz comum a todos os objetivos, resolvida por Cholesky, de modo que essa mudança não afeta nenhum
-    experimento.
+!!! note "Why the exact dual method"
+    With one matrix per objective, the absolute tolerance of a conic solver returned steps with
+    ``\max_i\varphi_i(s) > 0`` when ``\sigma`` was large, which caused rejections, doublings of ``\sigma`` and
+    discarded blocks. The dual method has no such tolerance. In the experiments, the second-order model uses one
+    matrix common to all the objectives, solved by Cholesky, so this change does not affect any experiment.
 
-## Passo 5
+## Step 5
 
-``\lambda_{\min}(B_i + 2\sigma I)\ge\theta`` é testado por uma fatoração de Cholesky de ``B_i + (2\sigma-\theta)I``;
-sem matrizes, ou quando o problema declara as matrizes semidefinidas positivas ([`curvature_psd`](@ref); verdadeiro
-na perda potência, falso na do tipo Cauchy), basta ``2\sigma\ge\theta``.
+``\lambda_{\min}(B_i + 2\sigma I)\ge\theta`` is tested by a Cholesky factorization of ``B_i + (2\sigma-\theta)I``;
+without matrices, or when the problem declares the matrices positive semidefinite ([`curvature_psd`](@ref); true
+for the power loss, false for the Cauchy-type loss), ``2\sigma\ge\theta`` suffices.

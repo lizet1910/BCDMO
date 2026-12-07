@@ -1,27 +1,29 @@
-# Documentação local
+# Local documentation
 
-As páginas estão em `docs/src/` (em português até a versão final do artigo; as docstrings e o código estão em
-inglês). Documenter.jl, DocumenterCitations.jl e LiveServer.jl rodam num ambiente Julia separado
-(`docs/Project.toml`), com o BCDMO tomado do repositório pelo caminho. Recomendamos a versão estável mais
-recente do Julia; este ambiente exige o Julia 1.11 ou mais novo, e os experimentos foram rodados com o Julia 1.13.1.
+The pages are in `docs/src/`. Documenter.jl, DocumenterCitations.jl and LiveServer.jl run in a separate Julia
+environment (`docs/Project.toml`), which takes BCDMO from the repository by its path. We recommend the latest stable
+version of Julia; this environment requires Julia 1.11 or newer, and the experiments were run with Julia 1.13.1.
 
-Uma vez, na raiz do repositório:
+Once, at the root of the repository:
 
 ```sh
 julia --project=docs -e 'using Pkg; Pkg.instantiate()'
 ```
 
-Gerar a documentação:
+Build the documentation:
 
 ```sh
 julia --project=docs docs/make.jl
 ```
 
-Iniciar o servidor local (em outro terminal; fica rodando):
+Start the local server (in another terminal; it keeps running):
 
 ```sh
 julia --project=docs docs/serve.jl
 ```
 
-Abra <http://localhost:8000/>. A cada novo build, a página aberta se recarrega sozinha; se o navegador recarregar
-no meio do build e mostrar "Directory listing", aperte F5 quando o build terminar. Pare o servidor com `Ctrl+C`.
+Open <http://localhost:8000/>. After each new build, the open page reloads by itself; if the browser reloads in the
+middle of the build and shows "Directory listing", press F5 when the build finishes. Stop the server with `Ctrl+C`.
+
+The online version, built from the `main` branch by `.github/workflows/docs.yml`, is at
+<https://lizet1910.github.io/BCDMO/>.

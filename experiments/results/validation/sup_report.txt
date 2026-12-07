@@ -6,7 +6,7 @@ Provenance of the runs with protocol :original (task, runs, provenance without t
   family2           70 runs  commit=5c32eba;julia=1.13.1;blas_threads=1;host=borwein;cpu=12th Gen Intel(R) Core(TM) i9-12900K
   cauchy_budget     12 runs  commit=5c32eba;julia=1.13.1;blas_threads=1;host=borwein;cpu=12th Gen Intel(R) Core(TM) i9-12900K
 == Tab. S1 (task real_eps3, ε = 1e-3) against tabela5_reais_execucoes.csv: iterations, evaluations of F, gradients
-  900 runs (900 in resultados), 733 identical
+  900 runs (900 in original_results), 733 identical
   Fliege–Svaiter       180 runs, 180 identical
   Fliege–Svaiter BB    180 runs, 154 identical
   blocos, 1ª ordem     180 runs,  82 identical
@@ -181,8 +181,8 @@ Provenance of the runs with protocol :original (task, runs, provenance without t
   Franz10 | blocos, 1ª ordem | 8           iter    1581 /    1692  fevals    2444 /    2612  grad     170.6 /     189.4
   Franz10 | blocos, 1ª ordem | 16          iter    1718 /    1756  fevals    2645 /    2702  grad     200.9 /     211.1
 == Fig. S2 (task fronts, S2_r2 and S2_r3) against frente_r2.csv and frente_r3.csv
-  S2_r2: 100 runs (100 in resultados), 100 identical; largest relative difference of F 0.00e+00
-  S2_r3: 200 runs (200 in resultados), 200 identical; largest relative difference of F 0.00e+00
+  S2_r2: 100 runs (100 in original_results), 100 identical; largest relative difference of F 0.00e+00
+  S2_r3: 200 runs (200 in original_results), 200 identical; largest relative difference of F 0.00e+00
 == Tab. S2 (task fronts, F1–F6) against metricas_frentes.csv, metricas_frente_FF1.csv and frente_F<c>_<j>.csv
   case, method: converged, nondominated points, purity, Γ, Δ, hypervolume, total gradients (new / original);
   largest relative difference of F over the points; identical = all within 1e-9

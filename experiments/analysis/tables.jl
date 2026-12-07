@@ -28,7 +28,7 @@ function table_rules(S)
                      "$(fint(g.med["grad_evals"])) & $(fint(g.med["block0_steps"])) & $(ftime(g.med["elapsed"]))$(star(g)) \\\\")
         end
     end
-    write_table("tab_regras", L)
+    write_table("tab_rules", L)
 end
 
 function table_scales(S, C)
@@ -41,7 +41,7 @@ function table_scales(S, C)
         push!(L, "$n & $(cfmt(c)) & $(fdec(indicator("synthetic|n=$n|c=$c"), 2)) & $(f(b, "grad_evals")) & $(f(b, "elapsed")) & " *
                  "$(f(ii, "grad_evals")) & $(f(z, "grad_evals")) & $(f(z, "elapsed")) \\\\")
     end
-    write_table("tab_escalas", L)
+    write_table("tab_scales", L)
 end
 
 function table_competitors(C)
@@ -54,7 +54,7 @@ function table_competitors(C)
                   join([cell(g, "matrix_passes") for g in gs], " & ") * " \\\\")
         push!(Lt, "$n & $(cfmt(c)) & " * join([cell(g, "elapsed") for g in gs], " & ") * " \\\\")
     end
-    write_table("tab_concorrentes", Lg); write_table("tab_concorrentes-tempo", Lt)
+    write_table("tab_competitors", Lg); write_table("tab_competitors-time", Lt)
     # Tab. 2 of Sec. 5 (n ≥ 1000): gradients and time of the four methods side by side
     Ls = String[]
     for n in (1000, 2000, 5000), c in (0.0, 1.0)
@@ -63,7 +63,7 @@ function table_competitors(C)
         push!(Ls, "$n & $(cfmt(c)) & " * join([cell(g, "grad_evals") for g in gs], " & ") * " & " *
                   join([cell(g, "elapsed") for g in gs], " & ") * " \\\\")
     end
-    write_table("tab_sinteticas", Ls)
+    write_table("tab_synthetic", Ls)
 end
 
 function table_real(R)
@@ -79,7 +79,7 @@ function table_real(R)
         push!(Lg, "$lab & $(fdec(indicator(ikey), 2)) & " * join([cell(g, "grad_evals") for g in gs], " & ") * " \\\\")
         push!(Lt, "$lab & " * join([cell(g, "elapsed") for g in gs], " & ") * " \\\\")
     end
-    write_table("tab_grad", Lg); write_table("tab_tempo", Lt)
+    write_table("tab_grad", Lg); write_table("tab_time", Lt)
 end
 
 function table_nonconvex(N)
@@ -97,7 +97,7 @@ function table_nonconvex(N)
         push!(Lt, "$lab & " * join([cell(g, "elapsed") for g in gp], " & ") * " & " *
                   join([cell(g, "elapsed") for g in gc], " & ") * " \\\\")
     end
-    write_table("tab_naoconvexo", Lg); write_table("tab_naoconvexo-tempo", Lt)
+    write_table("tab_nonconvex", Lg); write_table("tab_nonconvex-time", Lt)
     # Tab. 3 of Sec. 5 (Cauchy loss only): gradients, time and doublings in Step 5
     Lc = String[]
     for name in names
@@ -141,7 +141,7 @@ function figure_scatter(S, C, R, N)
     end
     hline!(plt, [1.0]; color=:gray, linestyle=:dash, label="")
     mkpath(TABLES)
-    savefig(plt, joinpath(TABLES, "dispersao_indicador_global_$(PROTOCOL).pdf"))
+    savefig(plt, joinpath(TABLES, "scatter_indicator_global_$(PROTOCOL).pdf"))
 end
 
 function main()

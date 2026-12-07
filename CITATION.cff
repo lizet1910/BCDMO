@@ -1,0 +1,52 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the article below."
+title: "BCDMO: block coordinate descent for nonconvex multiobjective optimization"
+type: software
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/lizet1910/BCDMO"
+url: "https://lizet1910.github.io/BCDMO/"
+authors:
+  - given-names: Lizet
+    family-names: Santa Cruz Calderón
+    orcid: "https://orcid.org/0000-0001-6285-7761"
+    affiliation: Federal University of Mato Grosso do Sul
+  - given-names: John Frank
+    family-names: Matos Ascona
+    orcid: "https://orcid.org/0000-0002-6454-9137"
+    affiliation: State University of Mato Grosso do Sul
+  - given-names: Vitaliano de Sousa
+    family-names: Amaral
+    orcid: "https://orcid.org/0000-0002-3912-4049"
+    affiliation: Federal University of Piauí
+  - given-names: Danilo Rodrigues
+    family-names: Souza
+    orcid: "https://orcid.org/0000-0002-1786-1005"
+    affiliation: University of Campinas
+keywords:
+  - multiobjective optimization
+  - block coordinate descent
+  - Hölder continuity
+  - nonconvex optimization
+  - Julia
+preferred-citation:
+  type: article
+  title: "A block coordinate descent method for nonconvex multiobjective optimization under Hölder continuity"
+  authors:
+    - given-names: Lizet
+      family-names: Santa Cruz Calderón
+      orcid: "https://orcid.org/0000-0001-6285-7761"
+    - given-names: John Frank
+      family-names: Matos Ascona
+      orcid: "https://orcid.org/0000-0002-6454-9137"
+    - given-names: Vitaliano de Sousa
+      family-names: Amaral
+      orcid: "https://orcid.org/0000-0002-3912-4049"
+    - given-names: Danilo Rodrigues
+      family-names: Souza
+      orcid: "https://orcid.org/0000-0002-1786-1005"
+  journal: "arXiv preprint arXiv:2611.33441"
+  year: 2026
+  month: 11
+  doi: "10.48550/arXiv.2611.33441"
+  url: "https://arxiv.org/abs/2611.33441"

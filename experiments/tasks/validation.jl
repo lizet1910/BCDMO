@@ -1,4 +1,4 @@
-# Validation of the pipeline (phase C3) against the per-run CSV files of the manuscript (resultados/),
+# Validation of the pipeline (phase C3) against the per-run CSV files of the manuscript (original_results/),
 # with protocol :original: a sample of each main-text task. Compared by analysis/validation.jl.
 for f in ("rules", "scales", "competitors", "real", "nonconvex")
     include(joinpath(@__DIR__, f * ".jl"))

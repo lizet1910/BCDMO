@@ -1,19 +1,19 @@
-# Instalação
+# Installation
 
-Recomendamos a versão estável mais recente do Julia, instalada pelo [juliaup](https://julialang.org/downloads/).
-Desde a versão 1.0, código escrito para uma versão 1.x continua funcionando nas versões 1.y seguintes
-([anúncio do Julia 1.0](https://julialang.org/blog/2018/08/one-point-zero/)). Os experimentos desta documentação
-foram rodados com o Julia 1.13.1. Os ambientes `experiments/` e `docs/` exigem o Julia 1.11 ou mais novo.
+We recommend the latest stable version of Julia, installed with [juliaup](https://julialang.org/downloads/).
+Since version 1.0, code written for a version 1.x keeps working in the later versions 1.y
+([Julia 1.0 announcement](https://julialang.org/blog/2018/08/one-point-zero/)). The experiments in this
+documentation were run with Julia 1.13.1. The `experiments/` and `docs/` environments require Julia 1.11 or newer.
 
-Há três ambientes:
+There are three environments:
 
-| Ambiente | Pasta | Uso |
+| Environment | Folder | Use |
 | :--- | :--- | :--- |
-| pacote | `.` (`Project.toml`, `Manifest.toml`) | o método e os problemas-teste; dependências JuMP, HiGHS, Clarabel, MatrixMarket e bibliotecas padrão |
-| experimentos | `experiments/` | o pipeline; acrescenta o Plots e usa o pacote pelo caminho (`[sources] BCDMO = {path = ".."}`) |
-| documentação | `docs/` | Documenter, DocumenterCitations e LiveServer |
+| package | `.` (`Project.toml`, `Manifest.toml`) | the method and the test problems; dependencies JuMP, HiGHS, Clarabel, MatrixMarket and standard libraries |
+| experiments | `experiments/` | the pipeline; adds Plots and uses the package by path (`[sources] BCDMO = {path = ".."}`) |
+| documentation | `docs/` | Documenter, DocumenterCitations and LiveServer |
 
-Para obter o código e instalar os ambientes do pacote e dos experimentos:
+To get the code and install the package and experiment environments:
 
 ```bash
 git clone https://github.com/lizet1910/BCDMO.git
@@ -22,36 +22,36 @@ julia --project=. -e 'using Pkg; Pkg.instantiate(); Pkg.test()'
 julia --project=experiments -e 'using Pkg; Pkg.instantiate()'
 ```
 
-Os arquivos `Manifest.toml` fixam as versões dos pacotes usadas nos experimentos. Se, numa versão mais nova do
-Julia, alguma dessas versões não puder ser instalada, `Pkg.update()` no ambiente correspondente escolhe versões
-compatíveis; para reproduzir exatamente o ambiente dos experimentos, use o Julia 1.13.1 (`juliaup add 1.13.1` e
+The `Manifest.toml` files pin the package versions used in the experiments. If, in a newer version of Julia, some
+of these versions cannot be installed, `Pkg.update()` in the corresponding environment chooses compatible
+versions; to reproduce the experiment environment exactly, use Julia 1.13.1 (`juliaup add 1.13.1` and
 `julia +1.13.1`).
 
-Para gerar e consultar esta documentação localmente:
+To build and browse this documentation locally:
 
 ```bash
 julia --project=docs -e 'using Pkg; Pkg.instantiate()'
-julia --project=docs docs/make.jl      # gera docs/build
-julia --project=docs docs/serve.jl     # servidor em http://localhost:8000/, recarrega a cada build
+julia --project=docs docs/make.jl      # builds docs/build
+julia --project=docs docs/serve.jl     # server at http://localhost:8000/, reloads on every build
 ```
 
-## Matrizes reais
+## Real matrices
 
-As nove matrizes da coleção SuiteSparse [Davis2011University](@cite) usadas nos experimentos
-([Problemas-teste](method/problems.md#Matrizes-reais)) são baixadas no primeiro uso para `data/` (pasta não
-versionada) e descompactadas com `tar` (presente no Linux, no macOS e no Windows 10 ou mais novo). É preciso acesso à internet uma vez.
+The nine matrices from the SuiteSparse collection [Davis2011University](@cite) used in the experiments
+([Test problems](method/problems.md#Real-matrices)) are downloaded on first use to `data/` (an untracked folder)
+and unpacked with `tar` (available on Linux, macOS and Windows 10 or newer). Internet access is needed once.
 
-## Reprodutibilidade
+## Reproducibility
 
-Todos os dados aleatórios e pontos iniciais usam sementes fixas. Mesmo assim, as contagens de iterações de algumas
-execuções podem mudar de um processador para outro. A aritmética de ponto flutuante não é associativa, e as
-rotinas numéricas podem fazer as operações na ordem mais rápida para o processador. No Julia, `muladd` pode ser
-calculado com uma multiplicação e soma fundidas quando o hardware oferece essa instrução, e o resultado pode ser
-diferente em máquinas diferentes ([documentação de `muladd`](https://docs.julialang.org/en/v1/base/math/#Base.muladd)).
-A OpenBLAS, usada pelo Julia na álgebra linear densa, escolhe as rotinas conforme o processador, e seus resultados
-podem ter pequenas diferenças devidas a essas instruções fundidas e à ordem das operações
-([FAQ da OpenBLAS](https://github.com/OpenMathLib/OpenBLAS/wiki/Faq)). Uma diferença no último dígito pode inverter
-a comparação do teste de aceitação do Passo 6, e a partir daí as execuções seguem caminhos diferentes. Na
-validação, as contagens diferem nas sintéticas com ``n\ge1000``, em parte das execuções da construção (b) e com
-``\epsilon = 10^{-3}``; o repositório não separa o efeito da máquina do efeito de uma diferença de implementação
-([Validação](results/validation.md)).
+All random data and starting points use fixed seeds. Even so, the iteration counts of some runs may change from
+one processor to another. Floating-point arithmetic is not associative, and numerical routines may perform the
+operations in the order that is fastest for the processor. In Julia, `muladd` may be computed with a fused
+multiply-add when the hardware provides this instruction, and the result may differ across machines
+([`muladd` documentation](https://docs.julialang.org/en/v1/base/math/#Base.muladd)).
+OpenBLAS, which Julia uses for dense linear algebra, chooses its routines according to the processor, and its
+results may show small differences due to these fused instructions and to the order of operations
+([OpenBLAS FAQ](https://github.com/OpenMathLib/OpenBLAS/wiki/Faq)). A difference in the last digit can reverse
+the comparison in the acceptance test of Step 6, and from then on the runs follow different paths. In the
+validation, the counts differ for the synthetic instances with ``n\ge1000``, in part of the runs of construction
+(b), and with ``\epsilon = 10^{-3}``; the repository does not separate the effect of the machine from the effect
+of an implementation difference ([Validation](results/validation.md)).

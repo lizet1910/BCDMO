@@ -1,12 +1,10 @@
-# Referência da API
-
-As docstrings estão em inglês, como o código.
+# API reference
 
 ```@docs
 BCDMO
 ```
 
-## Algoritmo 1 e métodos comparados
+## Algorithm 1 and compared methods
 
 ```@docs
 bcdmo
@@ -15,7 +13,7 @@ BCDStats
 steepest_descent
 ```
 
-## Medidas e subproblema
+## Measures and subproblem
 
 ```@docs
 stationarity_measure
@@ -23,7 +21,7 @@ solve_subproblem
 BCDMO.qp_simplex
 ```
 
-## Problemas
+## Problems
 
 ```@docs
 AbstractMOProblem
@@ -50,7 +48,7 @@ consecutive_blocks
 BCDMO.MATRIX_PASSES
 ```
 
-## Frentes e métricas
+## Fronts and metrics
 
 ```@docs
 multistart

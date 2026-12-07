@@ -1,4 +1,4 @@
-# Build the documentation (HTML in docs/build; pages in Portuguese until the final version of the paper):
+# Build the documentation (HTML in docs/build):
 #
 #   julia --project=docs -e 'using Pkg; Pkg.instantiate()'
 #   julia --project=docs docs/make.jl
@@ -20,30 +20,30 @@ makedocs(
     # open page is not left without files during the build
     clean = false,
     remotes = nothing,
-    format = Documenter.HTML(prettyurls=false, edit_link=nothing, mathengine=Documenter.KaTeX(), lang="pt-BR",
+    format = Documenter.HTML(prettyurls=false, edit_link=nothing, mathengine=Documenter.KaTeX(), lang="en",
                              repolink="https://github.com/lizet1910/BCDMO"),
     pages = [
-        "Início" => "index.md",
-        "Instalação" => "installation.md",
-        "Início rápido" => "quickstart.md",
-        "Método" => [
-            "Algoritmo 1" => "method/algorithm.md",
-            "Medidas e subproblema" => "method/subproblem.md",
-            "Métodos comparados" => "method/steepest_descent.md",
-            "Problemas-teste" => "method/problems.md",
-            "Medidas de custo" => "method/costs.md",
+        "Home" => "index.md",
+        "Installation" => "installation.md",
+        "Quick start" => "quickstart.md",
+        "Method" => [
+            "Algorithm 1" => "method/algorithm.md",
+            "Measures and subproblem" => "method/subproblem.md",
+            "Compared methods" => "method/steepest_descent.md",
+            "Test problems" => "method/problems.md",
+            "Cost measures" => "method/costs.md",
         ],
-        "Experimentos" => [
+        "Experiments" => [
             "Pipeline" => "experiments/pipeline.md",
-            "Execução" => "experiments/running.md",
-            "Texto principal" => "experiments/main_text.md",
-            "Material suplementar" => "experiments/supplementary.md",
+            "Running" => "experiments/running.md",
+            "Main text" => "experiments/main_text.md",
+            "Supplementary material" => "experiments/supplementary.md",
         ],
-        "Resultados" => [
-            "Validação" => "results/validation.md",
-            "Tabelas e figuras" => "results/tables.md",
+        "Results" => [
+            "Validation" => "results/validation.md",
+            "Tables and figures" => "results/tables.md",
         ],
-        "Referência da API" => "api.md",
-        "Referências" => "references.md",
+        "API reference" => "api.md",
+        "References" => "references.md",
     ],
 )

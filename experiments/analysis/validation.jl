@@ -6,7 +6,7 @@
 #   julia --project=experiments experiments/analysis/validation.jl
 
 include(joinpath(@__DIR__, "..", "common.jl"))
-const PUB = joinpath(ROOT, "resultados")
+const PUB = joinpath(ROOT, "original_results")
 
 parse_label(s) = Dict(split(kv, '=')[1] => split(kv, '=')[2] for kv in split(s, ';'))
 

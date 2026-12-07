@@ -1,5 +1,5 @@
 # Compare the supplementary tasks, run with protocol :original, with the CSV files of the original code
-# (resultados/, commit f57f7eb): Tab. S1 run by run, Fig. S2 run by run, the fronts and metrics of Tab. S2, the
+# (original_results/, commit f57f7eb): Tab. S1 run by run, Fig. S2 run by run, the fronts and metrics of Tab. S2, the
 # medians of S1.2, S1.3 and S1.5, the iterations of the timed loops of S1.4, the local indicator of S2.5 and the
 # runs of 300 s with the Cauchy-type loss. Counts are compared exactly (gradients with relative tolerance 1e-9);
 # values of F, metrics and indicators by their largest relative difference. Times are not compared.
@@ -8,7 +8,7 @@
 #   julia --project=experiments experiments/analysis/validation_supplement.jl > experiments/results/validation/sup_report.txt
 
 include(joinpath(@__DIR__, "..", "common.jl"))
-const PUB = joinpath(ROOT, "resultados")
+const PUB = joinpath(ROOT, "original_results")
 
 pub(f) = read_rows(joinpath(PUB, f * ".csv"))
 label(r) = Dict(String(strip(p[1])) => String(strip(p[2]))
@@ -37,7 +37,7 @@ function tab_S1()
         s = get!(perv, v, [0, 0]); s[1] += 1
         p = get(P, key, nothing)
         if p === nothing
-            push!(diffs, "  missing in resultados: $key"); continue
+            push!(diffs, "  missing in original_results: $key"); continue
         end
         if same_counts(r, p["iter"], p["avalF"], p["grad_equiv"])
             s[2] += 1
@@ -46,7 +46,7 @@ function tab_S1()
                                   r["iter"], p["iter"], r["fevals"], p["avalF"], r["grad_evals"], p["grad_equiv"]))
         end
     end
-    println(@sprintf("  %d runs (%d in resultados), %d identical", length(rs), length(P), sum(s[2] for s in values(perv); init=0)))
+    println(@sprintf("  %d runs (%d in original_results), %d identical", length(rs), length(P), sum(s[2] for s in values(perv); init=0)))
     for (v, s) in sort(collect(perv))
         println(@sprintf("  %-20s %3d runs, %3d identical", v, s...))
     end
@@ -64,7 +64,7 @@ function fig_S2()
             eq += same_counts(x, p["iter"], p["avalF"], p["grad_equiv"])
             dF = max(dF, reldiff(fval(x), [p["f$i"] for i in 1:r]))
         end
-        println(@sprintf("  %s: %d runs (%d in resultados), %d identical; largest relative difference of F %.2e",
+        println(@sprintf("  %s: %d runs (%d in original_results), %d identical; largest relative difference of F %.2e",
                          case, length(rs), length(P), eq, dF))
     end
 end
